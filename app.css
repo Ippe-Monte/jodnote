@@ -9,3 +9,8 @@ button:disabled{opacity:.55;cursor:default}
   .a4{zoom:1!important;box-shadow:none!important}
 }
 .searchbox input{border:0;box-shadow:none;background:transparent;outline:none}
+/* ฟอร์มรายการใหม่ให้กระชับ: ช่องคู่กันและ JR No. ด้านบน */
+.form.compact .field{margin-bottom:10px}
+.form.compact .row2{gap:8px}
+.form.compact textarea{min-height:76px}
+.jr-box .jr-val{min-height:44px;display:flex;align-items:center;padding:0 12px;border:1px dashed var(--line);border-radius:12px;background:var(--bg);font-weight:700;color:var(--brand)}

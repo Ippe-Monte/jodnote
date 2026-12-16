@@ -451,23 +451,30 @@ PAGES.form = () => {
   if (!S.draft) S.draft = blankDraft();
   const d = S.draft, E = S.errs || {};
   const custs = [...new Set(S.requests.map(r => r.customer))].sort();
+  const err = k => E[k] ? `<span class="err">${E[k]}</span>` : '';
   const fld = (lab, key, type='text', req=false, extra='') =>
     `<div class="field"><label for="f-${key}">${lab}${req ? ' <em>*</em>' : ''}</label>
      <input id="f-${key}" data-f="${key}" type="${type}" value="${esc(d[key])}" ${extra}>
-     ${E[key] ? `<span class="err">${E[key]}</span>` : ''}</div>`;
+     ${err(key)}</div>`;
+  const jrShown = d.id ? esc(d.jr_no) : `<span id="jr-preview">${nextJrNo(d.meeting_date)}</span>`;
   return {
     title: d.id ? 'แก้ไขรายการ' : 'เพิ่มรายการใหม่',
     back: true,
     html: `
-      <datalist id="dl-cust">${custs.map(c => `<option value="${esc(c)}"></option>`).join('')}</datalist>
-      <form class="form" onsubmit="return false">
-        ${fld('วันที่ประชุม','meeting_date','date')}
-        ${fld('ลูกค้า','customer','text',true,'list="dl-cust" autocomplete="off" placeholder="พิมพ์หรือเลือกลูกค้าเดิม"')}
+      <datalist id="dl-cust">${[...new Set(S.requests.map(r => r.customer))].sort().map(c => `<option value="${esc(c)}"></option>`).join('')}</datalist>
+      <form class="form compact" onsubmit="return false">
+        <div class="field jr-box">
+          <span class="lbl2">JR No. ${d.id ? '' : '<small class="muted">(รันอัตโนมัติ)</small>'}</span>
+          <div class="jr-val mono">${jrShown}</div>
+        </div>
+        <div class="row2">
+          ${fld('วันที่ประชุม','meeting_date','date')}
+          ${fld('ลูกค้า','customer','text',true,'list="dl-cust" autocomplete="off" placeholder="พิมพ์หรือเลือก"')}
+        </div>
         <div class="row2">
           ${fld('ชื่อโมเดล','model_name','text',true,'placeholder="เช่น AP-220"')}
           ${fld('รหัสโมเดล','model_no','text',false,'placeholder="เช่น AP220-A"')}
         </div>
-        ${fld('เลขที่อ้างอิง (JR No.)','jr_no','text',false,`placeholder="${d.id ? '' : 'ว่างไว้ได้ ระบบจะตั้งให้อัตโนมัติ'}"`)}
         <div class="field">
           <span class="lbl2">หมวดหมู่</span>
           <div class="pills">${S.categories.map(c => `<button type="button" class="pill ${d.category_id===c.id?'on':''}" data-act="cat" data-v="${c.id}">${esc(c.name)}</button>`).join('')}</div>
@@ -475,10 +482,9 @@ PAGES.form = () => {
         ${fld('หัวข้อเรื่อง','title','text',true,'placeholder="สรุปสั้น ๆ"')}
         <div class="field">
           <label for="f-description">รายละเอียด</label>
-          <textarea id="f-description" data-f="description" placeholder="อธิบายปัญหาหรือสิ่งที่ต้องทำ">${esc(d.description)}</textarea>
+          <textarea id="f-description" data-f="description" rows="3" placeholder="อธิบายปัญหาหรือสิ่งที่ต้องทำ">${esc(d.description)}</textarea>
         </div>
         ${fld('วันที่ต้องการ (กำหนดเสร็จ)','due_date','date',true)}
-        <span class="muted sm">รูปภาพประกอบยังไม่รองรับในรอบนี้ ดูรายละเอียดในหัวข้อ "ยังไม่ครบในรุ่นนี้" ที่หน้าเกี่ยวกับแอพ</span>
         <button type="button" class="btn acc block" data-act="save-req">บันทึกรายการ</button>
       </form>`
   };
@@ -1286,7 +1292,10 @@ document.addEventListener('click', async (e) => {
 });
 document.addEventListener('input', (e) => {
   const t = e.target;
-  if (t.matches('[data-f]') && S.draft) S.draft[t.dataset.f] = t.value;
+  if (t.matches('[data-f]') && S.draft) {
+    S.draft[t.dataset.f] = t.value;
+    if (t.dataset.f === 'meeting_date' && !S.draft.id) { const jp = $('jr-preview'); if (jp) jp.textContent = nextJrNo(t.value); }
+  }
   else if (t.id === 'q') { S.q = t.value; renderList(); }
   else if (t.id === 'upt') S.upText = t.value;
   else if (t.id === 'exp-text') S.exportText = t.value;
