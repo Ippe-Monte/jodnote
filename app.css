@@ -62,3 +62,12 @@ button:disabled{opacity:.55;cursor:default}
   .chart{max-width:640px;margin:0 auto}
   .donut-wrap{justify-content:flex-start}
 }
+
+/* RESPONSIVE 4 - หน้ารายละเอียดคำขอบนคอม: ซ้าย = ข้อมูลคำขอ (ติดตามเลื่อน) · ขวา = อัปเดตงาน + ประวัติ */
+@media (min-width:951px){
+  .wrap:has(.det-t){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 16px;align-items:start}
+  .wrap:has(.det-t) > section.card{margin-bottom:0}
+  .wrap:has(.det-t) > section.card:nth-child(1){grid-column:1;grid-row:1 / span 2;position:sticky;top:calc(60px + 56px + 12px)}
+  .wrap:has(.det-t) > section.card:nth-child(2){grid-column:2;grid-row:1}
+  .wrap:has(.det-t) > section.card:nth-child(3){grid-column:2;grid-row:2}
+}
