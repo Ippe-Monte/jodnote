@@ -341,7 +341,8 @@ function renderNav(){
   nav.innerHTML =
     it('dash', 'หน้าหลัก', 'home') +
     it('board', 'Dashboard', 'chart') +
-    (can('create') ? `<button class="fab" data-act="new" aria-label="เพิ่มรายการใหม่">${I('plus',26)}</button>` : '<span></span>') +
+    (can('create') ? `<button class="fab" data-act="new" aria-label="เพิ่มรายการใหม่">${I('plus',26)}</button>` +
+      `<button class="ni ni-new" data-act="new">${I('plus',22)}<span>เพิ่มรายการ</span></button>` : '<span></span>') +
     it('ptl', 'Project Timeline', 'timeline') +
     it('more', 'More', 'more', MORE.includes(S.page));
 }

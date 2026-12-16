@@ -14,3 +14,45 @@ button:disabled{opacity:.55;cursor:default}
 .form.compact .row2{gap:8px}
 .form.compact textarea{min-height:76px}
 .jr-box .jr-val{min-height:44px;display:flex;align-items:center;padding:0 12px;border:1px dashed var(--line);border-radius:12px;background:var(--bg);font-weight:700;color:var(--brand)}
+
+/* ===== Responsive: phone (ค่าเดิม ≤ 699px) · tablet (700px+) · desktop (1100px+) ===== */
+@media (min-width:700px){
+  #shell{max-width:1120px;box-shadow:0 0 0 1px var(--line)}
+  .nav{max-width:1120px}
+  .wrap{padding:8px 24px 32px}
+  /* รายการคำขอ: 2 คอลัมน์บนแท็บเล็ต */
+  #list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+  #list .card{margin-bottom:0}
+  /* ฟอร์ม/หน้ารายละเอียดไม่กว้างเกินจำเป็น */
+  .form{max-width:720px;margin:0 auto}
+  .sheet-bg{align-items:center;padding:24px}
+  .sheet{max-width:600px;border-radius:24px;max-height:86vh}
+}
+@media (min-width:1100px){
+  .wrap{padding:8px 32px 40px}
+  #list{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+/* RESPONSIVE 2 - desktop (951px+): แถบเมนูด้านซ้ายแทน bottom bar, ปุ่ม + เป็นปุ่มในแถบเมนู */
+.ni-new{display:none}
+@media (min-width:951px){
+  #shell{max-width:none;margin:0 0 0 232px;box-shadow:none;padding-bottom:24px}
+  .nav{position:fixed;top:0;bottom:0;left:0;right:auto;transform:none;width:232px;max-width:none;height:100vh;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:16px 10px;border-top:0;border-right:1px solid var(--line);overflow-y:auto;z-index:30}
+  .nav .fab,.nav > span{display:none}
+  .nav .ni{flex-direction:row;justify-content:flex-start;gap:12px;width:100%;padding:10px 12px;border-radius:12px;font-size:14px;min-height:44px}
+  .nav .ni span{font-size:14px}
+  .nav .ni-new{display:flex;margin-bottom:12px;background:var(--accent);color:#fff;font-weight:700}
+  .nav .ni-new.on,.nav .ni-new:hover{filter:brightness(.95)}
+  .hdr{padding-left:14px}
+  .wrap{max-width:1400px;margin:0 auto}
+  .pbar{max-width:1400px;margin:0 auto;width:100%;box-sizing:border-box;padding-left:24px;padding-right:24px}
+  .sheet-bg{left:232px}
+}
+@media (min-width:951px) and (max-width:1199px){
+  #shell{margin-left:76px}
+  .nav{width:76px;padding:16px 8px}
+  .nav .ni{justify-content:center;padding:10px 0}
+  .nav .ni span{display:none}
+  .nav .ni-new{padding:10px 0}
+  .sheet-bg{left:76px}
+}
