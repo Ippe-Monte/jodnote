@@ -161,7 +161,8 @@ const S = {
   upText: '', upStatus: '',
   authTab: 'login', confirmFn: null,
   exportScope: 'active', exportText: '', boardTab: 'all', ptlSt: 'open',
-  theme: 'light'
+  theme: 'light',
+  installEvt: null   // beforeinstallprompt event (Chrome/Android/desktop)
 };
 function resetState(){
   Object.assign(S, { me: null, orgs: [], org: null, pendingJoins: [], categories: [], requests: [], logs: [],
@@ -875,6 +876,7 @@ PAGES.more = () => {
         ${can('export') ? row('go','export','export','ส่งออกรายงาน','CSV และข้อความ LINE') : ''}
         ${row('go','about','info','เกี่ยวกับแอพ',`เวอร์ชัน ${VERSION}`)}
       </section>
+      ${installRow() ? `<section class="card">${installRow()}</section>` : ''}
       <section class="card">
         ${row('theme','','moon','โหมดมืด-สว่าง',`ตอนนี้: โหมด${S.theme==='light'?'สว่าง':'มืด'} · กดเพื่อสลับ`)}
       </section>
@@ -1105,6 +1107,7 @@ function renderLogin(){
         <button class="lg-link" data-act="auth-tab" data-v="signup">ยังไม่มีบัญชี? สมัครใหม่</button>
       `}
     </div>
+    ${S.installEvt && !isStandalone() ? `<button class="btn block" data-act="install" style="margin-top:12px">${I('up',18)} ติดตั้งแอพลงในเครื่อง</button>` : ''}
     <div class="lg-ver">${VERSION}</div>`;
 }
 
@@ -1133,6 +1136,19 @@ function syncDraft(){
   if (!S.draft) return;
   document.querySelectorAll('[data-f]').forEach(el => { S.draft[el.dataset.f] = el.value; });
 }
+
+/* ============ PWA INSTALL ============ */
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+function installRow(){
+  if (isStandalone()) return '';
+  if (S.installEvt) return `<button class="mrow" data-act="install"><span class="mic">${I('up',20)}</span><span class="mtx"><b>ติดตั้งแอพลงในเครื่อง</b><small>เปิดจากหน้าโฮมได้เหมือนแอพทั่วไป</small></span><span class="mchev">${I('chev',18)}</span></button>`;
+  if (isIOS()) return `<div class="mrow" style="cursor:default"><span class="mic">${I('up',20)}</span><span class="mtx"><b>ติดตั้งบน iPhone</b><small>แตะปุ่ม แชร์ (ลูกศรขึ้น) แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</small></span></div>`;
+  return '';
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.installEvt = e; render(); });
+window.addEventListener('appinstalled', () => { S.installEvt = null; render(); toast('ติดตั้งจดโน๊ทแล้ว'); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
 /* ============ ACTIONS ============ */
 const ACT = {
@@ -1249,7 +1265,15 @@ const ACT = {
     tab('dash');
     toast(res === 'already_member' ? 'คุณเป็นสมาชิกทีมนี้อยู่แล้ว' : 'เข้าร่วมทีมแล้ว');
   },
-  theme: () => { S.theme = S.theme === 'light' ? 'dark' : 'light'; render(); }
+  theme: () => { S.theme = S.theme === 'light' ? 'dark' : 'light'; render(); },
+  install: async () => {
+    if (!S.installEvt) return;
+    S.installEvt.prompt();
+    const choice = await S.installEvt.userChoice;
+    S.installEvt = null;
+    if (choice.outcome === 'accepted') toast('กำลังติดตั้งจดโน๊ท…');
+    render();
+  }
 };
 
 document.addEventListener('click', async (e) => {
