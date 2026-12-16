@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1E40AF">
+<title>JodNote (จดโน๊ท) by Monte · Mockup V.1.08.04</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F5F9;--card:#FFFFFF;--ink:#0F172A;--muted:#64748B;--line:#E2E8F0;--brand:#1E40AF;--brand-soft:#DBEAFE;--accent:#F97316;--accent-soft:#FFEDD5;--ok:#047857;--ok-soft:#D1FAE5;--warn:#B45309;--warn-soft:#FEF3C7;--danger:#DC2626;--danger-soft:#FEE2E2;--prog:#1D4ED8;--prog-soft:#DBEAFE;--pend:#334155;--pend-soft:#E2E8F0;--shadow:0 6px 18px rgba(15,23,42,.07)}
+[data-theme=dark]{--bg:#0B1220;--card:#121C2F;--ink:#E2E8F0;--muted:#94A3B8;--line:#24324A;--brand:#60A5FA;--brand-soft:#1E3A8A;--accent:#FB923C;--accent-soft:#431407;--ok:#34D399;--ok-soft:#064E3B;--warn:#FBBF24;--warn-soft:#451A03;--danger:#F87171;--danger-soft:#450A0A;--prog:#93C5FD;--prog-soft:#1E3A8A;--pend:#CBD5E1;--pend-soft:#334155;--shadow:none}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Thai',system-ui,sans-serif;font-size:14px;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+#shell{max-width:768px;margin:0 auto;min-height:100vh;padding-bottom:96px;background:var(--bg)}
+.hdr{position:sticky;top:0;z-index:20;height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;background:var(--card);border-bottom:1px solid var(--line)}
+.hdr-l{display:flex;align-items:center;gap:10px;min-width:0}
+.app-t{font-size:16px;font-weight:700;white-space:nowrap}
+.app-s{font-size:12px;color:var(--muted)}
+.hdr-r{display:flex;align-items:center;gap:8px}
+.rolechip{background:var(--brand-soft);color:var(--brand)}
+@media (max-width:380px){.chip.rolechip{display:none}}
+.lang{display:inline-flex;height:34px;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:2px;cursor:pointer;flex:0 0 auto}
+.lang span{min-width:34px;display:grid;place-items:center;padding:0 6px;border-radius:999px;font-size:12px;font-weight:700;color:var(--muted)}
+.lang span.on{background:var(--brand);color:#fff}
+.avatar{width:40px;height:40px;border-radius:50%;border:0;background:var(--brand);color:#fff;font-weight:700;cursor:pointer;flex:0 0 auto;padding:0;overflow:hidden;display:grid;place-items:center}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.av{border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:700;flex:0 0 auto;overflow:hidden}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-av{width:96px;height:96px;font-size:34px}
+.pf-img{width:96px;height:96px;border-radius:50%;object-fit:cover;display:block;margin:0 auto}
+.pbar{position:sticky;top:60px;z-index:15;display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 14px;background:var(--bg)}
+.pbar h1{font-size:19px;margin:0;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grow{flex:1}
+.ibtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;flex:0 0 auto;padding:0;color:var(--ink)}
+.ibtn:disabled{opacity:.35;cursor:default}
+.wrap{padding:4px 14px 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.card h2{font-size:17px;margin:0 0 10px}
+.lbl,.lbl2{font-size:12.5px;color:var(--muted);margin-bottom:8px;font-weight:600}
+.lbl2{display:block}
+.muted{color:var(--muted)}
+.sm{font-size:12.5px}
+.center{text-align:center}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:19px;font-weight:700;letter-spacing:1px;color:var(--brand);word-break:break-all}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 12px}
+.stats-2{grid-template-columns:1fr 1fr}
+.stat{border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;gap:2px;border:1px solid var(--line)}
+.stat b{font-size:22px;line-height:1.1}
+.stat span{font-size:11.5px;color:var(--muted)}
+.stat-a{background:var(--prog-soft)} .stat-a b{color:var(--prog)}
+.stat-s{background:var(--warn-soft)} .stat-s b{color:var(--warn)}
+.stat-o{background:var(--danger-soft)} .stat-o b{color:var(--danger)}
+.stat-ok{background:var(--ok-soft)} .stat-ok b{color:var(--ok)}
+.stat-y{background:var(--brand-soft)} .stat-y b{color:var(--brand)}
+.searchbox{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 12px;min-height:46px;margin-bottom:10px;color:var(--muted)}
+.searchbox input{border:0;outline:0;background:transparent;flex:1;min-width:0;font-size:15px;color:var(--ink);min-height:44px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;flex-wrap:nowrap}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13px}
+.pill.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.roles{display:flex;gap:8px;flex-wrap:wrap}
+.due-over,.due-soon,.due-ok,.due-closed{border-left-width:6px;border-left-style:solid}
+.due-over{border-left-color:var(--danger)}
+.due-soon{border-left-color:var(--warn)}
+.due-ok{border-left-color:var(--line)}
+.due-closed{border-left-color:var(--ok)}
+.req{cursor:pointer;transition:transform .1s}
+.req:active{transform:scale(.99)}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap;background:var(--pend-soft);color:var(--pend)}
+.st-pending{background:var(--pend-soft);color:var(--pend)}
+.st-prog{background:var(--prog-soft);color:var(--prog)}
+.st-done{background:var(--ok-soft);color:var(--ok)}
+.st-cancel{background:var(--line);color:var(--muted)}
+.jr{font-size:12px;color:var(--muted);margin-top:10px}
+.cust{font-size:15px;font-weight:600;margin-top:2px;word-break:break-word}
+.ttl{font-size:14px;margin-top:2px;word-break:break-word}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px;align-items:center}
+.meta span{display:inline-flex;align-items:center;gap:4px}
+.due-txt{font-size:12.5px;font-weight:600;text-align:right}
+.due-txt.over{color:var(--danger)}
+.due-txt.soon{color:var(--warn)}
+.due-txt.ok{color:var(--muted)}
+.due-txt.closed{color:var(--ok)}
+.banner{display:flex;gap:8px;align-items:center;background:var(--brand-soft);color:var(--brand);border-radius:14px;padding:10px 12px;margin-bottom:12px;font-size:13px}
+.empty{text-align:center;padding:28px 14px;color:var(--muted)}
+.empty p{margin:8px 0 12px}
+.btn{min-height:44px;border:1px solid var(--line);border-radius:14px;padding:0 16px;font-weight:600;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--card);color:var(--ink);text-align:center}
+.btn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.acc{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.danger{background:var(--danger);color:#fff;border-color:var(--danger)}
+.btn.sm{min-height:38px;font-size:13px;padding:0 12px;border-radius:12px}
+.btn.block{width:100%;margin-top:8px}
+.btn.file{cursor:pointer;color:var(--brand)}
+.btn:disabled{opacity:.45;cursor:default}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:12.5px;color:var(--muted);font-weight:600}
+.field em{color:var(--danger);font-style:normal}
+input:not([type=checkbox]),textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);font-size:15px;outline:none}
+input:disabled{opacity:.6}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.err{color:var(--danger);font-size:12px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.row2 .field{margin-bottom:12px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-bottom:8px}
+.thumb{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb-x{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(15,23,42,.72);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gallery img,.tl-img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:pointer;display:block}
+.kv{display:grid;grid-template-columns:116px 1fr;gap:8px 10px;font-size:14px;margin:8px 0 0}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:500;word-break:break-word}
+.det-t{font-size:18px;margin:10px 0 0;word-break:break-word}
+.desc{white-space:pre-wrap;margin:12px 0 0;word-break:break-word}
+.tl{position:relative;margin:4px 0 0;padding-left:20px;border-left:2px solid var(--line)}
+.tl-i{position:relative;padding:0 0 18px 4px}
+.tl-i::before{content:'';position:absolute;left:-27px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--brand);border:3px solid var(--card)}
+.when{font-size:12px;color:var(--muted)}
+.tl-i p{margin:4px 0 6px;white-space:pre-wrap;word-break:break-word}
+.tl-i .thumbs{margin-top:6px;grid-template-columns:repeat(auto-fill,minmax(70px,1fr))}
+.urow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);cursor:default}
+.urow[data-act]{cursor:pointer}
+.urow:last-child{border-bottom:0}
+.urow .info{flex:1;min-width:0}
+.urow .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.urow .em{font-size:12.5px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jq{padding:10px 0;border-bottom:1px solid var(--line)}
+.jq:last-child{border-bottom:0}
+.jq .nm{font-weight:600;word-break:break-word}
+.jq .em{font-size:12.5px;color:var(--muted);margin-top:2px;word-break:break-word}
+.catrow{display:flex;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.catrow .nm{flex:1;min-width:0;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catrow .ibtn{width:38px;height:38px}
+.pm{display:grid;grid-template-columns:1fr 78px 78px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.pm:last-child{border-bottom:0}
+.pm small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.pm .fix{font-size:12px;color:var(--muted);text-align:center;font-weight:700}
+.tg{min-height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12.5px;font-weight:600;cursor:pointer;padding:0 6px;color:var(--muted)}
+.tg.on{background:var(--ok-soft);color:var(--ok);border-color:transparent}
+.tg:disabled{cursor:default;opacity:.7}
+.mrow{width:100%;display:flex;align-items:center;gap:12px;padding:12px 2px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer}
+.mrow:last-child{border-bottom:0}
+.mic{width:38px;height:38px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:0 0 auto}
+.mrow.danger .mic{background:var(--danger-soft);color:var(--danger)}
+.mrow.danger b{color:var(--danger)}
+.mtx{flex:1;min-width:0;display:flex;flex-direction:column}
+.mtx b{font-size:15px}
+.mtx small{font-size:12.5px;color:var(--muted);margin-top:2px}
+.mchev{color:var(--muted);display:inline-flex}
+.mprof{display:flex;align-items:center;gap:14px}
+.mpi{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.gt-axis{position:relative;height:20px;font-size:11px;color:var(--muted)}
+.gt-axis span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.gt-axis .gt-now{color:var(--danger);font-weight:700}
+.gt-row{padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.gt-row:last-child{border-bottom:0}
+.gt-title{font-weight:600;font-size:14px;margin:6px 0 8px;word-break:break-word}
+.gt-track{position:relative;height:14px;background:var(--bg);border-radius:7px}
+.gt-bar{position:absolute;top:0;height:14px;border-radius:7px;min-width:6px}
+.gt-today{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--danger);border-radius:1px}
+.gt-dates{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted);margin-top:6px}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:768px;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:30}
+.ni{min-height:54px;border:0;background:none;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;line-height:1.2;text-align:center;cursor:pointer;padding:4px 0}
+.ni.on{color:var(--brand);font-weight:700}
+.fab{justify-self:center;width:58px;height:58px;border-radius:50%;border:4px solid var(--card);background:var(--accent);color:#fff;display:grid;place-items:center;margin-top:-24px;box-shadow:0 6px 16px rgba(249,115,22,.35);cursor:pointer;padding:0}
+.sheet-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;align-items:flex-end;justify-content:center;z-index:50}
+.sheet-bg.open{display:flex}
+.sheet{width:100%;max-width:768px;background:var(--card);border-radius:24px 24px 0 0;padding:10px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+.grip{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sheet h3{margin:0 0 6px;font-size:17px}
+.sheet ul.help{padding-left:18px;margin:6px 0}
+.toast{position:fixed;left:50%;bottom:104px;transform:translate(-50%,16px);background:#0F172A;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:80;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:90;padding:20px}
+.lb img{max-width:100%;max-height:78vh;border-radius:12px}
+.lb-x{position:absolute;top:14px;right:14px;background:rgba(255,255,255,.15);border:0;color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer}
+.lb-nav{display:flex;gap:10px;align-items:center}
+.lb .btn{background:rgba(255,255,255,.15);color:#fff;border-color:transparent}
+.login{min-height:100vh;background:#FFFFFF;color:#0F172A;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:56px 22px 18px}
+.lg-card{width:100%;max-width:360px;display:flex;flex-direction:column;margin:auto 0}
+.lg-logo{display:flex;justify-content:center;margin-bottom:18px}
+.lg-title{margin:0;text-align:center;font-size:26px;font-weight:700;color:#000}
+.lg-sub{text-align:center;color:#0F172A;opacity:.75;font-size:13.5px;margin:8px 0 26px;line-height:1.5}
+.lg-google{width:100%;min-height:48px;background:#FFFFFF;color:var(--brand);border:1.5px solid var(--brand);border-radius:14px;font-weight:600;font-size:15px;gap:8px}
+.gicon{display:inline-flex;width:20px;height:20px}
+.lg-or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12.5px;margin:18px 0}
+.lg-or::before,.lg-or::after{content:'';flex:1;height:1px;background:var(--line)}
+.lg-card .field{margin-bottom:12px}
+.lg-submit{width:100%;min-height:48px;margin-top:6px;border:0;color:#fff;background:linear-gradient(90deg,#93C5FD,#7DD3FC);font-size:15px}
+.lg-submit.ready{background:var(--brand)}
+.lg-link{display:block;margin:18px auto 0;background:none;border:0;color:var(--brand);font-weight:700;font-size:14px;cursor:pointer;padding:8px}
+.lg-foot{text-align:center;font-size:12px;color:var(--muted);margin:22px 0 0;line-height:1.6}
+.lg-foot u{color:var(--brand);cursor:pointer}
+.lg-ver{text-align:center;font-size:12px;color:var(--muted);margin-top:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:14px;padding:4px;margin-bottom:14px}
+.seg button{min-height:38px;border:0;background:transparent;border-radius:11px;font-weight:600;color:var(--muted);cursor:pointer}
+.seg button.on{background:var(--card);color:var(--brand);box-shadow:var(--shadow)}
+.cat-row2{display:grid;grid-template-columns:14px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.cat-row2:last-child{border-bottom:0}
+.cat-main{min-width:0}
+.cat-name{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.cat-tot{text-align:right;white-space:nowrap}
+.cat-tot b{display:block;font-size:16px}
+.cat-tot span{font-size:12px;color:var(--muted)}
+.donut-wrap{display:flex;align-items:center;gap:14px}
+.donut{width:150px;height:150px;flex:0 0 150px;display:block}
+.legend{flex:1;min-width:0}
+.lg-row{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center;padding:6px 0;font-size:13px}
+.lg-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lg-pct{font-weight:600;white-space:nowrap}
+.sw{width:14px;height:14px;border-radius:4px}
+.chart{width:100%;height:auto;display:block;margin-top:4px}
+/* Project Timeline (schedule grid) */
+.ptl-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.ptl-bar label{font-size:11.5px;color:var(--muted);font-weight:600;display:block;margin-bottom:4px}
+.ptl-bar select,.ptl-bar input{min-height:40px;font-size:13.5px;padding:6px 8px;border-radius:10px}
+.ptl-bar .full{grid-column:1/-1}
+.ptl-sum{font-size:12.5px;color:var(--muted);margin:4px 0 8px}
+.gt-scroll{overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.gt-grid{position:relative;font-size:11.5px;min-width:100%}
+.gt-hdr,.gt-row,.gt-wl{display:flex;position:relative}
+.gt-hdr{background:var(--bg);border-bottom:1px solid var(--line)}
+.gt-row{height:30px;border-bottom:1px solid var(--line);background:var(--card)}
+.gt-row.over{background:var(--danger-soft)}
+.gt-row.over .gt-stk{background:var(--danger-soft)}
+.gt-stk{position:-webkit-sticky;position:sticky;left:0;z-index:5;isolation:isolate;display:flex;background:var(--card);flex:0 0 auto;border-right:1px solid var(--line)}
+.gt-hdr .gt-stk,.gt-wl .gt-stk{background:var(--bg)}
+.gt-c{display:flex;align-items:center;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 0 auto}
+.gt-cols{display:flex;flex:0 0 auto;border-right:1px solid var(--line)}
+.w-it{width:28px;justify-content:center}.w-jr{width:90px;font-weight:700;color:var(--prog);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}.w-ds{width:150px}
+.w-md{width:58px}.w-pg{width:52px;justify-content:center}.w-dt{width:58px;justify-content:center}
+.gt-hdr .gt-c{font-weight:700;color:var(--muted);font-size:11px}
+.gt-tl{position:relative;flex:0 0 auto;height:100%;overflow:hidden;isolation:isolate;z-index:0}
+.gt-dh{flex:0 0 auto;text-align:center;font-size:10.5px;color:var(--muted);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.gt-dh.we{background:rgba(148,163,184,.14)}
+.gt-dh.td{background:#FDE047;color:#0F172A;font-weight:700}
+.gt-mh{flex:0 0 auto;text-align:left;padding:2px 6px;font-weight:700;color:var(--ink);border-left:1px solid var(--line);white-space:nowrap;overflow:hidden;background:var(--brand-soft);font-size:11px}
+.gt-bgl{position:absolute;top:0;bottom:0;pointer-events:none;z-index:0}
+.gt-bgl i{position:absolute;top:0;bottom:0;display:block}
+.gt-tod{position:absolute;top:0;bottom:0;width:2px;background:#DB2777;z-index:3;pointer-events:none}
+.gt-wl .gt-c{font-weight:700;font-size:11.5px}
+.gt-wv{flex:0 0 auto;text-align:center;font-size:10.5px;font-weight:700;line-height:24px;border-left:1px solid var(--line)}
+.gt-b{position:absolute;top:7px;height:16px;border-radius:4px;overflow:hidden;z-index:1;cursor:pointer;box-sizing:border-box}
+.gt-b .fl{position:absolute;left:0;top:0;bottom:0}
+.gt-b .pc{position:absolute;left:4px;top:0;line-height:16px;font-size:10px;font-weight:700;white-space:nowrap}
+.gt-b.s-over{background:repeating-linear-gradient(135deg,#FCA5A5 0 5px,#F87171 5px 10px);border:1px solid #DC2626}
+.gt-b.s-over .pc{color:#fff}
+.gt-b.s-prog{background:#E0E7FF;border:1px solid #6366F1}
+.gt-b.s-prog .fl{background:#6366F1}
+.gt-b.s-prog .pc{color:#fff;text-shadow:0 0 2px rgba(0,0,0,.35)}
+.gt-b.s-pend{background:#EFF6FF;border:1.5px dashed #2563EB}
+.gt-b.s-pend .pc{color:#1E40AF}
+.gt-b.s-done{background:#D1FAE5;border:1px solid #047857}
+.gt-b.s-done .fl{background:#10B981}
+.gt-b.s-done .pc{color:#064E3B}
+.gt-leg{display:flex;flex-wrap:wrap;gap:10px;font-size:11.5px;color:var(--muted);margin:8px 2px 0}
+.gt-leg span{display:inline-flex;align-items:center;gap:5px}
+.gt-leg i{width:14px;height:10px;border-radius:3px;display:inline-block}
+/* Report (A4 one page) */
+.a4{background:#fff;color:#0F172A;width:100%;aspect-ratio:210/297;padding:6.5%;overflow:hidden;box-shadow:var(--shadow);border-radius:6px;font-size:clamp(8px,2.6vw,11px);display:flex;flex-direction:column;gap:2.2%}
+.a4 h2{margin:0;font-size:1.9em;line-height:1.2}
+.a4 .r-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;border-bottom:2px solid #1E40AF;padding-bottom:1.4%}
+.a4 .r-brand{display:flex;align-items:center;gap:6px;font-weight:700;color:#1E40AF}
+.a4 .r-meta{text-align:right;color:#475569;font-size:.95em;line-height:1.5}
+.a4 table{width:100%;border-collapse:collapse;font-size:1em}
+.a4 td{border:1px solid #CBD5E1;padding:.5em .6em;vertical-align:top}
+.a4 td.k{width:22%;background:#F1F5F9;color:#334155;font-weight:600}
+.a4 h4{margin:0 0 .4em;font-size:1.05em;color:#1E40AF}
+.a4 .r-desc{white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}
+.a4 .r-imgs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.a4 .r-imgs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;border:1px solid #E2E8F0}
+.a4 .r-hist div{padding:.35em 0;border-bottom:1px dashed #E2E8F0;line-height:1.4}
+.a4 .r-hist div:last-child{border-bottom:0}
+.a4 .r-foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;color:#64748B;font-size:.9em;border-top:1px solid #E2E8F0;padding-top:1.2%}
+.a4 .r-sign{width:36%;text-align:center;border-top:1px solid #94A3B8;padding-top:.3em}
+@page{size:A4;margin:0}
+@media print{
+  body *{visibility:hidden!important}
+  .a4,.a4 *{visibility:visible!important}
+  .a4{position:absolute;left:0;top:0;width:210mm;height:297mm;aspect-ratio:auto;box-shadow:none;border-radius:0;padding:12mm;font-size:10pt;margin:0}
+  .a4 .r-desc{-webkit-line-clamp:6}
+}
+.a4 .r-imgs img{height:78px!important;object-fit:cover}
+.a4 .r-hist{font-size:10.5px;line-height:1.45}
+.a4 .r-desc{-webkit-line-clamp:4}
+.a4 table td{padding:3px 5px;font-size:10.5px}
+
+/* A4 report: laid out at true A4 size (794x1123 css px) and scaled on screen */
+.a4{width:794px!important;height:1123px!important;aspect-ratio:auto!important;max-width:none!important;padding:56px 60px!important;box-sizing:border-box;overflow:hidden;zoom:.42;margin:0 auto;box-shadow:0 2px 10px rgba(15,23,42,.15)}
+@media (min-width:460px){.a4{zoom:.6}}
+.a4 .r-imgs img{height:150px!important}
+.a4 .r-hist{font-size:12px}
+.a4 .r-desc{-webkit-line-clamp:6}
+.a4 table td{padding:6px 8px;font-size:12.5px}
+@media print{.a4{zoom:1!important;box-shadow:none;margin:0}}
+
+/* V.1.08.04 timeline: compact filters, fixed ITEM/JR/DESC, column filter buttons */
+.ptl-bar{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:6px;margin-bottom:6px}
+.ptl-bar label{font-size:10.5px;margin-bottom:2px}
+.ptl-bar select,.ptl-bar input{min-height:34px;font-size:12px;padding:4px 6px;border-radius:8px;width:100%;min-width:0;box-sizing:border-box}
+.ptl-bar .full{grid-column:span 2}
+.ptl-sum{margin:2px 0 6px;font-size:11.5px}
+.ptl-cf{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.ptl-cf .btn{min-height:30px;font-size:12px;padding:4px 10px}
+.gt-row{height:46px}
+.gt-hdr .gt-stk,.gt-hdr .gt-tl{align-items:center}
+.gt-hdr .gt-c.hc{font-family:inherit;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:0;white-space:nowrap;justify-content:flex-start;gap:2px;overflow:visible}
+.w-it{width:30px!important}
+.w-jr{width:84px!important}
+.w-ds{width:150px!important;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.25}
+.gt-row .w-jr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;font-weight:700;color:var(--prog)}
+.gt-hdr .w-jr{font-family:inherit;font-size:11px;font-weight:700;color:var(--muted)}
+.gt-hdr .w-ds{flex-direction:row;align-items:center;line-height:normal}
+.ds-t{font-size:12px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.ds-m{font-size:10px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.fbtn{border:0;background:var(--brand-soft);color:var(--brand);border-radius:5px;width:16px;height:16px;margin-left:1px;padding:0;font-size:9px;line-height:16px;flex:0 0 auto;cursor:pointer}
+.fbtn.on{background:var(--brand);color:#fff}
+.cf-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cf-grid label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+.cf-grid input,.cf-grid select{width:100%;min-height:40px;font-size:13px}
+</style>
+</head>
+<body>
+<div id="login" class="login"></div>
+<div id="shell" hidden>
+  <header class="hdr" id="hdr"></header>
+  <main id="page"></main>
+  <nav class="nav" id="nav"></nav>
+</div>
+<div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
+<div class="lb" id="lb" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ============ VERSION ============ */
+const VERSION = 'V.1.08.04';
+const CHANGELOG = [
+  'V.1.08.04 Timeline: ตรึง ITEM/JR NO./DESCRIPTION, ย้าย MODEL/PROGRESS/START/END ไปใต้ชื่องาน, ตัวกรองคอลัมน์, ฟิลเตอร์กะทัดรัด',
+  'V.1.08.03 แถบงานใน Project Timeline ถูกจำกัดในช่องวันที่ ไม่ทับคอลัมน์ซ้าย',
+  'V.1.08.02 คอลัมน์ JR NO. ใช้ฟอนต์ monospace ให้อ่านเลข JR ชัดขึ้น',
+  'V.1.08.01 รายงาน A4 แปลเป็นภาษาอังกฤษได้แล้ว',
+  'V.1.08.00 — Project Timeline เป็นตารางกำหนดการแบบ Gantt (ITEM, JR NO., DESCRIPTION, MODEL, PROGRESS, START, END, Work Load รายวัน) และเพิ่มการส่งออกแต่ละ JR เป็นรายงาน A4 หนึ่งหน้า (PDF)',
+  'V.1.07.00 — จัดเมนูใหม่ (หน้าหลัก, Dashboard, Project Timeline, More), เพิ่มโปรไฟล์และรูปโปรไฟล์, ปุ่มสลับ TH/EN, หน้าทีมด้วยรหัสเชิญและอนุมัติผู้สมัคร, กำหนดสิทธิ์ของแต่ละบทบาทได้เอง, ปรับโลโก้และหน้าเข้าสู่ระบบ',
+  'V.1.06.00 — Dashboard: เพิ่มแท็บ แบบรวม / แยกประเภท และปรับสีกราฟแท่งและโดนัทให้สดใสนุ่มขึ้น',
+  'V.1.05.00 — สัดส่วนประเภทปัญหาเปลี่ยนเป็นกราฟโดนัท มีจำนวนงานทั้งหมดตรงกลาง',
+  'V.1.04.00 — Dashboard: เปลี่ยนสัดส่วนประเภทปัญหาเป็นกราฟวงกลม และแยกสีแต่ละประเภท',
+  'V.1.03.00 — เพิ่มช่องงานที่ยังไม่ปิดใน Dashboard ต่อจาก %Yield',
+  'V.1.02.00 — เพิ่มหน้า Dashboard: งานทั้งหมด งานที่ปิดแล้วและ %Yield กราฟแท่งรายเดือน และผลรวมแต่ละประเภท',
+  'V.1.01.01 — เปลี่ยนไอคอน Google บนปุ่มเข้าสู่ระบบเป็นโลโก้ G สี่สีของ Google',
+  'V.1.01.00 — จัดหน้าเข้าสู่ระบบใหม่ตามโครงแบบ JodNai',
+  'V.1.00.01 — ลบส่วนทดลองเข้าใช้ (เดโม่) ออกจากหน้าเข้าสู่ระบบ',
+  'V.1.00.00 — Mockup รอบแรก: เข้าสู่ระบบ แยกสิทธิ์ 3 ระดับ รายการคำขอ ไทม์ไลน์ ส่งออก CSV และข้อความสรุป LINE'
+];
+
+/* ============ CONSTANTS ============ */
+const STATUS = {
+  pending:     ['รอแก้ไข', 'st-pending'],
+  in_progress: ['กำลังทำ', 'st-prog'],
+  done:        ['เสร็จสิ้น', 'st-done'],
+  cancelled:   ['ยกเลิก', 'st-cancel']
+};
+const ROLES = {
+  admin:  ['หัวหน้าทีม', 'มีสิทธิ์ทั้งหมด และกำหนดสิทธิ์ของทีม'],
+  editor: ['วิศวกร', 'ค่าเริ่มต้น: เพิ่มและแก้ไขงานได้ ลบไม่ได้'],
+  viewer: ['ผู้ดู', 'ค่าเริ่มต้น: ดูข้อมูลได้อย่างเดียว']
+};
+const PERMS = [
+  ['create',     'เพิ่มรายการใหม่',            'เปิดฟอร์มสร้างงานและปุ่ม +'],
+  ['edit',       'แก้ไขรายการและอัปเดตงาน',    'แก้ไขข้อมูล บันทึกความคืบหน้า และเปลี่ยนสถานะ'],
+  ['delete',     'ลบรายการ',                   'ลบรายการและประวัติทั้งหมด'],
+  ['categories', 'จัดการหมวดหมู่ปัญหา',        'เพิ่ม เรียงลำดับ แก้ชื่อ หรือลบหมวด'],
+  ['members',    'จัดการสมาชิกและอนุมัติ',     'อนุมัติผู้สมัคร เปลี่ยนสิทธิ์ และนำสมาชิกออก'],
+  ['export',     'ส่งออก CSV และข้อความ LINE', 'ดาวน์โหลดไฟล์และคัดลอกข้อความสรุป']
+];
+const DEFAULT_PERMS = {
+  editor: { create:true,  edit:true,  delete:false, categories:false, members:false, export:true  },
+  viewer: { create:false, edit:false, delete:false, categories:false, members:false, export:false }
+};
+const DUE_LABEL = { over: 'เกินกำหนด', soon: 'ใกล้ครบกำหนด', ok: 'ปกติ', closed: 'ปิดแล้ว' };
+const PROV = { google: 'Google', email: 'อีเมล', code: 'รหัสเชิญ' };
+const MORE_PAGES = ['more', 'profile', 'members', 'team', 'history', 'settings', 'about'];
+const DAY = 864e5;
+
+/* ============ HELPERS ============ */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const p2 = n => String(n).padStart(2, '0');
+function ymd(d){ return `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`; }
+function parseYmd(s){ const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); }
+function addDays(n){ const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()+n); return ymd(d); }
+function fmtDate(s){ const d = parseYmd(s); return `${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()}`; }
+function fmtDT(ts){ const d = new Date(ts); return `${p2(d.getDate())}/${p2(d.getMonth()+1)}/${d.getFullYear()} ${p2(d.getHours())}:${p2(d.getMinutes())}`; }
+function daysLeft(s){ const t = new Date(); t.setHours(0,0,0,0); return Math.round((parseYmd(s) - t) / DAY); }
+function dueState(r){
+  if (r.status === 'done' || r.status === 'cancelled') return 'closed';
+  const n = daysLeft(r.due_date);
+  return n < 0 ? 'over' : n <= 3 ? 'soon' : 'ok';
+}
+function dueText(r){
+  const st = dueState(r);
+  if (st === 'closed') return r.status === 'done' ? 'เสร็จแล้ว' : 'ยกเลิกแล้ว';
+  const n = daysLeft(r.due_date);
+  if (n < 0) return `เกินกำหนด ${-n} วัน`;
+  if (n === 0) return 'ครบกำหนดวันนี้';
+  return `อีก ${n} วันครบกำหนด`;
+}
+function initials(name){ return String(name||'?').trim().split(/\s+/).slice(0,2).map(w => w[0]).join(''); }
+function nid(p){ S.seq++; return p + S.seq; }
+function getReq(id){ return S.requests.find(r => r.id === id); }
+function getUser(id){ return S.users.find(u => u.id === id); }
+function userName(id){ return getUser(id)?.name || 'ไม่ทราบชื่อ'; }
+function countCat(c){ return S.requests.filter(r => r.category === c).length; }
+function role(){ return S.viewAs || S.me.role; }
+/* Permissions: admin always allowed; other roles follow the matrix the admin sets */
+function can(a){
+  const r = role();
+  if (r === 'admin') return true;
+  return !!(S.perms[r] && S.perms[r][a]);
+}
+function newUser(name, email, provider){
+  const u = { id: nid('u'), name, email, role: 'viewer', provider, phone: '', position: '', code: '' };
+  S.users.push(u);
+  return u;
+}
+function avatarHtml(u, px = 40){
+  const inner = u && u.photo
+    ? `<img src="${u.photo}" alt="">`
+    : esc(initials(u ? u.name : '?'));
+  return `<span class="av" style="width:${px}px;height:${px}px;font-size:${Math.round(px*0.38)}px">${inner}</span>`;
+}
+function copyPlain(t, msg){
+  const fallback = () => {
+    const ta = document.createElement('textarea');
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove(); toast(msg);
+  };
+  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(() => toast(msg)).catch(fallback);
+  else fallback();
+}
+
+const IC = {
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+  back:'<path d="M15 18l-6-6 6-6"/>',
+  chev:'<path d="M9 6l6 6-6 6"/>',
+  img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+  edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+  trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  export:'<path d="M12 3v12M7 8l5-5 5 5M4 15v5h16v-5"/>',
+  users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18 14.8c1.6.8 2.6 2.7 3 5.2"/>',
+  gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+  home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',
+  copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>',
+  close:'<path d="M6 6l12 12M18 6L6 18"/>',
+  camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
+  down:'<path d="M12 5v14M6 13l6 6 6-6"/>',
+  shield:'<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',
+  moon:'<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
+  logout:'<path d="M14 4h4a2 2 0 012 2v12a2 2 0 01-2 2h-4M10 8l-4 4 4 4M6 12h11"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.5"/>',
+  chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  timeline:'<path d="M3 6h10M8 12h13M5 18h9"/><path d="M19 4v16" stroke-dasharray="2 2"/>',
+  more:'<circle cx="5" cy="12" r="1.8" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.8" fill="currentColor" stroke="none"/>',
+  profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.2-6 8-6s6.8 2 8 6"/>',
+  history:'<path d="M3 12a9 9 0 109-9 9 9 0 00-7.4 3.9"/><path d="M3 4v4.5h4.5M12 7.5V12l3 2"/>',
+  key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l3 3"/>'
+};
+function I(n, s = 20){
+  return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
+}
+
+/* Logo: brighter gradient tile, larger details, colourful check and gear */
+function LOGO(s = 40){
+  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" role="img" aria-label="โลโก้ JodNote"><defs><linearGradient id="lgBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset=".55" stop-color="#2563EB"/><stop offset="1" stop-color="#7C3AED"/></linearGradient><linearGradient id="lgPg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E0F2FE"/></linearGradient></defs><rect x="2" y="2" width="96" height="96" rx="26" fill="url(#lgBg)"/><circle cx="16" cy="14" r="22" fill="#FFFFFF" opacity=".16"/><rect x="22" y="20" width="54" height="64" rx="9" fill="#1E3A8A"/><rect x="28" y="24" width="44" height="56" rx="5" fill="url(#lgPg)"/>${[34,44,54].map(y=>`<rect x="36" y="${y}" width="26" height="3.6" rx="1.8" fill="#7DD3FC"/>`).join('')}<circle cx="24" cy="32" r="2.6" fill="#FBBF24"/><circle cx="24" cy="50" r="2.6" fill="#FBBF24"/><circle cx="24" cy="68" r="2.6" fill="#FBBF24"/><path d="M34 66 L44 76 L63 56" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 66 L44 76 L63 56" fill="none" stroke="#22C55E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="76" cy="26" r="12" fill="#FBBF24" stroke="#FFFFFF" stroke-width="2.5"/><circle cx="76" cy="26" r="4.6" fill="#FFFFFF"/></svg>`;
+}
+
+/* Demo photos: generated SVG data URLs, no external images */
+function photo(bg, label){
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600"><rect width="800" height="600" fill="${bg}"/><rect x="170" y="190" width="460" height="220" rx="24" fill="#fff" opacity=".78"/><circle cx="260" cy="300" r="34" fill="#1E40AF" opacity=".5"/><rect x="330" y="270" width="230" height="22" rx="11" fill="#1E40AF" opacity=".45"/><rect x="330" y="312" width="160" height="18" rx="9" fill="#1E40AF" opacity=".3"/><text x="400" y="490" font-family="sans-serif" font-size="46" text-anchor="middle" fill="#0F172A">${label}</text></svg>`);
+}
+
+/* ============ STATE & SEED (in memory only, no localStorage) ============ */
+let S = null;
+function seed(){
+  const theme = S ? S.theme : 'light';
+  const lang = S ? S.lang : 'th';
+  const T = n => { const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate()+n); return ymd(d); };
+  const NOW = Date.now(), H = 3600e3;
+  S = {
+    theme, lang, seq: 100,
+    users: [
+      { id:'u1', name:'มนตรี ศรีสวัสดิ์', email:'montree@example.com', role:'admin',  provider:'google', phone:'081-234-5678', position:'หัวหน้าวิศวกรผลิต', code:'JN-ADM-7K2Q' },
+      { id:'u2', name:'สมชาย ใจดี',       email:'somchai@example.com', role:'editor', provider:'email',  phone:'',             position:'วิศวกรกระบวนการ',    code:'SMC-2281' },
+      { id:'u3', name:'ปิยะนุช ทองดี',     email:'piyanuch@example.com', role:'viewer', provider:'email', phone:'',             position:'ผู้ประสานงานคุณภาพ', code:'PYN-5530' }
+    ],
+    joinReqs: [
+      { id:'j1', name:'วรรณา มีสุข', email:'wanna@example.com', invitedBy:'u2', at: NOW - 5*H }
+    ],
+    perms: JSON.parse(JSON.stringify(DEFAULT_PERMS)),
+    jrRole: 'editor',
+    categories: ['Process','Tooling/Jig','Quality','Material','Design','Machine/Equipment','Safety','Other'],
+    requests: [
+      { id:'r1', jr_no:'JR-2612-001', meeting_date:T(-6), customer:'ABC Auto Parts', model_name:'AP-220', model_no:'AP220-A', category:'Tooling/Jig', title:'จิ๊กจับชิ้นงานหลวม ตำแหน่งที่ 3', description:'หลังรอบที่ 500 ตัวล็อกชิ้นงานหลวม ทำให้ชิ้นงานเบี้ยว ขอเปลี่ยนแผ่นรองและเพิ่มสลักกันหมุน', due_date:T(-3), status:'in_progress', images:[photo('#DBEAFE','JIG-3')], created_by:'u2', created_at:NOW-150*H, updated_at:NOW-20*H },
+      { id:'r2', jr_no:'JR-2612-002', meeting_date:T(-4), customer:'Siam Electronics', model_name:'SE-Board 5', model_no:'SE5-R2', category:'Quality', title:'ค่าแรงดันทดสอบ NG เพิ่มขึ้น', description:'กะกลางคืนค่า NG ที่จุด TP4 เพิ่มจาก 1% เป็น 4% ขอตรวจ fixture ทดสอบ', due_date:T(1), status:'pending', images:[photo('#FEF3C7','TP4')], created_by:'u1', created_at:NOW-100*H, updated_at:NOW-70*H },
+      { id:'r3', jr_no:'JR-2612-003', meeting_date:T(-2), customer:'Thai Mold Tech', model_name:'TM-Cover', model_no:'', category:'Process', title:'ลำดับขั้นฉีดขึ้นรูปเปลี่ยน', description:'ขอปรับลำดับการ pre-drying ก่อนฉีดเพิ่ม 30 นาที', due_date:T(10), status:'pending', images:[], created_by:'u2', created_at:NOW-60*H, updated_at:NOW-60*H },
+      { id:'r4', jr_no:'JR-2612-004', meeting_date:T(-3), customer:'ABC Auto Parts', model_name:'AP-330', model_no:'AP330-B', category:'Material', title:'เกรดเม็ดพลาสติกไม่ตรงสเปก', description:'ใบรับรอง lot ไม่ระบุค่า MFI ขอให้ซัพพลายเออร์ยืนยันก่อนเปิดใช้', due_date:T(2), status:'in_progress', images:[photo('#DCFCE7','LOT-22')], created_by:'u1', created_at:NOW-80*H, updated_at:NOW-50*H },
+      { id:'r5', jr_no:'JR-2611-010', meeting_date:T(-30), customer:'Siam Electronics', model_name:'SE-Board 4', model_no:'SE4-A', category:'Design', title:'ปรับระยะรูยึดแผ่นวงจร', description:'ปรับจาก 12.0 เป็น 12.5 มม. ให้ตรงกับ housing รุ่นใหม่', due_date:T(-10), status:'done', images:[], created_by:'u1', created_at:NOW-600*H, updated_at:NOW-200*H },
+      { id:'r6', jr_no:'JR-2612-005', meeting_date:T(-1), customer:'Thai Mold Tech', model_name:'TM-Gear', model_no:'TG-1', category:'Machine/Equipment', title:'แกนหมุนเครื่องฉีดมีเสียงดัง', description:'เสียงดังช่วงความเร็วสูง ขอตรวจลูกปืนและหล่อลื่นตามรอบ', due_date:T(-1), status:'pending', images:[photo('#E0E7FF','BRG')], created_by:'u3', created_at:NOW-30*H, updated_at:NOW-30*H },
+      { id:'r7', jr_no:'JR-2612-006', meeting_date:T(-1), customer:'ABC Auto Parts', model_name:'AP-220', model_no:'AP220-A', category:'Safety', title:'ราวกันตกบริเวณสายพาน', description:'ราวด้านหน้าสายพานเตี้ยกว่ามาตรฐาน ขอติดตั้งเพิ่ม', due_date:T(5), status:'in_progress', images:[], created_by:'u2', created_at:NOW-40*H, updated_at:NOW-40*H },
+      { id:'r8', jr_no:'JR-2612-007', meeting_date:T(0), customer:'Siam Electronics', model_name:'SE-Board 5', model_no:'', category:'Other', title:'ขอคู่มือ WI ฉบับใหม่', description:'ขอเอกสารคู่มือการปรับ fixture ฉบับปรับปรุง', due_date:T(14), status:'pending', images:[], created_by:'u3', created_at:NOW-20*H, updated_at:NOW-20*H },
+      { id:'r9', jr_no:'JR-2612-008', meeting_date:T(-5), customer:'Thai Mold Tech', model_name:'TM-Cover', model_no:'', category:'Process', title:'ยกเลิก: เปลี่ยนรอบ cycle', description:'ยกเลิกหลังทดสอบแล้วไม่ผ่าน', due_date:T(-2), status:'cancelled', images:[], created_by:'u1', created_at:NOW-300*H, updated_at:NOW-280*H }
+    ],
+    logs: [
+      { id:'l1', request_id:'r1', ts:NOW-90*H, by:'u2', comment:'ตรวจสอบแล้ว พบแผ่นรองสึก รอสั่งอะไหล่', status_changed_to:'in_progress', attachments:[] },
+      { id:'l2', request_id:'r1', ts:NOW-20*H, by:'u1', comment:'ตามซัพพลายเออร์แล้ว ETA 3 วัน', status_changed_to:null, attachments:[photo('#FFE4E6','ETA')] },
+      { id:'l3', request_id:'r2', ts:NOW-70*H, by:'u1', comment:'นัดตรวจ fixture ใหม่กับทีมไฟฟ้า', status_changed_to:null, attachments:[] },
+      { id:'l4', request_id:'r4', ts:NOW-50*H, by:'u1', comment:'ซัพพลายเออร์ส่ง COA มาแล้ว กำลังตรวจ', status_changed_to:'in_progress', attachments:[] },
+      { id:'l5', request_id:'r5', ts:NOW-200*H, by:'u1', comment:'ปรับระยะเรียบร้อย ผ่านการทดสอบ', status_changed_to:'done', attachments:[] },
+      { id:'l6', request_id:'r9', ts:NOW-280*H, by:'u1', comment:'ยกเลิกตามผลทดสอบ', status_changed_to:'cancelled', attachments:[] }
+    ],
+    me: null, viewAs: null, page: 'login', params: {}, hist: [],
+    filter: 'all', q: '', draft: null, errs: {}, pdraft: null,
+    upText: '', upStatus: '', upImgs: [],
+    authTab: 'login', confirmFn: null,
+    lbImgs: [], lbI: 0,
+    exportScope: 'active', exportText: '', boardTab: 'all'
+  };
+}
+
+/* ============ DERIVED DATA ============ */
+function counts(){
+  let active = 0, soon = 0, over = 0;
+  S.requests.forEach(r => {
+    if (r.status === 'pending' || r.status === 'in_progress') {
+      active++;
+      const st = dueState(r);
+      if (st === 'over') over++;
+      else if (st === 'soon') soon++;
+    }
+  });
+  return { active, soon, over };
+}
+function grp(r){ const st = dueState(r); return st === 'over' ? 0 : st === 'closed' ? 2 : 1; }
+function sortReqs(arr){
+  return arr.sort((a,b) => grp(a) - grp(b)
+    || (a.due_date < b.due_date ? -1 : a.due_date > b.due_date ? 1 : 0)
+    || b.created_at - a.created_at);
+}
+function visibleReqs(){
+  let a = S.requests.slice();
+  if (S.filter !== 'all') a = a.filter(r => r.status === S.filter);
+  const q = S.q.trim().toLowerCase();
+  if (q) a = a.filter(r => [r.jr_no, r.customer, r.model_name, r.model_no, r.title].some(x => String(x||'').toLowerCase().includes(q)));
+  return sortReqs(a);
+}
+function scopeReqs(){
+  const sc = S.exportScope;
+  const arr = S.requests.filter(r => {
+    if (sc === 'all') return true;
+    const open = r.status === 'pending' || r.status === 'in_progress';
+    return open && (sc === 'active' || dueState(r) === 'over');
+  });
+  return sortReqs(arr);
+}
+
+/* ============ RENDER: SHELL ============ */
+function render(){
+  const logged = !!S.me;
+  $('login').hidden = logged;
+  $('shell').hidden = !logged;
+  document.documentElement.dataset.theme = S.theme;
+  document.documentElement.lang = S.lang === 'en' ? 'en' : 'th';
+  if (!logged) { renderLogin(); localize($('login')); return; }
+  renderHeader();
+  renderPage();
+  renderNav();
+  localize($('hdr')); localize($('page')); localize($('nav'));
+}
+function renderHeader(){
+  const u = S.me;
+  $('hdr').innerHTML = `
+    <div class="hdr-l">${LOGO(40)}
+      <div style="min-width:0">
+        <div class="app-t">จดโน๊ท (JodNote)</div>
+        <div class="app-s">by Monte</div>
+      </div>
+    </div>
+    <div class="hdr-r">
+      <span class="chip rolechip">${ROLES[role()][0]}</span>
+      <button class="lang" data-act="lang" aria-label="เปลี่ยนภาษา">
+        <span class="${S.lang==='th'?'on':''}">TH</span><span class="${S.lang==='en'?'on':''}">EN</span>
+      </button>
+      <button class="avatar" data-act="go" data-v="profile" aria-label="โปรไฟล์">${u.photo ? `<img src="${u.photo}" alt="">` : esc(initials(u.name))}</button>
+    </div>`;
+}
+function renderPage(){
+  const fn = PAGES[S.page] || PAGES.dash;
+  const o = fn();
+  $('page').innerHTML = `
+    <div class="pbar">
+      ${o.back ? `<button class="ibtn" data-act="back" aria-label="ย้อนกลับ">${I('back',22)}</button>` : ''}
+      <h1>${o.title}</h1>
+      <div class="grow"></div>
+      ${o.actions || ''}
+    </div>
+    <div class="wrap">${o.html}</div>`;
+}
+function renderNav(){
+  const it = (p, l, ic, on = S.page === p) => `<button class="ni ${on?'on':''}" data-act="tab" data-v="${p}">${I(ic,22)}<span>${l}</span></button>`;
+  $('nav').innerHTML =
+    it('dash', 'หน้าหลัก', 'home') +
+    it('board', 'Dashboard', 'chart') +
+    (can('create') ? `<button class="fab" data-act="new" aria-label="เพิ่มรายการใหม่">${I('plus',26)}</button>` : '<span></span>') +
+    it('ptl', 'Project Timeline', 'timeline') +
+    it('more', 'More', 'more', MORE_PAGES.includes(S.page));
+}
+function roleBanner(){
+  return role() === 'viewer'
+    ? `<div class="banner">${I('shield',18)} บัญชีผู้ดู: ดูข้อมูลได้อย่างเดียว ปุ่มเพิ่มและแก้ไขถูกซ่อนไว้</div>`
+    : '';
+}
+
+/* ============ ROUTER ============ */
+function resetUpdate(){ S.upText = ''; S.upStatus = ''; S.upImgs = []; }
+function go(p, params = {}, push = true){
+  if (push) S.hist.push({ page: S.page, params: S.params });
+  S.page = p; S.params = params; S.pdraft = null; resetUpdate();
+  render(); window.scrollTo(0,0);
+}
+function tab(p){
+  S.hist = []; S.page = p; S.params = {}; S.pdraft = null; resetUpdate();
+  render(); window.scrollTo(0,0);
+}
+function back(){
+  const h = S.hist.pop();
+  if (!h) { tab('dash'); return; }
+  S.page = h.page; S.params = h.params; S.pdraft = null; resetUpdate();
+  render(); window.scrollTo(0,0);
+}
+
+/* ============ PAGES ============ */
+const PAGES = {};
+
+PAGES.dash = () => {
+  const c = counts();
+  return {
+    title: 'หน้าหลัก',
+    actions: can('create') ? `<button class="btn pri sm" data-act="new">${I('plus',16)} เพิ่มรายการ</button>` : '',
+    html: `
+      ${roleBanner()}
+      <div class="stats">
+        <div class="stat stat-a"><b>${c.active}</b><span>งานค้างทั้งหมด</span></div>
+        <div class="stat stat-s"><b>${c.soon}</b><span>ใกล้ครบกำหนด (≤ 3 วัน)</span></div>
+        <div class="stat stat-o"><b>${c.over}</b><span>เกินกำหนด</span></div>
+      </div>
+      <label class="searchbox">${I('search',18)}
+        <input type="search" placeholder="ค้นหา JR No., ลูกค้า, โมเดล, หัวข้อ" value="${esc(S.q)}" oninput="S.q=this.value;renderList()" aria-label="ค้นหารายการ">
+      </label>
+      <div class="pills">${[['all','ทั้งหมด'],['pending','รอแก้ไข'],['in_progress','กำลังทำ'],['done','เสร็จสิ้น']].map(([v,l]) =>
+        `<button class="pill ${S.filter===v?'on':''}" data-act="filter" data-v="${v}">${l}</button>`).join('')}</div>
+      <div id="list">${listHtml()}</div>`
+  };
+};
+
+function renderList(){ const el = $('list'); if (el) { el.innerHTML = listHtml(); localize(el); } }
+function listHtml(){
+  const arr = visibleReqs();
+  if (!arr.length) return `<div class="card empty">${I('search',30)}<p>ไม่พบรายการที่ตรงกับเงื่อนไข</p>${can('create') ? `<button class="btn pri sm" data-act="new">${I('plus',16)} เพิ่มรายการ</button>` : ''}</div>`;
+  return arr.map(reqCard).join('');
+}
+function reqCard(r){
+  const st = dueState(r);
+  const nLogs = S.logs.filter(l => l.request_id === r.id).length;
+  return `
+    <article class="card req due-${st}" data-act="open" data-id="${r.id}">
+      <div class="row">
+        <span class="chip ${STATUS[r.status][1]}">${STATUS[r.status][0]}</span>
+        <span class="due-txt ${st}">${dueText(r)}</span>
+      </div>
+      <div class="jr">${esc(r.jr_no || 'ยังไม่มีเลข JR')} · ${esc(r.category)}</div>
+      <div class="cust">${esc(r.customer)} — ${esc(r.model_name)}${r.model_no ? ` (${esc(r.model_no)})` : ''}</div>
+      <div class="ttl">${esc(r.title)}</div>
+      <div class="meta">
+        <span>${I('img',15)} ${r.images.length}</span>
+        <span>${I('chat',15)} ${nLogs}</span>
+        <span>${I('clock',15)} ครบกำหนด ${fmtDate(r.due_date)}</span>
+      </div>
+    </article>`;
+}
+
+/* ---- Create / edit form ---- */
+function blankDraft(){
+  return { id:null, meeting_date:addDays(0), customer:'', model_name:'', model_no:'', jr_no:'',
+    category:S.categories[0] || 'Other', title:'', description:'', due_date:addDays(7), images:[] };
+}
+function draftFrom(r){
+  return { id:r.id, meeting_date:r.meeting_date, customer:r.customer, model_name:r.model_name,
+    model_no:r.model_no||'', jr_no:r.jr_no||'', category:r.category, title:r.title,
+    description:r.description||'', due_date:r.due_date, images:[...r.images] };
+}
+function syncDraft(){
+  if (!S.draft) return;
+  document.querySelectorAll('[data-f]').forEach(el => { S.draft[el.dataset.f] = el.value; });
+}
+function thumb(src, i, k){
+  return `<div class="thumb"><img src="${src}" alt="รูปที่ ${i+1}"><button type="button" class="thumb-x" data-act="rm-img" data-k="${k}" data-i="${i}" aria-label="ลบรูปนี้">${I('close',14)}</button></div>`;
+}
+PAGES.form = () => {
+  if (!S.draft) S.draft = blankDraft();
+  const d = S.draft, E = S.errs || {};
+  const custs = [...new Set(S.requests.map(r => r.customer))].sort();
+  const fld = (lab, key, type='text', req=false, extra='') =>
+    `<div class="field"><label for="f-${key}">${lab}${req ? ' <em>*</em>' : ''}</label>
+     <input id="f-${key}" data-f="${key}" type="${type}" value="${esc(d[key])}" ${extra}>
+     ${E[key] ? `<span class="err">${E[key]}</span>` : ''}</div>`;
+  return {
+    title: d.id ? 'แก้ไขรายการ' : 'เพิ่มรายการใหม่',
+    back: true,
+    html: `
+      <datalist id="dl-cust">${custs.map(c => `<option value="${esc(c)}"></option>`).join('')}</datalist>
+      <form class="form" onsubmit="return false">
+        ${fld('วันที่ประชุม','meeting_date','date')}
+        ${fld('ลูกค้า','customer','text',true,'list="dl-cust" autocomplete="off" placeholder="พิมพ์หรือเลือกลูกค้าเดิม"')}
+        <div class="row2">
+          ${fld('ชื่อโมเดล','model_name','text',true,'placeholder="เช่น AP-220"')}
+          ${fld('รหัสโมเดล','model_no','text',false,'placeholder="เช่น AP220-A"')}
+        </div>
+        ${fld('เลขที่อ้างอิง (JR No.)','jr_no','text',false,'placeholder="เช่น JR-2612-009"')}
+        <div class="field">
+          <span class="lbl2">หมวดหมู่</span>
+          <div class="pills">${S.categories.map(c => `<button type="button" class="pill ${d.category===c?'on':''}" data-act="cat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+        </div>
+        ${fld('หัวข้อเรื่อง','title','text',true,'placeholder="สรุปสั้น ๆ"')}
+        <div class="field">
+          <label for="f-description">รายละเอียด</label>
+          <textarea id="f-description" data-f="description" placeholder="อธิบายปัญหาหรือสิ่งที่ต้องทำ">${esc(d.description)}</textarea>
+        </div>
+        ${fld('วันที่ต้องการ (กำหนดเสร็จ)','due_date','date',true)}
+        <div class="field">
+          <span class="lbl2">รูปภาพประกอบ (${d.images.length}/10)</span>
+          <div class="thumbs">${d.images.map((s,i) => thumb(s,i,'draft')).join('')}</div>
+          <div class="row2">
+            <label class="btn file">${I('camera',18)} ถ่ายรูป<input type="file" accept="image/*" capture="environment" data-img="draft" hidden></label>
+            <label class="btn file">${I('img',18)} เลือกจากคลัง<input type="file" accept="image/*" multiple data-img="draft" hidden></label>
+          </div>
+          <span class="muted sm">บีบอัดอัตโนมัติ กว้างไม่เกิน 1280px คุณภาพ 0.8 ก่อนเก็บ</span>
+        </div>
+        <button type="button" class="btn acc block" data-act="save-req">บันทึกรายการ</button>
+      </form>`
+  };
+};
+
+function saveReq(){
+  syncDraft();
+  const d = S.draft, E = {};
+  if (!d.customer.trim()) E.customer = 'กรุณาระบุชื่อลูกค้า';
+  if (!d.model_name.trim()) E.model_name = 'กรุณาระบุชื่อโมเดล';
+  if (!d.title.trim()) E.title = 'กรุณาระบุหัวข้อเรื่อง';
+  if (!d.due_date) E.due_date = 'กรุณาระบุวันที่ต้องการ';
+  S.errs = E;
+  if (Object.keys(E).length) { toast('กรุณากรอกข้อมูลที่จำเป็นให้ครบ'); render(); return; }
+  const clean = {
+    customer: d.customer.trim(), model_name: d.model_name.trim(), model_no: d.model_no.trim(),
+    jr_no: d.jr_no.trim(), category: d.category, title: d.title.trim(), description: d.description.trim(),
+    meeting_date: d.meeting_date, due_date: d.due_date, images: [...d.images]
+  };
+  if (d.id) {
+    const r = getReq(d.id);
+    Object.assign(r, clean, { updated_at: Date.now() });
+    S.logs.push({ id: nid('l'), request_id: r.id, ts: Date.now(), by: S.me.id, comment: 'แก้ไขข้อมูลรายการ', status_changed_to: null, attachments: [] });
+    S.draft = null; S.errs = {};
+    toast('บันทึกการแก้ไขแล้ว');
+    back();
+    return;
+  }
+  const r = { id: nid('r'), status: 'pending', created_by: S.me.id, created_at: Date.now(), updated_at: Date.now(), ...clean };
+  S.requests.push(r);
+  S.draft = null; S.errs = {};
+  toast('บันทึกรายการแล้ว');
+  S.hist = []; S.page = 'detail'; S.params = { id: r.id };
+  render(); window.scrollTo(0,0);
+}
+
+/* ---- Detail & timeline ---- */
+PAGES.detail = () => {
+  const r = getReq(S.params.id);
+  if (!r) return { title: 'ไม่พบรายการ', back: true, html: `<div class="card empty"><p>รายการนี้ถูกลบแล้ว</p></div>` };
+  const st = dueState(r);
+  const logs = S.logs.filter(l => l.request_id === r.id).sort((a,b) => a.ts - b.ts);
+  const tl = [
+    { ts: r.created_at, by: r.created_by, comment: 'สร้างรายการ', status: null, att: [], src: null },
+    ...logs.map(l => ({ ts: l.ts, by: l.by, comment: l.comment, status: l.status_changed_to, att: l.attachments, src: 'l:' + l.id }))
+  ];
+  const canE = can('edit');
+  return {
+    title: esc(r.jr_no || 'รายการใหม่'),
+    back: true,
+    actions: `${can('export') ? `<button class="ibtn" data-act="report-open" data-id="${r.id}" aria-label="ส่งออกรายงาน A4">${I('export',20)}</button>` : ''}${canE ? `<button class="ibtn" data-act="edit" data-id="${r.id}" aria-label="แก้ไขรายการ">${I('edit',20)}</button>` : ''}`,
+    html: `
+      <section class="card due-${st}">
+        <div class="row">
+          <span class="chip ${STATUS[r.status][1]}">${STATUS[r.status][0]}</span>
+          <span class="due-txt ${st}">${dueText(r)}</span>
+        </div>
+        <h2 class="det-t">${esc(r.title)}</h2>
+        <dl class="kv">
+          <dt>JR No.</dt><dd>${esc(r.jr_no || '-')}</dd>
+          <dt>ลูกค้า</dt><dd>${esc(r.customer)}</dd>
+          <dt>โมเดล</dt><dd>${esc(r.model_name)}${r.model_no ? ` (${esc(r.model_no)})` : ''}</dd>
+          <dt>หมวดหมู่</dt><dd>${esc(r.category)}</dd>
+          <dt>วันที่ประชุม</dt><dd>${fmtDate(r.meeting_date)}</dd>
+          <dt>วันที่ต้องการ</dt><dd>${fmtDate(r.due_date)}</dd>
+          <dt>สร้างโดย</dt><dd>${esc(userName(r.created_by))} · ${fmtDT(r.created_at)}</dd>
+        </dl>
+        <p class="desc">${esc(r.description || 'ไม่มีรายละเอียดเพิ่มเติม')}</p>
+        ${can('delete') ? `<button class="btn danger block" data-act="del-ask" data-id="${r.id}">${I('trash',18)} ลบรายการ</button>` : ''}
+      </section>
+
+      <section class="card">
+        <div class="lbl">รูปภาพประกอบ (${r.images.length})</div>
+        ${r.images.length
+          ? `<div class="gallery">${r.images.map((src,i) => `<img src="${src}" alt="รูปที่ ${i+1}" data-act="lb" data-src="r:${r.id}" data-i="${i}">`).join('')}</div>`
+          : '<p class="muted sm">ยังไม่มีรูปภาพ</p>'}
+      </section>
+
+      ${canE ? `
+      <section class="card">
+        <h2>อัปเดตงาน</h2>
+        <div class="field">
+          <label for="upt">บันทึกความคืบหน้า / การแก้ไข <em>*</em></label>
+          <textarea id="upt" placeholder="เช่น เปลี่ยนแผ่นรองแล้ว รอทดสอบ" oninput="S.upText=this.value">${esc(S.upText)}</textarea>
+        </div>
+        <div class="lbl">อัปเดตสถานะ (ไม่บังคับ)</div>
+        <div class="pills">${[['', 'ไม่เปลี่ยน'], ...Object.keys(STATUS).map(k => [k, STATUS[k][0]])].map(([v,l]) =>
+          `<button class="pill ${S.upStatus===v?'on':''}" data-act="pick-status" data-v="${v}">${l}</button>`).join('')}</div>
+        <div class="lbl">รูปหลังแก้ไข (${S.upImgs.length}/5)</div>
+        <div class="thumbs">${S.upImgs.map((s,i) => thumb(s,i,'up')).join('')}</div>
+        <label class="btn file block">${I('camera',18)} แนบรูป<input type="file" accept="image/*" multiple data-img="up" hidden></label>
+        <button class="btn acc block" data-act="post-update" data-id="${r.id}">บันทึกอัปเดต</button>
+      </section>` : ''}
+
+      <section class="card">
+        <h2>ประวัติการอัปเดต</h2>
+        <div class="tl">${tl.map(t => `
+          <div class="tl-i">
+            <div class="when">${fmtDT(t.ts)} · ${esc(userName(t.by))}</div>
+            <p>${esc(t.comment)}</p>
+            ${t.status ? `<span class="chip ${STATUS[t.status][1]}">เปลี่ยนสถานะเป็น ${STATUS[t.status][0]}</span>` : ''}
+            ${t.att && t.att.length ? `<div class="thumbs">${t.att.map((s,i) => `<img class="tl-img" src="${s}" alt="รูปประกอบ ${i+1}" data-act="lb" data-src="${t.src}" data-i="${i}">`).join('')}</div>` : ''}
+          </div>`).join('')}
+        </div>
+      </section>`
+  };
+};
+
+function postUpdate(id){
+  const r = getReq(id);
+  const txt = S.upText.trim();
+  if (!txt) { toast('กรุณาพิมพ์บันทึกความคืบหน้า'); const t = $('upt'); if (t) t.focus(); return; }
+  const change = S.upStatus && S.upStatus !== r.status ? S.upStatus : null;
+  S.logs.push({ id: nid('l'), request_id: id, ts: Date.now(), by: S.me.id, comment: txt, status_changed_to: change, attachments: [...S.upImgs] });
+  if (change) r.status = change;
+  r.updated_at = Date.now();
+  resetUpdate();
+  toast('บันทึกอัปเดตแล้ว' + (change ? ` · สถานะเป็น ${STATUS[change][0]}` : ''));
+  render();
+}
+function deleteReq(id){
+  S.requests = S.requests.filter(r => r.id !== id);
+  S.logs = S.logs.filter(l => l.request_id !== id);
+  toast('ลบรายการแล้ว');
+  tab('dash');
+}
+
+/* ---- Dashboard ---- */
+const TH_M = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+function lrPct(vals){
+  const tot = vals.reduce((a,b) => a+b, 0);
+  if (!tot) return vals.map(() => 0);
+  const raw = vals.map(v => v*100/tot);
+  const fl = raw.map(Math.floor);
+  let rem = 100 - fl.reduce((a,b) => a+b, 0);
+  raw.map((r,i) => [r - fl[i], i]).sort((a,b) => b[0]-a[0]).slice(0, rem).forEach(([,i]) => fl[i]++);
+  return fl;
+}
+const PIE_COLORS = ['#38BDF8','#FB923C','#34D399','#F472B6','#A78BFA','#FBBF24','#60A5FA','#2DD4BF','#94A3B8','#A3E635'];
+function donutSvg(items, total){
+  const C = 2 * Math.PI * 55;
+  let segs = '';
+  if (!total) {
+    segs = `<circle cx="75" cy="75" r="55" fill="none" stroke="var(--line)" stroke-width="22"/>`;
+  } else {
+    let cum = 0;
+    items.forEach(it => {
+      if (!it.n) return;
+      const frac = it.n / total, dash = Math.max(0, frac * C - 2);
+      segs += `<circle cx="75" cy="75" r="55" fill="none" stroke="${it.color}" stroke-width="22" stroke-dasharray="${dash.toFixed(2)} ${(C-dash).toFixed(2)}" stroke-dashoffset="${(-cum*C).toFixed(2)}" transform="rotate(-90 75 75)"/>`;
+      cum += frac;
+    });
+  }
+  return `<svg class="donut" viewBox="0 0 150 150" role="img" aria-label="กราฟโดนัทสัดส่วนประเภทปัญหา">
+    ${segs}
+    <text x="75" y="72" text-anchor="middle" font-size="20" font-weight="700" fill="var(--ink)">${total}</text>
+    <text x="75" y="90" text-anchor="middle" font-size="10" fill="var(--muted)">งานทั้งหมด</text>
+  </svg>`;
+}
+
+PAGES.board = () => {
+  const total = S.requests.length;
+  const done = S.requests.filter(r => r.status === 'done').length;
+  const pct = total ? done * 100 / total : 0;
+  const open = S.requests.filter(r => r.status === 'pending' || r.status === 'in_progress').length;
+  const now = new Date(), cur = new Date(now.getFullYear(), now.getMonth(), 1);
+  const months = [];
+  for (let i = 11; i >= 0; i--) {
+    const d = new Date(cur.getFullYear(), cur.getMonth() - i, 1);
+    const key = `${d.getFullYear()}-${p2(d.getMonth()+1)}`;
+    months.push({ label: TH_M[d.getMonth()], n: S.requests.filter(r => r.meeting_date.slice(0,7) === key).length });
+  }
+  const maxM = Math.max(1, ...months.map(m => m.n));
+  const W = 360, H = 200, pad = 24, slot = (W - pad*2) / 12, base = 160, top = 26;
+  const bars = months.map((m,i) => {
+    const h = m.n / maxM * (base - top), x = pad + i*slot + slot*0.2, bw = slot*0.6;
+    return `<rect class="bar" x="${x.toFixed(1)}" y="${(base-h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="6" fill="url(#barG)"/>
+      <text x="${(x+bw/2).toFixed(1)}" y="${(base-h-4).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--ink)">${m.n}</text>
+      <text x="${(x+bw/2).toFixed(1)}" y="${base+15}" text-anchor="middle" font-size="9.5" fill="var(--muted)">${m.label}</text>`;
+  }).join('');
+  const cats = S.categories.map(c => ({ c, n: countCat(c) }));
+  const shares = lrPct(cats.map(x => x.n));
+  return {
+    title: 'Dashboard',
+    actions: can('export') ? `<button class="btn sm" data-act="go" data-v="export">${I('export',16)} ส่งออก</button>` : '',
+    html: `
+      <section class="card">
+        <div class="lbl">ภาพรวมงานทั้งหมด</div>
+        <div class="stats stats-2">
+          <div class="stat stat-a"><b>${total}</b><span>งานทั้งหมด</span></div>
+          <div class="stat stat-ok"><b>${done}</b><span>งานที่ปิดแล้ว</span></div>
+          <div class="stat stat-y"><b>${pct.toFixed(1)}%</b><span>%Yield</span></div>
+          <div class="stat stat-s"><b>${open}</b><span>งานที่ยังไม่ปิด</span></div>
+        </div>
+        <p class="muted sm">%Yield = งานที่ปิดแล้ว (เสร็จสิ้น) ÷ งานทั้งหมด × 100 โดยงานยกเลิกนับอยู่ในงานทั้งหมด</p>
+      </section>
+      <section class="card">
+        <div class="lbl">จำนวนงานทั้งหมดในแต่ละเดือน (ตามวันที่ประชุม 12 เดือนล่าสุด)</div>
+        <svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟแท่งจำนวนงานทั้งหมดในแต่ละเดือน">
+          <defs><linearGradient id="barG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7DD3FC"/><stop offset="1" stop-color="#0EA5E9"/></linearGradient></defs>
+          <line x1="${pad}" x2="${W-pad}" y1="${base}" y2="${base}" stroke="var(--line)"/>
+          ${bars}
+        </svg>
+      </section>
+      <section class="card">
+        <div class="seg">${[['all','แบบรวม'],['cat','แยกประเภท']].map(([v,l]) =>
+          `<button class="${S.boardTab===v?'on':''}" data-act="board-tab" data-v="${v}">${l}</button>`).join('')}</div>
+        ${S.boardTab === 'all' ? `
+        <div class="lbl">สัดส่วนงานแต่ละประเภทปัญหา</div>
+        <div class="donut-wrap">
+          ${donutSvg(cats.map((x,i) => ({ n: x.n, color: PIE_COLORS[i % PIE_COLORS.length] })), total)}
+          <div class="legend">
+            ${cats.map((x,i) => `
+              <div class="lg-row">
+                <span class="sw" style="background:${PIE_COLORS[i % PIE_COLORS.length]}"></span>
+                <span class="lg-name">${esc(x.c)}</span>
+                <span class="lg-pct">${shares[i]}%</span>
+              </div>`).join('')}
+          </div>
+        </div>` : `
+        <div class="lbl">งานแต่ละประเภท (ทั้งหมด / เปิดอยู่ / ปิดแล้ว)</div>
+        ${cats.map((x,i) => {
+          const rs = S.requests.filter(r => r.category === x.c);
+          const op = rs.filter(r => r.status === 'pending' || r.status === 'in_progress').length;
+          const dn = rs.filter(r => r.status === 'done').length;
+          return `
+          <div class="cat-row2">
+            <span class="sw" style="background:${PIE_COLORS[i % PIE_COLORS.length]}"></span>
+            <div class="cat-main">
+              <div class="cat-name">${esc(x.c)}</div>
+              <div class="cat-sub">เปิดอยู่ ${op} · ปิดแล้ว ${dn}</div>
+            </div>
+            <div class="cat-tot"><b>${x.n}</b><span>${shares[i]}%</span></div>
+          </div>`; }).join('')}`}
+      </section>`
+  };
+};
+
+/* ---- Export ---- */
+PAGES.export = () => {
+  if (!can('export')) return { title: 'ส่งออกรายงาน', back: true, html: `<div class="card empty">${I('shield',30)}<p>บทบาทนี้ยังไม่ได้รับสิทธิ์ส่งออกรายงาน (เปิดได้ในหน้าทีมและสิทธิ์)</p></div>` };
+  const list = scopeReqs();
+  return {
+    title: 'ส่งออกรายงาน',
+    back: true,
+    html: `
+      <section class="card">
+        <div class="lbl">เลือกรายการที่จะส่งออก</div>
+        <div class="pills">${[['active','งานค้าง'],['over','เกินกำหนด'],['all','ทั้งหมด']].map(([v,l]) =>
+          `<button class="pill ${S.exportScope===v?'on':''}" data-act="exp-scope" data-v="${v}">${l}</button>`).join('')}</div>
+        <p class="muted sm">พบ ${list.length} รายการตามเงื่อนไข</p>
+        <button class="btn pri block" data-act="exp-csv">${I('export',18)} ดาวน์โหลดไฟล์ CSV (เปิดด้วย Excel ได้)</button>
+        <p class="muted sm">รอบนี้ใช้ CSV แบบ UTF-8 มี BOM เพื่อให้ภาษาไทยไม่เพี้ยนเมื่อเปิดใน Excel ไฟล์ .xlsx แท้จะเพิ่มในรอบสร้างแอพจริง</p>
+      </section>
+      <section class="card">
+        <div class="lbl">ข้อความสรุปสำหรับส่งเข้ากลุ่ม LINE ประชุม</div>
+        <button class="btn acc block" data-act="exp-line">${I('chat',18)} สร้างข้อความสรุป</button>
+        <textarea id="exp-text" class="mono" rows="10" style="margin-top:10px" placeholder="กดสร้างข้อความสรุปก่อน แล้วแก้ไขได้ตามต้องการ">${esc(S.exportText)}</textarea>
+        <button class="btn block" data-act="exp-copy" ${S.exportText ? '' : 'disabled'}>${I('copy',18)} คัดลอกข้อความ</button>
+      </section>`
+  };
+};
+function syncExport(){ const ta = $('exp-text'); if (ta) S.exportText = ta.value; }
+
+function buildLine(list){
+  const c = counts();
+  const L = [];
+  L.push(`สรุปงานจากการประชุม (JodNote) ประจำวันที่ ${fmtDate(ymd(new Date()))}`);
+  L.push(`งานค้าง ${c.active} | ใกล้ครบกำหนด ${c.soon} | เกินกำหนด ${c.over}`);
+  if (!list.length) L.push('', 'ไม่มีรายการตามเงื่อนไขที่เลือก');
+  const groups = [
+    ['เกินกำหนด',       r => dueState(r) === 'over'],
+    ['ใกล้ครบกำหนด',    r => dueState(r) === 'soon'],
+    ['กำลังทำ',         r => r.status === 'in_progress' && dueState(r) === 'ok'],
+    ['รอแก้ไข',         r => r.status === 'pending' && dueState(r) === 'ok'],
+    ['เสร็จสิ้น',       r => r.status === 'done']
+  ];
+  groups.forEach(([name, fn]) => {
+    const items = list.filter(fn);
+    if (!items.length) return;
+    L.push('', `[${name}] ${items.length} รายการ`);
+    items.forEach((r, i) => L.push(`${i+1}. ${r.jr_no || '-'} ${r.customer} / ${r.model_name}: ${r.title} (กำหนด ${fmtDate(r.due_date)})`));
+  });
+  L.push('', `ผู้สรุป: ${S.me.name}`);
+  return L.join('\n');
+}
+function exportCsv(){
+  syncExport();
+  const rows = scopeReqs();
+  if (!rows.length) { toast('ไม่มีรายการให้ส่งออกในเงื่อนไขนี้'); return; }
+  const head = ['วันที่ประชุม','JR No.','ลูกค้า','โมเดล','รหัสโมเดล','หมวดหมู่','หัวข้อ','รายละเอียด','วันที่ต้องการ','สถานะ','สถานะกำหนดส่ง','สร้างโดย','จำนวนรูป','จำนวนการอัปเดต'];
+  const cell = v => { const s = String(v ?? ''); return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s; };
+  const lines = [head.map(cell).join(',')];
+  rows.forEach(r => lines.push([
+    fmtDate(r.meeting_date), r.jr_no, r.customer, r.model_name, r.model_no, r.category, r.title,
+    r.description, fmtDate(r.due_date), STATUS[r.status][0], DUE_LABEL[dueState(r)], userName(r.created_by),
+    r.images.length, S.logs.filter(l => l.request_id === r.id).length
+  ].map(cell).join(',')));
+  const blob = new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `JodNote-${ymd(new Date())}.csv`;
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+  toast(`ดาวน์โหลด CSV ${rows.length} รายการแล้ว`);
+}
+function copyText(t){
+  if (!t) { toast('สร้างข้อความสรุปก่อน'); return; }
+  copyPlain(t, 'คัดลอกข้อความแล้ว วางในกลุ่ม LINE ได้เลย');
+}
+
+/* ---- Project Timeline: schedule grid (ITEM, JR NO., DESCRIPTION, MODEL, PROGRESS, START, END, Work Load) ---- */
+PAGES.ptl = () => {
+  if (!S.ptl) S.ptl = { model: '', cust: '', q: '', range: 120, st: 'open', cf: {} };
+  const F = S.ptl, CF = F.cf || {};
+  const DW = 22, LW = 258, MONTHS = TH_M;
+  const now = new Date(); now.setHours(0,0,0,0);
+  const today = now.getTime();
+  const from = today - 30 * DAY;
+  const N = Number(F.range);
+  const idx = s => Math.round((parseYmd(s).getTime() - from) / DAY);
+  const short = s => { const d = parseYmd(s); return `${p2(d.getDate())}/${p2(d.getMonth()+1)}`; };
+  const isClosed = r => r.status === 'done' || r.status === 'cancelled';
+  const prog = r => r.status === 'done' ? 100 : r.status === 'in_progress' ? 50 : 0;
+  const stateOf = r => r.status === 'done' ? 's-done' : dueState(r) === 'over' ? 's-over' : r.status === 'in_progress' ? 's-prog' : 's-pend';
+  const stLabel = { open: 'ยังไม่เสร็จ', all: 'ทั้งหมด', done: 'เสร็จแล้ว' };
+  const active = ['jr','ds','model','prog','sFrom','sTo','eFrom','eTo'].filter(k => CF[k]).length;
+
+  let rows = S.requests.filter(r => r.status !== 'cancelled');
+  if (F.st === 'open') rows = rows.filter(r => r.status !== 'done');
+  if (F.st === 'done') rows = rows.filter(r => r.status === 'done');
+  if (F.model) rows = rows.filter(r => r.model_name === F.model);
+  if (F.cust) rows = rows.filter(r => r.customer === F.cust);
+  const q = F.q.trim().toLowerCase();
+  if (q) rows = rows.filter(r => [r.jr_no, r.title].some(x => String(x || '').toLowerCase().includes(q)));
+  const lc = v => String(v || '').toLowerCase();
+  if (CF.jr) rows = rows.filter(r => lc(r.jr_no).includes(lc(CF.jr)));
+  if (CF.ds) rows = rows.filter(r => lc(r.title).includes(lc(CF.ds)));
+  if (CF.model) rows = rows.filter(r => r.model_name === CF.model);
+  if (CF.prog !== undefined && CF.prog !== '') rows = rows.filter(r => String(prog(r)) === String(CF.prog));
+  if (CF.sFrom) rows = rows.filter(r => r.meeting_date >= CF.sFrom);
+  if (CF.sTo) rows = rows.filter(r => r.meeting_date <= CF.sTo);
+  if (CF.eFrom) rows = rows.filter(r => r.due_date >= CF.eFrom);
+  if (CF.eTo) rows = rows.filter(r => r.due_date <= CF.eTo);
+  rows.sort((a, b) => (a.due_date < b.due_date ? -1 : a.due_date > b.due_date ? 1 : 0));
+
+  const models = [...new Set(S.requests.map(r => r.model_name))].sort();
+  const custs = [...new Set(S.requests.map(r => r.customer))].sort();
+  const openAll = S.requests.filter(r => !isClosed(r));
+  const late = openAll.filter(r => dueState(r) === 'over').length;
+
+  const WD = ['อา','จ','อ','พ','พฤ','ศ','ส'];
+  const days = [];
+  for (let i = 0; i < N; i++) {
+    const d = new Date(from + i * DAY);
+    days.push({ day: d.getDate(), wd: WD[d.getDay()], we: d.getDay() === 0 || d.getDay() === 6, td: from + i * DAY === today, m: d.getMonth(), y: d.getFullYear() });
+  }
+  const months = [];
+  days.forEach(d => {
+    const last = months[months.length - 1];
+    if (last && last.m === d.m && last.y === d.y) last.n++; else months.push({ m: d.m, y: d.y, n: 1 });
+  });
+  const monthRow = months.map(m => `<div class="gt-mh" style="width:${m.n*DW}px">${MONTHS[m.m]} ${String(m.y).slice(-2)}</div>`).join('');
+  const dayRow = days.map(d => `<div class="gt-dh ${d.td ? 'td' : d.we ? 'we' : ''}" style="width:${DW}px;height:20px">${d.day}</div>`).join('');
+  const wdRow = days.map(d => `<div class="gt-dh ${d.td ? 'td' : d.we ? 'we' : ''}" style="width:${DW}px;height:16px;font-size:9.5px">${d.wd}</div>`).join('');
+  const shade = `linear-gradient(to right, ${days.map((d, i) => `${d.td ? 'rgba(253,224,71,.4)' : d.we ? 'rgba(148,163,184,.16)' : 'transparent'} ${i*DW}px ${(i+1)*DW}px`).join(',')})`;
+  const todayIdx = Math.round((today - from) / DAY);
+
+  const wl = days.map((d, i) => {
+    const n = rows.filter(r => !isClosed(r) && idx(r.meeting_date) <= i && i <= idx(r.due_date)).length;
+    return `<div class="gt-wv" style="width:${DW}px;background:rgba(59,130,246,${Math.min(0.75, n*0.14).toFixed(2)})">${n || ''}</div>`;
+  }).join('');
+
+  const fbtn = (k, label) => `<button class="fbtn ${CF[k] ? 'on' : ''}" data-act="pt-filter" aria-label="ตัวกรอง ${label}" title="ตัวกรอง ${label}">▾</button>`;
+
+  const body = rows.map((r, i) => {
+    const a = idx(r.meeting_date), b = idx(r.due_date), p = prog(r);
+    let bar = '';
+    if (b >= 0 && a <= N - 1) {
+      const ca = Math.max(0, a), cb = Math.min(N - 1, b);
+      bar = `<div class="gt-b ${stateOf(r)}" data-act="open" data-id="${r.id}" style="left:${ca*DW}px;width:${(cb-ca+1)*DW}px"><div class="fl" style="width:${p}%"></div><span class="pc">${p}%</span></div>`;
+    }
+    return `
+      <div class="gt-row ${dueState(r) === 'over' ? 'over' : ''}">
+        <div class="gt-stk" style="width:${LW}px">
+          <div class="gt-c w-it">${i+1}</div>
+          <div class="gt-c w-jr" title="${esc(r.jr_no || '-')}">${esc(r.jr_no || '-')}</div>
+          <div class="gt-c w-ds">
+            <div class="ds-t" title="${esc(r.title)}">${esc(r.title)}</div>
+            <div class="ds-m">${esc(r.model_name)} · ${p}% · ${short(r.meeting_date)}→${short(r.due_date)}</div>
+          </div>
+        </div>
+        <div class="gt-tl" style="width:${N*DW}px;background:${shade}">
+          ${bar}
+          ${todayIdx >= 0 && todayIdx < N ? `<div class="gt-tod" style="left:${todayIdx*DW + DW/2}px"></div>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+
+  return {
+    title: 'Project Timeline',
+    html: `
+      <section class="card" style="padding:10px">
+        <div class="ptl-bar">
+          <div><label for="pt-c">ลูกค้า</label><select id="pt-c" onchange="S.ptl.cust=this.value;render()"><option value="">ทุกลูกค้า</option>${custs.map(c => `<option value="${esc(c)}" ${F.cust===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+          <div><label for="pt-m">Model</label><select id="pt-m" onchange="S.ptl.model=this.value;render()"><option value="">ทุก Model</option>${models.map(m => `<option value="${esc(m)}" ${F.model===m?'selected':''}>${esc(m)}</option>`).join('')}</select></div>
+          <div><label for="pt-r">ช่วงที่แสดง</label><select id="pt-r" onchange="S.ptl.range=+this.value;render()">${[60,120,180].map(n => `<option value="${n}" ${F.range==n?'selected':''}>${n} วัน</option>`).join('')}</select></div>
+          <div class="full"><label for="pt-q">ค้นหา</label><input id="pt-q" type="search" value="${esc(F.q)}" placeholder="JR / รายการ" onchange="S.ptl.q=this.value;render()"></div>
+          <div><label for="pt-s">สถานะงาน</label><select id="pt-s" onchange="S.ptl.st=this.value;render()">${Object.keys(stLabel).map(k => `<option value="${k}" ${F.st===k?'selected':''}>${stLabel[k]}</option>`).join('')}</select></div>
+        </div>
+        <div class="ptl-sum">${openAll.length} JR ยังไม่ Completed · เลยกำหนด ${late} · แสดง ${rows.length} รายการ · วันนี้ ${fmtDate(ymd(now))}</div>
+        <div class="ptl-cf">
+          <button class="btn sm ${active ? 'pri' : ''}" data-act="pt-filter">ตัวกรองคอลัมน์${active ? ` (${active})` : ''}</button>
+          ${active ? `<button class="btn sm" data-act="pt-clear">ล้างตัวกรอง</button>` : ''}
+        </div>
+        <div class="gt-scroll"><div class="gt-grid" style="width:${LW+N*DW}px">
+          <div class="gt-hdr" style="height:56px">
+            <div class="gt-stk" style="width:${LW}px">
+              <div class="gt-c w-it hc">ITEM</div>
+              <div class="gt-c w-jr hc">JR NO. ${fbtn('jr','JR NO.')}</div>
+              <div class="gt-c w-ds hc">DESCRIPTION ${fbtn('ds','DESCRIPTION')}</div>
+            </div>
+            <div class="gt-tl" style="width:${N*DW}px;height:56px;display:flex;flex-direction:column">
+              <div style="display:flex;height:20px">${monthRow}</div>
+              <div style="display:flex;height:20px">${dayRow}</div>
+              <div style="display:flex;height:16px">${wdRow}</div>
+            </div>
+          </div>
+          <div class="gt-wl" style="height:24px">
+            <div class="gt-stk" style="width:${LW}px;background:var(--bg)"><div class="gt-c" style="width:${LW}px;font-weight:700">จำนวนงานในแต่ละวัน (Work Load)</div></div>
+            <div class="gt-tl" style="width:${N*DW}px;display:flex">${wl}</div>
+          </div>
+          ${body || '<div class="empty" style="padding:14px">ไม่มีรายการตามเงื่อนไข</div>'}
+        </div></div>
+        <div class="gt-leg">
+          <span><i style="background:repeating-linear-gradient(135deg,#FCA5A5 0 4px,#F87171 4px 8px)"></i>เลยกำหนด</span>
+          <span><i style="background:#6366F1"></i>กำลังทำ</span>
+          <span><i style="background:#EFF6FF;border:1.5px dashed #2563EB"></i>ยังไม่เริ่ม</span>
+          <span><i style="background:#10B981"></i>เสร็จสิ้น</span>
+          <span><i style="background:#FDE047"></i>วันนี้</span>
+        </div>
+        <p class="muted sm" style="margin:6px 0 0">ความคืบหน้า: เสร็จสิ้น 100% · กำลังทำ 50% · รอแก้ไข 0% · แตะแถบเพื่อเปิดรายการ</p>
+      </section>`
+  };
+};
+
+
+/* ---- Per-JR report: one A4 page, print or save as PDF ---- */
+PAGES.report = () => {
+  const r = getReq(S.params.id);
+  if (!r || !can('export')) return { title: 'รายงาน A4', back: true, html: `<div class="card empty"><p>ไม่พบรายการ หรือบทบาทนี้ไม่มีสิทธิ์ส่งออก</p></div>` };
+  const logs = S.logs.filter(l => l.request_id === r.id).sort((a, b) => b.ts - a.ts).slice(0, 6);
+  const imgs = r.images.slice(0, 4);
+  return {
+    title: 'รายงาน A4', back: true,
+    actions: `<button class="btn pri sm" data-act="print">${I('export',16)} PDF</button>`,
+    html: `
+      <p class="muted sm">รายงานหนึ่งหน้า A4 กดปุ่ม PDF แล้วเลือก "บันทึกเป็น PDF" ในหน้าต่างพิมพ์</p>
+      <div class="a4">
+        <div class="r-top">
+          <div>
+            <div class="r-brand">${LOGO(28)} JodNote (จดโน๊ท)</div>
+            <h2 style="margin-top:6px">รายงานสรุปปัญหา · ${esc(r.jr_no || 'ยังไม่มีเลข JR')}</h2>
+          </div>
+          <div class="r-meta">พิมพ์เมื่อ ${fmtDT(Date.now())}<br>ผู้จัดทำ ${esc(S.me.name)}<br>${STATUS[r.status][0]}</div>
+        </div>
+        <div style="font-size:1.25em;font-weight:700">${esc(r.title)}</div>
+        <table>
+          <tr><td class="k">ลูกค้า</td><td>${esc(r.customer)}</td><td class="k">โมเดล</td><td>${esc(r.model_name)}${r.model_no ? ` (${esc(r.model_no)})` : ''}</td></tr>
+          <tr><td class="k">หมวดหมู่</td><td>${esc(r.category)}</td><td class="k">สถานะกำหนดส่ง</td><td>${dueText(r)}</td></tr>
+          <tr><td class="k">วันที่ประชุม</td><td>${fmtDate(r.meeting_date)}</td><td class="k">วันที่ต้องการ</td><td>${fmtDate(r.due_date)}</td></tr>
+          <tr><td class="k">ความคืบหน้า</td><td>${r.status === 'done' ? 100 : r.status === 'in_progress' ? 50 : 0}%</td><td class="k">สร้างโดย</td><td>${esc(userName(r.created_by))} · ${fmtDT(r.created_at)}</td></tr>
+        </table>
+        <div><h4>รายละเอียดปัญหา</h4><div class="r-desc">${esc(r.description || 'ไม่มีรายละเอียดเพิ่มเติม')}</div></div>
+        <div><h4>รูปภาพประกอบ (${r.images.length})</h4>
+          ${imgs.length ? `<div class="r-imgs">${imgs.map(s => `<img src="${s}" alt="">`).join('')}</div>` : '<div>ไม่มีรูปภาพ</div>'}
+        </div>
+        <div><h4>ประวัติการอัปเดตล่าสุด</h4>
+          <div class="r-hist">${logs.length ? logs.map(l => `<div><b>${fmtDT(l.ts)} · ${esc(userName(l.by))}</b> ${esc(l.comment)}${l.status_changed_to ? ` → ${STATUS[l.status_changed_to][0]}` : ''}</div>`).join('') : '<div>ยังไม่มีการอัปเดต</div>'}</div>
+        </div>
+        <div class="r-foot"><span>สร้างจาก JodNote · ${esc(r.jr_no || '')} · ${VERSION}</span><div class="r-sign">ผู้รับทราบ</div></div>
+      </div>`
+  };
+};
+
+/* ---- More: every secondary button lives here ---- */
+PAGES.more = () => {
+  const me = S.me;
+  const row = (act, v, ic, title, cap, tone = '') => `
+    <button class="mrow ${tone}" data-act="${act}"${v ? ` data-v="${v}"` : ''}>
+      <span class="mic">${I(ic,20)}</span>
+      <span class="mtx"><b>${title}</b>${cap ? `<small>${cap}</small>` : ''}</span>
+      <span class="mchev">${I('chev',18)}</span>
+    </button>`;
+  return {
+    title: 'More',
+    html: `
+      <section class="card mprof">
+        ${avatarHtml(me, 56)}
+        <div class="mpi"><b>${esc(me.name)}</b><span class="muted sm">${esc(me.position || 'ยังไม่ได้ระบุตำแหน่ง')}</span>
+          <span class="chip rolechip" style="margin-top:4px;align-self:flex-start">${ROLES[role()][0]}</span></div>
+      </section>
+      <section class="card">
+        <div class="lbl">ทีมงาน</div>
+        ${row('go','members','users','สมาชิก',`${S.users.length} คนในทีม`)}
+        ${row('go','team','key','ทีมและสิทธิ์','รหัสเชิญ คำขอเข้าร่วม และสิทธิ์การใช้งาน')}
+        ${row('go','history','history','ประวัติการทำงาน','อัปเดตและการเปลี่ยนสถานะล่าสุด')}
+      </section>
+      <section class="card">
+        <div class="lbl">บัญชีและระบบ</div>
+        ${row('go','profile','profile','โปรไฟล์','ชื่อ ตำแหน่ง เบอร์โทร และรูปโปรไฟล์')}
+        ${row('go','settings','gear','ตั้งค่า','หมวดหมู่ปัญหาและมุมมองทดสอบ')}
+        ${row('go','about','info','เกี่ยวกับแอพ',`เวอร์ชัน ${VERSION}`)}
+      </section>
+      <section class="card">
+        <div class="lbl">การแสดงผล</div>
+        ${row('theme','','moon','โหมดมืด-สว่าง',`ตอนนี้: โหมด${S.theme==='light'?'สว่าง':'มืด'} · กดเพื่อสลับ`)}
+      </section>
+      <section class="card">
+        ${row('logout','','logout','ออกจากระบบ','', 'danger')}
+      </section>
+      <div class="center muted sm">JodNote (จดโน๊ท) by Monte · ${VERSION}</div>`
+  };
+};
+
+/* ---- Profile ---- */
+PAGES.profile = () => {
+  const me = S.me;
+  if (!S.pdraft) S.pdraft = { name: me.name, position: me.position || '', phone: me.phone || '', photo: me.photo || '' };
+  const d = S.pdraft, E = S.errs || {};
+  return {
+    title: 'โปรไฟล์', back: true,
+    html: `
+      <section class="card center">
+        ${d.photo ? `<img class="pf-img" src="${d.photo}" alt="รูปโปรไฟล์">` : `<span class="av pf-av" style="margin:0 auto">${esc(initials(d.name || me.name))}</span>`}
+        <div class="row2" style="margin-top:14px">
+          <label class="btn file">${I('camera',18)} เปลี่ยนรูป<input type="file" accept="image/*" data-img="avatar" hidden></label>
+          <button class="btn" data-act="avatar-rm" ${d.photo ? '' : 'disabled'}>${I('trash',18)} ลบรูป</button>
+        </div>
+      </section>
+      <section class="card">
+        <div class="field"><label for="pf-name">ชื่อ-นามสกุล <em>*</em></label>
+          <input id="pf-name" value="${esc(d.name)}" oninput="S.pdraft.name=this.value" aria-label="ชื่อ-นามสกุล">
+          ${E.pname ? `<span class="err">${E.pname}</span>` : ''}</div>
+        <div class="field"><label for="pf-pos">ตำแหน่ง</label>
+          <input id="pf-pos" value="${esc(d.position)}" placeholder="เช่น วิศวกรกระบวนการ" oninput="S.pdraft.position=this.value"></div>
+        <div class="field"><label for="pf-phone">เบอร์โทรศัพท์</label>
+          <input id="pf-phone" type="tel" value="${esc(d.phone)}" placeholder="0XX-XXX-XXXX" oninput="S.pdraft.phone=this.value"></div>
+        <div class="field"><label>อีเมล (เปลี่ยนไม่ได้)</label><input value="${esc(me.email)}" disabled></div>
+        <div class="field"><label>สิทธิ์การใช้งาน</label><input value="${ROLES[role()][0]}" disabled></div>
+        <button class="btn acc block" data-act="profile-save">บันทึกโปรไฟล์</button>
+      </section>
+      <section class="card">
+        <div class="lbl">รหัสเชิญของฉัน</div>
+        <div class="row" style="justify-content:space-between"><span class="code">${esc(me.code || 'ยังไม่มีรหัส')}</span>
+          ${me.code ? `<button class="ibtn" data-act="copy-code" data-v="${esc(me.code)}" aria-label="คัดลอกรหัส">${I('copy',18)}</button>` : ''}</div>
+        <p class="muted sm" style="margin:8px 0 0">ผู้ที่ใช้รหัสนี้ต้องรอหัวหน้าทีมอนุมัติ ยกเว้นรหัสของหัวหน้าทีมที่เข้าทีมได้ทันที</p>
+      </section>`
+  };
+};
+
+/* ---- Members (current organisation members) ---- */
+PAGES.members = () => {
+  const admin = can('members');
+  return {
+    title: 'สมาชิก', back: true,
+    html: `
+      <section class="card">
+        <div class="lbl">สมาชิกทั้งหมด ${S.users.length} คน</div>
+        ${S.users.map(u => {
+          const self = u.id === S.me.id, editable = admin && !self;
+          return `
+            <div class="urow" ${editable ? `data-act="mem" data-id="${u.id}" role="button"` : ''}>
+              ${avatarHtml(u, 40)}
+              <div class="info">
+                <div class="nm">${esc(u.name)}${self ? ' (คุณ)' : ''}</div>
+                <div class="em">${esc(u.position || u.email)}</div>
+                <div class="row" style="margin-top:6px;justify-content:flex-start;gap:6px">
+                  <span class="chip rolechip">${ROLES[u.role][0]}</span>
+                  <span class="chip">${PROV[u.provider] || u.provider}</span>
+                  ${u.pending ? '<span class="chip st-cancel">รอปรับสิทธิ์</span>' : ''}
+                </div>
+              </div>
+              ${editable ? I('gear',18) : ''}
+            </div>`;
+        }).join('')}
+      </section>
+      ${admin ? '' : '<p class="muted sm">เฉพาะผู้ที่มีสิทธิ์จัดการสมาชิกเท่านั้นที่เปลี่ยนสิทธิ์หรือนำออกได้</p>'}`
+  };
+};
+function memberSheet(id){
+  const u = getUser(id); if (!u) return;
+  const self = u.id === S.me.id;
+  openSheet(`
+    <h3>${esc(u.name)}</h3>
+    <p class="muted sm">${esc(u.email)}</p>
+    <div class="lbl" style="margin-top:12px">กำหนดสิทธิ์</div>
+    <div class="roles">${Object.keys(ROLES).map(k => `<button class="pill ${u.role===k?'on':''}" data-act="mem-role" data-id="${u.id}" data-v="${k}" ${self?'disabled':''}>${ROLES[k][0]}</button>`).join('')}</div>
+    <p class="muted sm">${self ? 'ไม่สามารถเปลี่ยนสิทธิ์ของตัวเองได้' : ROLES[u.role][1]}</p>
+    ${self ? '' : `<button class="btn danger block" data-act="mem-remove" data-id="${u.id}">นำออกจากทีม</button>`}
+    <button class="btn block" data-act="sheet-close">ปิด</button>`);
+}
+
+/* ---- Team: invite code, join approvals, permission matrix ---- */
+PAGES.team = () => {
+  const canM = can('members'), admin = role() === 'admin';
+  const adminAcc = S.users.find(u => u.role === 'admin' && u.code) || S.me;
+  return {
+    title: 'ทีมและสิทธิ์', back: true,
+    actions: canM ? `<button class="btn pri sm" data-act="ja-open">${I('plus',16)} เพิ่มผู้สมัคร</button>` : '',
+    html: `
+      ${canM ? '' : `<div class="banner">${I('shield',18)} บัญชีนี้ดูได้อย่างเดียว การอนุมัติและการกำหนดสิทธิ์เป็นของหัวหน้าทีม</div>`}
+      <section class="card">
+        <div class="lbl">รหัสเชิญของทีม</div>
+        <p class="sm muted" style="margin:0 0 10px">รหัสของหัวหน้าทีมเข้าทีมได้ทันที ส่วนรหัสของสมาชิกคนอื่นต้องรอหัวหน้าทีมอนุมัติ</p>
+        <div class="row">
+          <span class="code">${esc(adminAcc.code)}</span>
+          <div class="row" style="gap:6px;flex-wrap:nowrap">
+            <button class="ibtn" data-act="copy-code" data-v="${esc(adminAcc.code)}" aria-label="คัดลอกรหัส">${I('copy',18)}</button>
+            ${admin ? `<button class="btn sm" data-act="code-regen">สร้างรหัสใหม่</button>` : ''}
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="lbl">ผู้สมัครรออนุมัติ (${S.joinReqs.length})</div>
+        ${S.joinReqs.length ? S.joinReqs.map(j => `
+          <div class="jq">
+            <div class="nm">${esc(j.name)}</div>
+            <div class="em">${esc(j.email)} · ชวนโดย ${esc(userName(j.invitedBy))}</div>
+            ${canM ? `<div class="row" style="justify-content:flex-end;margin-top:8px">
+              <button class="btn sm danger" data-act="jr-reject" data-id="${j.id}">ปฏิเสธ</button>
+              <button class="btn sm pri" data-act="jr-open" data-id="${j.id}">อนุมัติ</button></div>` : ''}
+          </div>`).join('') : '<p class="muted sm">ไม่มีคำขอที่รออนุมัติ</p>'}
+      </section>
+      <section class="card">
+        <div class="lbl">สิทธิ์การใช้งานแต่ละบทบาท</div>
+        <p class="sm muted" style="margin:0 0 6px">${admin ? 'กด เปิด / ปิด เพื่อกำหนดสิทธิ์ของวิศวกรและผู้ดู หัวหน้าทีมมีสิทธิ์ทั้งหมดเสมอ' : 'เฉพาะหัวหน้าทีมเท่านั้นที่กำหนดสิทธิ์ได้ ค่าด้านล่างเป็นค่าปัจจุบัน'}</p>
+        <div class="pm" style="border-bottom:1px solid var(--line)"><span class="sm muted" style="font-weight:700">สิทธิ์</span><span class="fix">วิศวกร</span><span class="fix">ผู้ดู</span></div>
+        ${PERMS.map(([k,l,desc]) => `
+          <div class="pm"><div>${l}<small>${desc}</small></div>
+            ${['editor','viewer'].map(r => `<button class="tg ${S.perms[r][k] ? 'on' : ''}" data-act="perm" data-r="${r}" data-k="${k}" ${admin ? '' : 'disabled'}>${S.perms[r][k] ? 'เปิด' : 'ปิด'}</button>`).join('')}
+          </div>`).join('')}
+        <p class="sm muted" style="margin:8px 0 0">หัวหน้าทีมมีสิทธิ์ทุกข้อเสมอ และแก้ไขค่าของหัวหน้าทีมไม่ได้</p>
+      </section>`
+  };
+};
+function approveSheet(id){
+  const j = S.joinReqs.find(x => x.id === id); if (!j) return;
+  openSheet(`<h3>อนุมัติ ${esc(j.name)}</h3>
+    <p class="muted sm">เลือกสิทธิ์เริ่มต้นก่อนเข้าทีม</p>
+    <div class="roles" style="margin-top:10px">${['admin','editor','viewer'].map(k => `<button class="pill ${S.jrRole===k?'on':''}" data-act="jr-role" data-id="${id}" data-v="${k}">${ROLES[k][0]}</button>`).join('')}</div>
+    <p class="muted sm">${ROLES[S.jrRole][1]}</p>
+    <button class="btn pri block" data-act="jr-approve" data-id="${id}">อนุมัติและเพิ่มเข้าทีม</button>
+    <button class="btn block" data-act="sheet-close">ยกเลิก</button>`);
+}
+function joinSheet(){
+  openSheet(`<h3>เพิ่มผู้สมัครด้วยรหัสเชิญ</h3>
+    <div class="field" style="margin-top:12px"><label for="ja-name">ชื่อ-นามสกุล</label><input id="ja-name"></div>
+    <div class="field"><label for="ja-email">อีเมล</label><input id="ja-email" type="email" placeholder="name@company.com"></div>
+    <div class="field"><label for="ja-code">รหัสเชิญ</label><input id="ja-code" class="mono" placeholder="เช่น JN-ADM-7K2Q"></div>
+    <p class="muted sm">รหัสของหัวหน้าทีม: เข้าทีมได้ทันที · รหัสของสมาชิกคนอื่น: ต้องรอหัวหน้าทีมอนุมัติ</p>
+    <button class="btn pri block" data-act="ja-submit">ยืนยัน</button>
+    <button class="btn block" data-act="sheet-close">ยกเลิก</button>`);
+}
+
+/* ---- History: every update and status change across requests ---- */
+PAGES.history = () => {
+  const feed = [
+    ...S.requests.map(r => ({ ts: r.created_at, by: r.created_by, req: r, text: 'สร้างรายการ', st: null })),
+    ...S.logs.map(l => ({ ts: l.ts, by: l.by, req: getReq(l.request_id), text: l.comment, st: l.status_changed_to }))
+  ].filter(x => x.req).sort((a,b) => b.ts - a.ts);
+  return {
+    title: 'ประวัติการทำงาน', back: true,
+    html: `
+      <section class="card">
+        <div class="lbl">ทุกการอัปเดตล่าสุด (${feed.length})</div>
+        ${feed.length ? feed.map(x => `
+          <div class="urow" data-act="open" data-id="${x.req.id}" role="button">
+            <div class="info">
+              <div class="when">${fmtDT(x.ts)} · ${esc(userName(x.by))}</div>
+              <div class="nm">${esc(x.req.jr_no || 'รายการใหม่')} · ${esc(x.req.title)}</div>
+              <div class="em" style="white-space:normal">${esc(x.text)}</div>
+            </div>
+            ${x.st ? `<span class="chip ${STATUS[x.st][1]}">${STATUS[x.st][0]}</span>` : ''}
+          </div>`).join('') : '<p class="muted sm">ยังไม่มีประวัติ</p>'}
+      </section>`
+  };
+};
+
+/* ---- Settings: categories, test view, reset ---- */
+PAGES.settings = () => {
+  const me = S.me, admin = can('categories'), v = S.viewAs || 'acc', cats = S.categories;
+  return {
+    title: 'ตั้งค่า', back: true,
+    html: `
+      <section class="card">
+        <div class="row" style="justify-content:flex-start;gap:12px">
+          ${avatarHtml(me, 52)}
+          <div style="min-width:0;flex:1">
+            <div style="font-weight:700;font-size:16px">${esc(me.name)}</div>
+            <div class="muted sm" style="word-break:break-all">${esc(me.email)}</div>
+            <div class="row" style="margin-top:6px;justify-content:flex-start;gap:6px">
+              <span class="chip">${me.provider === 'google' ? 'เข้าสู่ระบบด้วย Google' : 'อีเมล'}</span>
+              <span class="chip rolechip">${ROLES[me.role][0]}</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="lbl">หมวดหมู่ปัญหา (${cats.length})</div>
+        ${cats.map((c,i) => `
+          <div class="catrow">
+            <span class="nm">${esc(c)}</span>
+            <span class="muted sm">${countCat(c)} รายการ</span>
+            ${admin ? `
+              <button class="ibtn" data-act="cat-up" data-i="${i}" ${i===0?'disabled':''} aria-label="เลื่อนขึ้น">${I('up',18)}</button>
+              <button class="ibtn" data-act="cat-down" data-i="${i}" ${i===cats.length-1?'disabled':''} aria-label="เลื่อนลง">${I('down',18)}</button>
+              <button class="ibtn" data-act="cat-edit" data-i="${i}" aria-label="แก้ชื่อหมวด">${I('edit',18)}</button>
+              <button class="ibtn" data-act="cat-del" data-i="${i}" ${c==='Other'?'disabled':''} aria-label="ลบหมวด">${I('trash',18)}</button>` : ''}
+          </div>`).join('')}
+        ${admin
+          ? `<div class="row2" style="margin-top:12px;grid-template-columns:1fr auto;align-items:center">
+               <input id="cat-new" placeholder="หมวดใหม่ เช่น Packaging">
+               <button class="btn pri" data-act="cat-add">${I('plus',18)} เพิ่ม</button>
+             </div>
+             <p class="muted sm">หมวด Other เป็นหมวดสำรอง ลบหรือเปลี่ยนชื่อไม่ได้ ถ้าลบหมวดที่มีงานอยู่ งานเหล่านั้นจะย้ายไป Other</p>`
+          : `<p class="muted sm">เฉพาะผู้ที่มีสิทธิ์จัดการหมวดหมู่เท่านั้นที่แก้ไขได้</p>`}
+      </section>
+
+      <section class="card">
+        <div class="lbl">มุมมองทดสอบ (เดโม่)</div>
+        <div class="pills">${[['acc','ตามบัญชีจริง'],['admin','หัวหน้าทีม'],['editor','วิศวกร'],['viewer','ผู้ดู']].map(([k,l]) =>
+          `<button class="pill ${v===k?'on':''}" data-act="view-as" data-v="${k}">${l}</button>`).join('')}</div>
+        <p class="muted sm">ใช้ตรวจว่าแต่ละสิทธิ์เห็นและกดอะไรได้บ้าง ไม่ได้เปลี่ยนสิทธิ์จริงของบัญชี</p>
+      </section>
+
+      <section class="card">
+        <button class="btn block" data-act="logout">${I('logout',18)} ออกจากระบบ</button>
+        <button class="btn block" data-act="reset-ask" style="color:var(--danger)">รีเซ็ตข้อมูลเดโม่</button>
+      </section>
+      <div class="center muted sm">JodNote (จดโน๊ท) by Monte · ${VERSION}</div>`
+  };
+};
+function moveCat(i, d){
+  const j = i + d;
+  if (j < 0 || j >= S.categories.length) return;
+  [S.categories[i], S.categories[j]] = [S.categories[j], S.categories[i]];
+  render();
+}
+
+/* ---- About: version, changelog, how to try ---- */
+PAGES.about = () => ({
+  title: 'เกี่ยวกับแอพ', back: true,
+  html: `
+    <section class="card center">
+      ${LOGO(72)}
+      <h2 style="margin:12px 0 4px;font-size:19px">จดโน๊ท (JodNote)</h2>
+      <div class="muted sm">by Monte</div>
+      <p style="margin:10px 0 6px;font-weight:600">จดไว ตามง่าย ไม่หลุดทุกเคสหน้างาน</p>
+      <span class="chip rolechip">เวอร์ชัน ${VERSION}</span>
+    </section>
+    <section class="card">
+      <div class="lbl">ประวัติเวอร์ชัน</div>
+      ${CHANGELOG.map(c => `<p class="sm" style="margin:0 0 10px">${esc(c)}</p>`).join('')}
+    </section>
+    <section class="card">
+      <div class="lbl">วิธีทดลอง</div>
+      <ul class="sm help">
+        <li>เข้าใช้จากหน้าเข้าสู่ระบบ หรือใช้ "มุมมองทดสอบ" ในหน้าตั้งค่า</li>
+        <li>หัวหน้าทีมแก้ได้ทุกอย่าง ส่วนวิศวกรและผู้ดูปรับได้ในหน้าทีมและสิทธิ์</li>
+        <li>ปุ่มสลับ TH/EN อยู่มุมขวาบนข้างรูปโปรไฟล์</li>
+        <li>ข้อมูลทั้งหมดเป็นข้อมูลเดโม่ รีโหลดหน้าแล้วจะกลับเป็นค่าเริ่มต้น</li>
+      </ul>
+      <button class="btn block" data-act="privacy">นโยบายความเป็นส่วนตัว</button>
+    </section>`
+});
+
+/* ============ LOGIN (fixed template, only logo and app name differ from JodNai reference) ============ */
+function renderLogin(){
+  const reg = S.authTab === 'signup';
+  $('login').innerHTML = `
+    <div class="lg-card">
+      <div class="lg-logo">${LOGO(112)}</div>
+      <h1 class="lg-title">จดโน๊ท . JodNote</h1>
+      <p class="lg-sub">จดไว ตามง่าย ไม่หลุดทุกเคสหน้างาน</p>
+      <button class="btn lg-google" data-act="g-login"><span class="gicon"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span> เข้าสู่ระบบด้วย Google</button>
+      <div class="lg-or">หรือใช้อีเมล</div>
+      ${reg ? `
+        <div class="field"><input id="s-name" placeholder="ชื่อ-นามสกุล" aria-label="ชื่อ-นามสกุล"></div>
+        <div class="field"><input id="s-email" type="email" placeholder="อีเมล" autocomplete="username" aria-label="อีเมล"></div>
+        <div class="field"><input id="s-pw" type="password" placeholder="รหัสผ่าน (อย่างน้อย 8 ตัวอักษร)" autocomplete="new-password" aria-label="รหัสผ่าน"></div>
+        <button class="btn lg-submit" id="lg-submit" data-act="do-signup">สมัครสมาชิก</button>
+        <button class="lg-link" data-act="auth-tab" data-v="login">มีบัญชีแล้ว? เข้าสู่ระบบ</button>
+      ` : `
+        <div class="field"><input id="l-email" type="email" placeholder="อีเมล" autocomplete="username" aria-label="อีเมล"></div>
+        <div class="field"><input id="l-pw" type="password" placeholder="รหัสผ่าน (อย่างน้อย 8 ตัวอักษร)" autocomplete="current-password" aria-label="รหัสผ่าน"></div>
+        <button class="btn lg-submit" id="lg-submit" data-act="do-login">เข้าสู่ระบบ</button>
+        <button class="lg-link" data-act="auth-tab" data-v="signup">ยังไม่มีบัญชี? สมัครใหม่</button>
+      `}
+      <p class="lg-foot">การเข้าสู่ระบบครั้งแรกต้องต่ออินเทอร์เน็ต · <u data-act="privacy">นโยบายความเป็นส่วนตัว</u></p>
+    </div>
+    <div class="lg-ver">${VERSION}</div>`;
+  const btn = $('lg-submit');
+  const inputs = [...$('login').querySelectorAll('input')];
+  const upd = () => btn.classList.toggle('ready', inputs.every(i => i.value.trim() !== ''));
+  inputs.forEach(i => i.addEventListener('input', upd));
+  upd();
+}
+
+function loginAs(uid){
+  const u = getUser(uid); if (!u) return;
+  S.me = u; S.viewAs = null; S.hist = []; S.page = 'dash'; S.params = {}; S.pdraft = null;
+  S.filter = 'all'; S.q = '';
+  toast(`ยินดีต้อนรับ ${u.name}`);
+  render();
+}
+
+/* ============ SHEETS, TOAST, LIGHTBOX ============ */
+function openSheet(html){
+  $('sheet').innerHTML = '<div class="grip"></div>' + html;
+  localize($('sheet'));
+  $('sheetBg').classList.add('open');
+}
+function closeSheet(){ $('sheetBg').classList.remove('open'); }
+function ask(title, msg, label, fn){
+  S.confirmFn = fn;
+  openSheet(`<h3>${esc(title)}</h3><p class="muted">${esc(msg)}</p>
+    <button class="btn danger block" data-act="confirm-yes">${esc(label)}</button>
+    <button class="btn block" data-act="sheet-close">ยกเลิก</button>`);
+}
+function toast(msg){
+  const t = $('toast');
+  t.textContent = tr(msg); t.classList.add('show');
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => t.classList.remove('show'), 1900);
+}
+function openLb(imgs, i){ if (!imgs || !imgs.length) return; S.lbImgs = imgs; S.lbI = i; drawLb(); }
+function drawLb(){
+  const lb = $('lb');
+  lb.hidden = false;
+  lb.innerHTML = `
+    <button class="lb-x" data-act="lb-close" aria-label="ปิดรูป">${I('close',22)}</button>
+    <img src="${S.lbImgs[S.lbI]}" alt="รูปที่ ${S.lbI+1}">
+    <div class="lb-nav">
+      <button class="btn" data-act="lb-prev">ก่อนหน้า</button>
+      <span class="btn" style="cursor:default">${S.lbI+1} / ${S.lbImgs.length}</span>
+      <button class="btn" data-act="lb-next">ถัดไป</button>
+    </div>`;
+}
+
+/* ============ TH / EN (dictionary-based DOM translation; user-typed data stays as entered) ============ */
+const EN = {
+  'หน้าหลัก':'Home','Dashboard':'Dashboard','Project Timeline':'Project Timeline','More':'More',
+  'ทีมงาน':'Team','บัญชีและระบบ':'Account & system','การแสดงผล':'Display',
+  'สมาชิก':'Members','ทีมและสิทธิ์':'Team & permissions','ประวัติการทำงาน':'Work history',
+  'โปรไฟล์':'Profile','ตั้งค่า':'Settings','เกี่ยวกับแอพ':'About app','โหมดมืด-สว่าง':'Dark / light mode',
+  'ออกจากระบบ':'Log out','ย้อนกลับ':'Back','ปิด':'Close','ยกเลิก':'Cancel','บันทึก':'Save','ลบ':'Delete',
+  'ส่งออก':'Export','เพิ่ม':'Add','คัดลอก':'Copy','ยืนยัน':'Confirm','ค้นหา':'Search','อนุมัติ':'Approve','ปฏิเสธ':'Reject',
+  'เปลี่ยนภาษา':'Change language',
+  'จดไว ตามง่าย ไม่หลุดทุกเคสหน้างาน':'Capture fast, track easily, nothing missed on the floor',
+  'เข้าสู่ระบบด้วย Google':'Sign in with Google','หรือใช้อีเมล':'or use email','อีเมล':'Email',
+  'รหัสผ่าน (อย่างน้อย 8 ตัวอักษร)':'Password (at least 8 characters)','เข้าสู่ระบบ':'Sign in',
+  'ยังไม่มีบัญชี? สมัครใหม่':'No account yet? Sign up','มีบัญชีแล้ว? เข้าสู่ระบบ':'Already have an account? Sign in',
+  'สมัครสมาชิก':'Sign up','ชื่อ-นามสกุล':'Full name',
+  'การเข้าสู่ระบบครั้งแรกต้องต่ออินเทอร์เน็ต':'First sign-in needs internet','นโยบายความเป็นส่วนตัว':'Privacy policy',
+  'งานค้างทั้งหมด':'Open jobs (all)','ใกล้ครบกำหนด (≤ 3 วัน)':'Due soon (≤ 3 days)','เกินกำหนด':'Overdue',
+  'ค้นหา JR No., ลูกค้า, โมเดล, หัวข้อ':'Search JR No., customer, model, title','ค้นหารายการ':'Search items',
+  'ทั้งหมด':'All','รอแก้ไข':'Pending','กำลังทำ':'In progress','เสร็จสิ้น':'Done','ยกเลิก':'Cancelled',
+  'ไม่พบรายการที่ตรงกับเงื่อนไข':'No items match the filter','เพิ่มรายการ':'Add item','เพิ่มรายการใหม่':'New item',
+  'ยังไม่มีเลข JR':'No JR no.','เสร็จแล้ว':'Completed','ยกเลิกแล้ว':'Cancelled','ใกล้ครบกำหนด':'Due soon',
+  'ปกติ':'Normal','ปิดแล้ว':'Closed','ครบกำหนดวันนี้':'Due today',
+  'ภาพรวมงานทั้งหมด':'Overall summary','งานทั้งหมด':'Total jobs','งานที่ปิดแล้ว':'Closed jobs','งานที่ยังไม่ปิด':'Open jobs',
+  'แบบรวม':'Combined','แยกประเภท':'By category','สัดส่วนงานแต่ละประเภทปัญหา':'Share of jobs by category',
+  'งานแต่ละประเภท (ทั้งหมด / เปิดอยู่ / ปิดแล้ว)':'Jobs by category (total / open / closed)',
+  'จำนวนงานทั้งหมดในแต่ละเดือน (ตามวันที่ประชุม 12 เดือนล่าสุด)':'Jobs per month (by meeting date, last 12 months)',
+  '%Yield = งานที่ปิดแล้ว (เสร็จสิ้น) ÷ งานทั้งหมด × 100 โดยงานยกเลิกนับอยู่ในงานทั้งหมด':'Yield = closed (completed) jobs ÷ total jobs × 100; cancelled jobs count in the total',
+  'ม.ค.':'Jan','ก.พ.':'Feb','มี.ค.':'Mar','เม.ย.':'Apr','พ.ค.':'May','มิ.ย.':'Jun','ก.ค.':'Jul','ส.ค.':'Aug','ก.ย.':'Sep','ต.ค.':'Oct','พ.ย.':'Nov','ธ.ค.':'Dec',
+  'วันที่ประชุม':'Meeting date','พิมพ์หรือเลือกลูกค้าเดิม':'Type or pick a customer','ชื่อโมเดล':'Model name',
+  'รหัสโมเดล':'Model code','เลขที่อ้างอิง (JR No.)':'Reference no. (JR No.)','หมวดหมู่':'Category',
+  'หัวข้อเรื่อง':'Title','สรุปสั้น ๆ':'Short summary','รายละเอียด':'Details',
+  'อธิบายปัญหาหรือสิ่งที่ต้องทำ':'Describe the issue or task','วันที่ต้องการ (กำหนดเสร็จ)':'Needed by (due date)',
+  'รูปภาพประกอบ':'Photos','ถ่ายรูป':'Take photo','เลือกจากคลัง':'Choose from gallery','บันทึกรายการ':'Save item',
+  'บีบอัดอัตโนมัติ กว้างไม่เกิน 1280px คุณภาพ 0.8 ก่อนเก็บ':'Auto-compressed to 1280px wide max, quality 0.8',
+  'แก้ไขรายการ':'Edit item','ไม่พบรายการ':'Item not found','รายการนี้ถูกลบแล้ว':'This item was deleted',
+  'สร้างโดย':'Created by','ไม่มีรายละเอียดเพิ่มเติม':'No extra details','ลบรายการ':'Delete item',
+  'ยังไม่มีรูปภาพ':'No photos yet','อัปเดตงาน':'Update job','บันทึกความคืบหน้า / การแก้ไข':'Progress / fix note',
+  'อัปเดตสถานะ (ไม่บังคับ)':'Update status (optional)','ไม่เปลี่ยน':'No change','แนบรูป':'Attach photo',
+  'บันทึกอัปเดต':'Save update','ประวัติการอัปเดต':'Update history','เปลี่ยนสถานะเป็น':'Changed status to',
+  'สร้างรายการ':'Item created','ส่งออกรายงาน':'Export report','เลือกรายการที่จะส่งออก':'Choose items to export',
+  'งานค้าง':'Open','ดาวน์โหลดไฟล์ CSV (เปิดด้วย Excel ได้)':'Download CSV (opens in Excel)',
+  'ข้อความสรุปสำหรับส่งเข้ากลุ่ม LINE ประชุม':'Summary text for the meeting LINE group',
+  'สร้างข้อความสรุป':'Create summary','คัดลอกข้อความ':'Copy text',
+  'บทบาทนี้ยังไม่ได้รับสิทธิ์ส่งออกรายงาน (เปิดได้ในหน้าทีมและสิทธิ์)':'This role is not allowed to export (set in Team & permissions)',
+  'ช่วงเวลาของงานทั้งหมด':'Time span of all jobs','วันนี้':'Today',
+  'ยังไม่มีรายการให้แสดง':'No items to show','รายการ':'items',
+  'แถบแสดงตั้งแต่วันที่ประชุมจนถึงวันที่ต้องการ เส้นแดงคือวันนี้':'Bars run from meeting date to needed-by date; the red line is today',
+  'เริ่ม':'Start',
+  'ตอนนี้: โหมดสว่าง · กดเพื่อสลับ':'Now: light mode · tap to switch','ตอนนี้: โหมดมืด · กดเพื่อสลับ':'Now: dark mode · tap to switch',
+  'ชื่อ ตำแหน่ง เบอร์โทร และรูปโปรไฟล์':'Name, position, phone and profile photo',
+  'หมวดหมู่ปัญหาและมุมมองทดสอบ':'Problem categories and test view',
+  'รหัสเชิญ คำขอเข้าร่วม และสิทธิ์การใช้งาน':'Invite codes, join requests and permissions',
+  'อัปเดตและการเปลี่ยนสถานะล่าสุด':'Latest updates and status changes',
+  'ยังไม่ได้ระบุตำแหน่ง':'No position set','คนในทีม':'team members',
+  'โปรไฟล์ของฉัน':'My profile','เปลี่ยนรูป':'Change photo','ลบรูป':'Remove photo','บันทึกโปรไฟล์':'Save profile',
+  'ตำแหน่ง':'Position','เบอร์โทรศัพท์':'Phone','อีเมล (เปลี่ยนไม่ได้)':'Email (cannot change)',
+  'สิทธิ์การใช้งาน':'Access role','รหัสเชิญของฉัน':'My invite code','ยังไม่มีรหัส':'No code yet',
+  'ผู้ที่ใช้รหัสนี้ต้องรอหัวหน้าทีมอนุมัติ ยกเว้นรหัสของหัวหน้าทีมที่เข้าทีมได้ทันที':'Anyone using this code waits for admin approval, except the admin code which joins instantly',
+  'เช่น วิศวกรกระบวนการ':'e.g. Process engineer','คัดลอกรหัส':'Copy code',
+  'สมาชิกทั้งหมด':'Members','เฉพาะผู้ที่มีสิทธิ์จัดการสมาชิกเท่านั้นที่เปลี่ยนสิทธิ์หรือนำออกได้':'Only members with member-management rights can change roles or remove members',
+  'รอปรับสิทธิ์':'Awaiting role','ไม่สามารถเปลี่ยนสิทธิ์ของตัวเองได้':'You cannot change your own role','กำหนดสิทธิ์':'Set role',
+  'นำออกจากทีม':'Remove from team','เพิ่มผู้สมัคร':'Add applicant','เพิ่มผู้สมัครด้วยรหัสเชิญ':'Add applicant by invite code',
+  'รหัสเชิญของทีม':'Team invite code','รหัสของหัวหน้าทีมเข้าทีมได้ทันที ส่วนรหัสของสมาชิกคนอื่นต้องรอหัวหน้าทีมอนุมัติ':'The admin code joins instantly; other members codes wait for admin approval',
+  'สร้างรหัสใหม่':'New code','ไม่มีคำขอที่รออนุมัติ':'No pending requests','ชวนโดย':'Invited by',
+  'สิทธิ์การใช้งานแต่ละบทบาท':'Permissions by role','สิทธิ์':'Permission','วิศวกร':'Engineer','ผู้ดู':'Viewer',
+  'เปิด':'On','ปิด':'Off','หัวหน้าทีม':'Admin',
+  'หัวหน้าทีมมีสิทธิ์ทุกข้อเสมอ และแก้ไขค่าของหัวหน้าทีมไม่ได้':'Admins always have every right and their settings cannot be changed',
+  'อนุมัติและเพิ่มเข้าทีม':'Approve and add to team','ชื่อ-นามสกุล *':'Full name *',
+  'เพิ่มรายการ ':'Add item ',
+  'ทีมและสิทธิ์ ':'Team & permissions ',
+  'ประวัติ':'History','ประวัติเวอร์ชัน':'Version history','วิธีทดลอง':'How to try',
+  'ตามบัญชีจริง':'Real account','มุมมองทดสอบ (เดโม่)':'Test view (demo)',
+  'ใช้ตรวจว่าแต่ละสิทธิ์เห็นและกดอะไรได้บ้าง ไม่ได้เปลี่ยนสิทธิ์จริงของบัญชี':'Check what each role sees and can tap. This does not change the real account role.',
+  'หมวดใหม่ เช่น Packaging':'New category e.g. Packaging',
+  'หมวด Other เป็นหมวดสำรอง ลบหรือเปลี่ยนชื่อไม่ได้ ถ้าลบหมวดที่มีงานอยู่ งานเหล่านั้นจะย้ายไป Other':'Other is the fallback category and cannot be renamed or deleted. Jobs in a deleted category move to Other.',
+  'เฉพาะผู้ที่มีสิทธิ์จัดการหมวดหมู่เท่านั้นที่แก้ไขได้':'Only members with category rights can edit categories',
+  'รีเซ็ตข้อมูลเดโม่':'Reset demo data','เกี่ยวกับ':'About','บัญชีที่เชื่อมด้วย Google':'Signed in with Google',
+  'เข้าสู่ระบบด้วย Google (เดโม่)':'Signed in with Google (demo)',
+  'ทุกการอัปเดตล่าสุด':'Recent updates','ยังไม่มีประวัติ':'No history yet',
+  'รายการใหม่':'New item','ผู้สมัครรออนุมัติ':'Pending applicants',
+  'ขอคู่มือ WI ฉบับใหม่':'Request new WI manual',
+  'เลือกสิทธิ์เริ่มต้นก่อนเข้าทีม':'Choose the starting role before joining',
+  'รหัสของหัวหน้าทีม: เข้าทีมได้ทันที · รหัสของสมาชิกคนอื่น: ต้องรอหัวหน้าทีมอนุมัติ':'Admin code: joins instantly · other members codes: need admin approval',
+  'ชื่อ-นามสกุล':'Full name','เช่น JN-ADM-7K2Q':'e.g. JN-ADM-7K2Q',
+  'ส่งคำขอแล้ว รอหัวหน้าทีมอนุมัติ':'Request sent, waiting for admin approval',
+  'กรุณากรอกข้อมูลที่จำเป็นให้ครบ':'Please fill in the required fields',
+  'บันทึกรายการแล้ว':'Item saved','บันทึกการแก้ไขแล้ว':'Changes saved','ลบรายการแล้ว':'Item deleted',
+  'บันทึกอัปเดตแล้ว':'Update saved','กรุณาพิมพ์บันทึกความคืบหน้า':'Please enter a progress note',
+  'ไม่มีรายการให้ส่งออกในเงื่อนไขนี้':'No items to export under this filter',
+  'คัดลอกข้อความแล้ว วางในกลุ่ม LINE ได้เลย':'Copied. Paste it into the LINE group',
+  'สร้างข้อความสรุปแล้ว':'Summary created','สร้างข้อความสรุปก่อน':'Create the summary first',
+  'กรุณาพิมพ์ชื่อหมวด':'Please enter a category name','มีหมวดนี้อยู่แล้ว':'Category already exists',
+  'เพิ่มหมวดแล้ว':'Category added','หมวด Other เปลี่ยนชื่อไม่ได้':'Other cannot be renamed',
+  'เปลี่ยนชื่อหมวดแล้ว':'Category renamed','ลบหมวดแล้ว':'Category deleted','บันทึกชื่อ':'Save name',
+  'ชื่อใหม่':'New name','แก้ชื่อหมวด':'Rename category','ลบหมวด':'Delete category','ลบหมวดนี้':'Delete this category',
+  'บันทึกโปรไฟล์แล้ว':'Profile saved','กรุณากรอกชื่อ-นามสกุล':'Please enter your full name',
+  'ไม่พบรหัสเชิญนี้ในทีม':'Invite code not found','อีเมลนี้อยู่ในทีมหรือรออนุมัติแล้ว':'This email is already in the team or awaiting approval',
+  'รูปแบบอีเมลไม่ถูกต้อง':'Invalid email format','กรุณาระบุชื่อ':'Please enter a name',
+  'คัดลอกรหัสเชิญแล้ว':'Invite code copied','สร้างรหัสใหม่แล้ว':'New code created',
+  'นำออกจากทีมแล้ว':'Removed from team','กลับเป็นสิทธิ์ของบัญชีจริงแล้ว':'Back to the real account role',
+  'รีเซ็ตข้อมูลเดโม่แล้ว':'Demo data reset','ลบหมวด "':'Delete category "',
+  'สมัครแล้ว สิทธิ์เริ่มต้นเป็นผู้ดู รอหัวหน้าทีมอนุมัติ':'Signed up. Default role is viewer, waiting for admin approval',
+  'อีเมลนี้อยู่ในระบบแล้ว ให้เข้าสู่ระบบแทน':'This email already exists. Please sign in instead',
+  'กรุณากรอกชื่อและอีเมล':'Please enter name and email','กรุณากรอกอีเมล':'Please enter email',
+  'รีเซ็ต':'Reset','รายการและประวัติการอัปเดตทั้งหมดจะถูกลบ และย้อนกลับไม่ได้':'The item and all its update history will be deleted and cannot be undone',
+  'ลบรายการนี้?':'Delete this item?','ยืนยันการลบ':'Confirm delete',
+  'ข้อมูลที่เพิ่มหรือแก้ไขระหว่างทดลองจะหายทั้งหมด':'Anything added or edited while testing will be lost',
+  'เข้าใช้จากหน้าเข้าสู่ระบบ หรือใช้ "มุมมองทดสอบ" ในหน้าตั้งค่า':'Sign in from the login page, or use the test view in Settings',
+  'เลือกสิทธิ์':'Choose role','ค่าเริ่มต้น':'Default',
+  'เปิดฟอร์มสร้างงานและปุ่ม +':'Open the create form and the + button',
+  'แก้ไขข้อมูล บันทึกความคืบหน้า และเปลี่ยนสถานะ':'Edit data, save progress and change status',
+  'ลบรายการและประวัติทั้งหมด':'Delete items and all their history',
+  'เพิ่ม เรียงลำดับ แก้ชื่อ หรือลบหมวด':'Add, reorder, rename or delete categories',
+  'อนุมัติผู้สมัคร เปลี่ยนสิทธิ์ และนำสมาชิกออก':'Approve applicants, change roles and remove members',
+  'ดาวน์โหลดไฟล์และคัดลอกข้อความสรุป':'Download files and copy summary text',
+  'เพิ่มรายการใหม่ ':'New item ',
+  'จัดการหมวดหมู่ปัญหา':'Manage problem categories','จัดการสมาชิกและอนุมัติ':'Manage members & approvals',
+  'แก้ไขรายการและอัปเดตงาน':'Edit items & updates','ส่งออก CSV และข้อความ LINE':'Export CSV & LINE text',
+  'เพิ่มรายการใหม่':'New item','ลบรายการ':'Delete items',
+  'ชื่อ-นามสกุลที่ใช้ในทีม':'Team display name',
+  'หัวหน้าทีม ':'Admin ','ปุ่มสลับ TH/EN อยู่มุมขวาบนข้างรูปโปรไฟล์':'The TH/EN switch sits at the top right, beside the profile photo',
+  'ข้อมูลทั้งหมดเป็นข้อมูลเดโม่ รีโหลดหน้าแล้วจะกลับเป็นค่าเริ่มต้น':'All data is demo data; reloading the page restores the defaults',
+  'หัวหน้าทีมแก้ได้ทุกอย่าง ส่วนวิศวกรและผู้ดูปรับได้ในหน้าทีมและสิทธิ์':'Admins can do everything; engineers and viewers can be adjusted in Team & permissions',
+  'ข้อความตัวอย่างสำหรับมอคอัพ ยังไม่ใช่นโยบายจริง':'Sample text for the mockup, not a real policy',
+  'สถานะ':'Status','ไม่มีข้อมูล':'No data'
+};
+Object.assign(EN, {
+  'รายงาน A4':'A4 report',
+  'ไม่พบรายการ หรือบทบาทนี้ไม่มีสิทธิ์ส่งออก':'Item not found, or this role cannot export',
+  'รายงานหนึ่งหน้า A4 กดปุ่ม PDF แล้วเลือก "บันทึกเป็น PDF" ในหน้าต่างพิมพ์':'One-page A4 report. Tap PDF, then choose "Save as PDF" in the print window.',
+  'PDF':'PDF',
+  'JodNote (จดโน๊ท)':'JodNote',
+  'ยังไม่มีเลข JR':'No JR number yet',
+  'ผู้จัดทำ':'Prepared by',
+  'พิมพ์เมื่อ':'Printed',
+  'ลูกค้า':'Customer','โมเดล':'Model','หมวดหมู่':'Category',
+  'สถานะกำหนดส่ง':'Due status','วันที่ประชุม':'Meeting date','วันที่ต้องการ':'Due date',
+  'ความคืบหน้า':'Progress','สร้างโดย':'Created by',
+  'รายละเอียดปัญหา':'Problem details','ไม่มีรายละเอียดเพิ่มเติม':'No extra details',
+  'ไม่มีรูปภาพ':'No photos','ประวัติการอัปเดตล่าสุด':'Latest update history',
+  'ยังไม่มีการอัปเดต':'No updates yet','ผู้รับทราบ':'Acknowledged by',
+  'รายงานสรุปปัญหา':'Problem report'
+});
+const EN_PATTERNS = [
+  [/^รายงานสรุปปัญหา · (.+)$/, j => `Problem report · ${j}`],
+  [/^ยังไม่มีเลข JR$/, () => 'No JR number yet'],
+  [/^พิมพ์เมื่อ (.+)$/, d => `Printed ${d}`],
+  [/^ผู้จัดทำ (.+)$/, n => `Prepared by ${n}`],
+  [/^สร้างจาก JodNote · (.*)$/, t => `Made with JodNote · ${t}`],
+  [/^รูปภาพประกอบ \((\d+)\)$/, n => `Photos (${n})`],
+
+  [/^เกินกำหนด (\d+) วัน$/, n => `Overdue by ${n} days`],
+  [/^อีก (\d+) วันครบกำหนด$/, n => `Due in ${n} days`],
+  [/^ครบกำหนด (.+)$/, d => `Due ${d}`],
+  [/^สมาชิกทั้งหมด (\d+) คน$/, n => `Members: ${n}`],
+  [/^(\d+) คนในทีม$/, n => `${n} team members`],
+  [/^(\d+) รายการ$/, n => `${n} items`],
+  [/^เปิดอยู่ (\d+) · ปิดแล้ว (\d+)$/, (a, b) => `Open ${a} · Closed ${b}`],
+  [/^รูปภาพประกอบ \((.+)\)$/, n => `Photos (${n})`],
+  [/^ทุกการอัปเดตล่าสุด \((\d+)\)$/, n => `Recent updates (${n})`],
+  [/^ผู้สมัครรออนุมัติ \((\d+)\)$/, n => `Pending applicants (${n})`],
+  [/^หมวดหมู่ปัญหา \((\d+)\)$/, n => `Problem categories (${n})`],
+  [/^เปลี่ยนสถานะเป็น (.+)$/, s => `Changed status to ${EN[s] || s}`],
+  [/^เวอร์ชัน (.+)$/, v => `Version ${v}`],
+  [/^ยินดีต้อนรับ (.+)$/, n => `Welcome, ${n}`],
+  [/^กำลังดูในมุมมอง(.+)$/, r => `Viewing as ${EN[r] || r}`],
+  [/^ดาวน์โหลด CSV (\d+) รายการแล้ว$/, n => `Downloaded CSV with ${n} items`],
+  [/^พบ (\d+) รายการตามเงื่อนไข$/, n => `Found ${n} items`],
+  [/^อนุมัติ (.+) แล้ว$/, n => `Approved ${n}`],
+  [/^มี (\d+) รายการ จะถูกย้ายไปหมวด Other$/, n => `${n} items will move to Other`],
+  [/^เข้าทีมแล้ว สิทธิ์เริ่มต้น(.+)$/, r => `Joined the team, default role: ${EN[r] || r}`],
+  [/^(\d+) รายการ$/, n => `${n} items`],
+  [/^บุคคล (.+)$/, n => `Person ${n}`]
+];
+function tr(s){
+  if (S.lang !== 'en') return s;
+  const t = String(s ?? '').trim();
+  if (!t) return s;
+  let out = EN[t];
+  if (out === undefined) {
+    for (const [re, f] of EN_PATTERNS) {
+      const m = t.match(re);
+      if (m) { out = f(...m.slice(1)); break; }
+    }
+  }
+  return out === undefined ? s : String(s).replace(t, () => out);
+}
+function localize(root){
+  if (!root || S.lang !== 'en') return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const nodes = []; let n;
+  while ((n = w.nextNode())) nodes.push(n);
+  nodes.forEach(x => { const v = tr(x.nodeValue); if (v !== x.nodeValue) x.nodeValue = v; });
+  root.querySelectorAll('[placeholder],[aria-label]').forEach(el => {
+    ['placeholder', 'aria-label'].forEach(a => { if (el.hasAttribute(a)) el.setAttribute(a, tr(el.getAttribute(a))); });
+  });
+}
+
+/* ============ ACTIONS ============ */
+const ACT = {
+  'auth-tab': el => { S.authTab = el.dataset.v; renderLogin(); localize($('login')); },
+  'g-login': () => { loginAs('u1'); toast('เข้าสู่ระบบด้วย Google (เดโม่)'); },
+  'privacy': () => openSheet(`<h3>นโยบายความเป็นส่วนตัว</h3><p class="sm">ข้อความตัวอย่างสำหรับมอคอัพ ยังไม่ใช่นโยบายจริง</p><button class="btn block" data-act="sheet-close">ปิด</button>`),
+  'do-login': () => {
+    const em = $('l-email').value.trim().toLowerCase();
+    if (!em) { toast('กรุณากรอกอีเมล'); return; }
+    let u = S.users.find(x => x.email === em);
+    if (!u) {
+      u = newUser(em.split('@')[0], em, 'email'); u.pending = true;
+      toast('อีเมลใหม่ เข้าเป็นผู้ดูก่อน รอหัวหน้าทีมปรับสิทธิ์');
+    }
+    loginAs(u.id);
+  },
+  'do-signup': () => {
+    const nm = $('s-name').value.trim(), em = $('s-email').value.trim().toLowerCase();
+    if (!nm || !em) { toast('กรุณากรอกชื่อและอีเมล'); return; }
+    if (S.users.some(x => x.email === em)) { toast('อีเมลนี้อยู่ในระบบแล้ว ให้เข้าสู่ระบบแทน'); return; }
+    const u = newUser(nm, em, 'email'); u.pending = true;
+    loginAs(u.id);
+    toast('สมัครแล้ว สิทธิ์เริ่มต้นเป็นผู้ดู รอหัวหน้าทีมอนุมัติ');
+  },
+  'logout': () => { S.me = null; S.viewAs = null; S.hist = []; S.page = 'login'; S.pdraft = null; closeSheet(); render(); },
+  'lang': () => { S.lang = S.lang === 'th' ? 'en' : 'th'; render(); },
+  'tab': el => tab(el.dataset.v),
+  'go': el => go(el.dataset.v),
+  'back': () => back(),
+  'theme': () => { S.theme = S.theme === 'light' ? 'dark' : 'light'; render(); },
+  'new': () => { if (!can('create')) return; S.draft = blankDraft(); S.errs = {}; go('form', {}); },
+  'edit': el => { const r = getReq(el.dataset.id); if (!r) return; S.draft = draftFrom(r); S.errs = {}; go('form', { id: r.id }); },
+  'open': el => go('detail', { id: el.dataset.id }),
+  'filter': el => { S.filter = el.dataset.v; render(); },
+  'cat': el => { syncDraft(); S.draft.category = el.dataset.v; render(); },
+  'save-req': () => saveReq(),
+  'rm-img': el => {
+    if (el.dataset.k === 'draft') { syncDraft(); S.draft.images.splice(+el.dataset.i, 1); }
+    else S.upImgs.splice(+el.dataset.i, 1);
+    render();
+  },
+  'del-ask': el => ask('ลบรายการนี้?', 'รายการและประวัติการอัปเดตทั้งหมดจะถูกลบ และย้อนกลับไม่ได้', 'ลบรายการ', () => deleteReq(el.dataset.id)),
+  'pick-status': el => { S.upStatus = el.dataset.v; render(); },
+  'post-update': el => postUpdate(el.dataset.id),
+  'lb': el => {
+    const [k, id] = el.dataset.src.split(':');
+    const imgs = k === 'r' ? getReq(id).images : S.logs.find(l => l.id === id).attachments;
+    openLb(imgs, +el.dataset.i);
+  },
+  'lb-prev': () => { S.lbI = (S.lbI - 1 + S.lbImgs.length) % S.lbImgs.length; drawLb(); },
+  'lb-next': () => { S.lbI = (S.lbI + 1) % S.lbImgs.length; drawLb(); },
+  'lb-close': () => { $('lb').hidden = true; },
+  'sheet-close': () => closeSheet(),
+  'confirm-yes': () => { const f = S.confirmFn; S.confirmFn = null; closeSheet(); if (f) f(); },
+  'exp-scope': el => { syncExport(); S.exportScope = el.dataset.v; render(); },
+  'exp-line': () => { if (!can('export')) return; syncExport(); S.exportText = buildLine(scopeReqs()); render(); toast('สร้างข้อความสรุปแล้ว'); },
+  'exp-csv': () => { if (can('export')) exportCsv(); },
+  'exp-copy': () => { syncExport(); copyText(S.exportText); },
+  'board-tab': el => { S.boardTab = el.dataset.v; render(); },
+  'view-as': el => {
+    S.viewAs = el.dataset.v === 'acc' ? null : el.dataset.v;
+    toast(S.viewAs ? `กำลังดูในมุมมอง${ROLES[S.viewAs][0]}` : 'กลับเป็นสิทธิ์ของบัญชีจริงแล้ว');
+    render();
+  },
+  'report-open': el => go('report', { id: el.dataset.id }),
+  'print': () => window.print(),
+  'copy-code': el => copyPlain(el.dataset.v, 'คัดลอกรหัสเชิญแล้ว'),
+  'avatar-rm': () => { S.pdraft.photo = ''; render(); },
+  'profile-save': () => {
+    const d = S.pdraft;
+    if (!d.name.trim()) { S.errs = { pname: 'กรุณาระบุชื่อ-นามสกุล' }; toast('กรุณากรอกชื่อ-นามสกุล'); render(); return; }
+    S.errs = {};
+    Object.assign(S.me, { name: d.name.trim(), position: d.position.trim(), phone: d.phone.trim() });
+    if (d.photo) S.me.photo = d.photo; else delete S.me.photo;
+    S.pdraft = null;
+    toast('บันทึกโปรไฟล์แล้ว'); render();
+  },
+  'mem': el => memberSheet(el.dataset.id),
+  'mem-role': el => {
+    const u = getUser(el.dataset.id); u.role = el.dataset.v; u.pending = false;
+    closeSheet(); toast(`ปรับสิทธิ์ ${u.name} เป็น${ROLES[u.role][0]} แล้ว`); render();
+  },
+  'mem-remove': el => {
+    const u = getUser(el.dataset.id);
+    ask('นำออกจากทีม?', `${u.name} จะเข้าใช้งานทีมนี้ไม่ได้อีก`, 'นำออก', () => {
+      S.users = S.users.filter(x => x.id !== u.id); toast('นำออกจากทีมแล้ว'); render();
+    });
+  },
+  'perm': el => {
+    if (role() !== 'admin') return;
+    const r = el.dataset.r, k = el.dataset.k;
+    S.perms[r][k] = !S.perms[r][k];
+    render();
+    toast(`${ROLES[r][0]}: ${S.perms[r][k] ? 'เปิด' : 'ปิด'}สิทธิ์แล้ว`);
+  },
+  'code-regen': () => {
+    const a = S.users.find(u => u.role === 'admin' && u.code);
+    if (!a) return;
+    a.code = 'JN-ADM-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+    toast('สร้างรหัสใหม่แล้ว'); render();
+  },
+  'ja-open': () => joinSheet(),
+  'ja-submit': () => {
+    const nm = $('ja-name').value.trim(), em = $('ja-email').value.trim().toLowerCase(), code = $('ja-code').value.trim().toUpperCase();
+    if (!nm) { toast('กรุณาระบุชื่อ'); return; }
+    if (!/^\S+@\S+\.\S+$/.test(em)) { toast('รูปแบบอีเมลไม่ถูกต้อง'); return; }
+    const owner = S.users.find(u => u.code && u.code.toUpperCase() === code);
+    if (!owner) { toast('ไม่พบรหัสเชิญนี้ในทีม'); return; }
+    if (S.users.some(u => u.email === em) || S.joinReqs.some(j => j.email === em)) { toast('อีเมลนี้อยู่ในทีมหรือรออนุมัติแล้ว'); return; }
+    if (owner.role === 'admin') {
+      const u = newUser(nm, em, 'code'); u.role = 'editor';
+      toast('เข้าทีมแล้ว สิทธิ์เริ่มต้นวิศวกร');
+    } else {
+      S.joinReqs.push({ id: nid('j'), name: nm, email: em, invitedBy: owner.id, at: Date.now() });
+      toast('ส่งคำขอแล้ว รอหัวหน้าทีมอนุมัติ');
+    }
+    closeSheet(); render();
+  },
+  'jr-open': el => approveSheet(el.dataset.id),
+  'jr-role': el => { S.jrRole = el.dataset.v; approveSheet(el.dataset.id); },
+  'jr-approve': el => {
+    const j = S.joinReqs.find(x => x.id === el.dataset.id); if (!j) return;
+    const u = newUser(j.name, j.email, 'code'); u.role = S.jrRole;
+    S.joinReqs = S.joinReqs.filter(x => x.id !== j.id);
+    closeSheet(); toast(`อนุมัติ ${j.name} แล้ว`); render();
+  },
+  'jr-reject': el => {
+    const j = S.joinReqs.find(x => x.id === el.dataset.id); if (!j) return;
+    ask('ปฏิเสธคำขอนี้?', `${j.name} จะไม่เข้าทีมนี้`, 'ปฏิเสธ', () => {
+      S.joinReqs = S.joinReqs.filter(x => x.id !== j.id); toast('ปฏิเสธคำขอแล้ว'); render();
+    });
+  },
+  'cat-add': () => {
+    const n = $('cat-new').value.trim();
+    if (!n) { toast('กรุณาพิมพ์ชื่อหมวด'); return; }
+    if (S.categories.includes(n)) { toast('มีหมวดนี้อยู่แล้ว'); return; }
+    S.categories.push(n); toast('เพิ่มหมวดแล้ว'); render();
+  },
+  'cat-up': el => moveCat(+el.dataset.i, -1),
+  'cat-down': el => moveCat(+el.dataset.i, 1),
+  'cat-edit': el => {
+    const i = +el.dataset.i, c = S.categories[i];
+    if (c === 'Other') { toast('หมวด Other เปลี่ยนชื่อไม่ได้'); return; }
+    openSheet(`<h3>แก้ชื่อหมวด</h3>
+      <div class="field" style="margin-top:12px"><label for="cat-ed">ชื่อใหม่</label><input id="cat-ed" value="${esc(c)}"></div>
+      <button class="btn pri block" data-act="cat-save" data-i="${i}">บันทึกชื่อ</button>
+      <button class="btn block" data-act="sheet-close">ยกเลิก</button>`);
+  },
+  'cat-save': el => {
+    const i = +el.dataset.i, old = S.categories[i], nn = $('cat-ed').value.trim();
+    if (!nn) { toast('กรุณาพิมพ์ชื่อหมวด'); return; }
+    if (nn !== old && S.categories.includes(nn)) { toast('มีหมวดชื่อนี้อยู่แล้ว'); return; }
+    S.requests.forEach(r => { if (r.category === old) r.category = nn; });
+    S.categories[i] = nn;
+    closeSheet(); toast('เปลี่ยนชื่อหมวดแล้ว'); render();
+  },
+  'cat-del': el => {
+    const i = +el.dataset.i, c = S.categories[i], n = countCat(c);
+    ask(`ลบหมวด "${c}"?`, n ? `มี ${n} รายการ จะถูกย้ายไปหมวด Other` : 'ไม่มีรายการในหมวดนี้', 'ลบหมวด', () => {
+      S.requests.forEach(r => { if (r.category === c) r.category = 'Other'; });
+      S.categories.splice(i, 1);
+      toast('ลบหมวดแล้ว'); render();
+    });
+  },
+  'reset-ask': () => ask('รีเซ็ตข้อมูลเดโม่?', 'ข้อมูลที่เพิ่มหรือแก้ไขระหว่างทดลองจะหายทั้งหมด', 'รีเซ็ต', () => {
+    const meId = S.me ? S.me.id : null, v = S.viewAs;
+    seed();
+    S.me = meId ? getUser(meId) || null : null;
+    S.viewAs = v; S.page = 'settings';
+    render(); toast('รีเซ็ตข้อมูลเดโม่แล้ว');
+  })
+};
+ACT['pt-filter'] = () => {
+  const CF = S.ptl.cf || {};
+  const progs = ['', '0', '50', '100'];
+  const progOpts = progs.map(v => `<option value="${v}" ${String(CF.prog ?? '') === v ? 'selected' : ''}>${v === '' ? 'ทั้งหมด' : v + '%'}</option>`).join('');
+  const models = [...new Set(S.requests.map(r => r.model_name))].sort();
+  openSheet(`<h3>ตัวกรองคอลัมน์</h3>
+    <div class="cf-grid">
+      <div><label for="cf-jr">JR NO. มีคำว่า</label><input id="cf-jr" value="${esc(CF.jr || '')}" placeholder="เช่น 001"></div>
+      <div><label for="cf-ds">DESCRIPTION มีคำว่า</label><input id="cf-ds" value="${esc(CF.ds || '')}" placeholder="เช่น ชิ้นงาน"></div>
+      <div><label for="cf-model">MODEL</label><select id="cf-model"><option value="">ทั้งหมด</option>${models.map(m => `<option value="${esc(m)}" ${CF.model===m?'selected':''}>${esc(m)}</option>`).join('')}</select></div>
+      <div><label for="cf-prog">PROGRESS</label><select id="cf-prog">${progOpts}</select></div>
+      <div><label for="cf-sf">START ตั้งแต่</label><input id="cf-sf" type="date" value="${CF.sFrom || ''}"></div>
+      <div><label for="cf-st">START ถึง</label><input id="cf-st" type="date" value="${CF.sTo || ''}"></div>
+      <div><label for="cf-ef">END ตั้งแต่</label><input id="cf-ef" type="date" value="${CF.eFrom || ''}"></div>
+      <div><label for="cf-et">END ถึง</label><input id="cf-et" type="date" value="${CF.eTo || ''}"></div>
+    </div>
+    <div class="row" style="gap:8px;margin-top:12px">
+      <button class="btn sm" data-act="pt-clear">ล้างทั้งหมด</button>
+      <button class="btn pri sm block" data-act="pt-apply">ใช้ตัวกรอง</button>
+    </div>`);
+};
+ACT['pt-apply'] = () => {
+  const v = id => document.getElementById(id).value.trim();
+  S.ptl.cf = { jr: v('cf-jr'), ds: v('cf-ds'), model: v('cf-model'), prog: v('cf-prog'), sFrom: v('cf-sf'), sTo: v('cf-st'), eFrom: v('cf-ef'), eTo: v('cf-et') };
+  closeSheet(); render();
+};
+ACT['pt-clear'] = () => { S.ptl.cf = {}; closeSheet(); render(); };
+
+/* ============ EVENTS ============ */
+document.addEventListener('click', e => {
+  if (e.target.id === 'sheetBg') { closeSheet(); return; }
+  const el = e.target.closest('[data-act]');
+  if (!el || el.disabled) return;
+  const f = ACT[el.dataset.act];
+  if (f) f(el, e);
+});
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (!(t instanceof HTMLInputElement) || t.type !== 'file') return;
+  const kind = t.dataset.img;
+  const files = [...t.files];
+  if (!files.length) return;
+  if (kind === 'avatar') {
+    try { S.pdraft.photo = await compress(files[0]); } catch (err) { toast('อ่านไฟล์รูปนี้ไม่ได้'); }
+    t.value = ''; render(); return;
+  }
+  if (kind === 'draft') syncDraft();
+  const limit = kind === 'draft' ? 10 - S.draft.images.length : 5 - S.upImgs.length;
+  const take = files.slice(0, Math.max(0, limit));
+  if (files.length > take.length) toast(`เพิ่มได้สูงสุด ${kind === 'draft' ? 10 : 5} รูป`);
+  for (const f of take) {
+    try {
+      const url = await compress(f);
+      (kind === 'draft' ? S.draft.images : S.upImgs).push(url);
+    } catch (err) { toast('อ่านไฟล์รูปนี้ไม่ได้'); }
+  }
+  t.value = '';
+  render();
+});
+
+/* Client-side compression: max width 1280px, JPEG quality 0.8 */
+function compress(file){
+  return new Promise((resolve, reject) => {
+    const fr = new FileReader();
+    fr.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const k = Math.min(1, 1280 / im.width);
+        const c = document.createElement('canvas');
+        c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        resolve(c.toDataURL('image/jpeg', 0.8));
+      };
+      im.onerror = reject;
+      im.src = fr.result;
+    };
+    fr.onerror = reject;
+    fr.readAsDataURL(file);
+  });
+}
+
+/* ============ BOOT ============ */
+seed();
+document.documentElement.dataset.theme = S.theme;
+render();
+</script>
+</body>
+</html>
