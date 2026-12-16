@@ -6,10 +6,11 @@
 - `mockup/`: ไฟล์ mockup HTML ที่อนุมัติแล้ว (V.1.08.04) ทำงานในเบราว์เซอร์ได้ทันที ข้อมูลเป็นข้อมูลจำลอง
 - `db/schema.sql`: schema ฐานข้อมูล v1 บน Neon
 - `db/rls.sql`: ฟังก์ชันช่วย, role `jodnote_app` และ row-level security
+- `db/rpc.sql`: ฟังก์ชันสำหรับสร้าง org, เข้าร่วมด้วย code และอนุมัติสมาชิก
 - `docs/setup.md`: ค่าตั้งต้นของ Neon, Auth, Storage และวิธีจัดการค่าลับ
 
 ## สถานะ
 - ฐานข้อมูล: สร้างตาราง, RLS และ role แล้ว ทดสอบการแยกข้อมูลตาม org ผ่าน
-- Auth: เปิด Neon Auth แล้ว ยังไม่ได้ต่อกับหน้า login ของแอป
+- Auth: เปิด Neon Auth แล้ว Data API ใช้ JWKS ของ Stack ยังไม่ได้ต่อกับหน้า login ของแอป
 - Storage: สร้าง bucket `jodnote-photos` แล้ว ยังไม่ได้ต่อการอัปโหลด
 - ยังไม่มีโค้ดแอปจริง (รอการยืนยันจากคุณก่อนเริ่ม)
