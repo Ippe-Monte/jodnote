@@ -56,3 +56,9 @@ button:disabled{opacity:.55;cursor:default}
   .nav .ni-new{padding:10px 0}
   .sheet-bg{left:76px}
 }
+
+/* RESPONSIVE 3 - กราฟบนจอกว้าง: จำกัดความกว้าง SVG ไม่ให้สูงเกินไป */
+@media (min-width:700px){
+  .chart{max-width:640px;margin:0 auto}
+  .donut-wrap{justify-content:flex-start}
+}
