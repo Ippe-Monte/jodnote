@@ -1,0 +1,11 @@
+/* เสริมจาก Mockup V.1.08.04: ให้ attribute hidden มีผลเสมอ และสไตล์เฉพาะรุ่นเชื่อมฐานข้อมูล */
+[hidden]{display:none!important}
+button:disabled{opacity:.55;cursor:default}
+.lg-sub{margin:0 0 18px}
+.banner{margin-bottom:12px}
+@media print{
+  .hdr,.nav,.pbar,.toast,.sheet-bg{display:none!important}
+  .wrap{padding:0!important}
+  .a4{zoom:1!important;box-shadow:none!important}
+}
+.searchbox input{border:0;box-shadow:none;background:transparent;outline:none}

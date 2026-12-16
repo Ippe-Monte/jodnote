@@ -1,16 +1,13 @@
-# JodNote (จดโน๊ท)
+# จดโน๊ท (JodNote) by Monte
 
-แอปติดตามคำขอการผลิต (JR) จากการประชุม สำหรับวิศวกรผลิต
+แอพ PWA สำหรับติดตามคำขอจากการประชุมฝ่ายผลิต (JR) เวอร์ชันปัจจุบัน **V.2.00.00**
 
-## โครงสร้าง
-- `mockup/`: ไฟล์ mockup HTML ที่อนุมัติแล้ว (V.1.08.04) ทำงานในเบราว์เซอร์ได้ทันที ข้อมูลเป็นข้อมูลจำลอง
-- `db/schema.sql`: schema ฐานข้อมูล v1 บน Neon
-- `db/rls.sql`: ฟังก์ชันช่วย, role `jodnote_app` และ row-level security
-- `db/rpc.sql`: ฟังก์ชันสำหรับสร้าง org, เข้าร่วมด้วย code และอนุมัติสมาชิก
-- `docs/setup.md`: ค่าตั้งต้นของ Neon, Auth, Storage และวิธีจัดการค่าลับ
+- เว็บแอพ: https://ippe-monte.github.io/jodnote/
+- ฐานข้อมูล: Neon project `summer-water-61863851` (Postgres + Better Auth + Data API + RLS)
+- โครงสร้าง:
+  - `index.html`, `app.js`, `styles.css`, `app.css`: แอพหน้าเว็บ (vanilla JS, โหลด `@neon/neon-js` จาก CDN)
+  - `db/schema.sql`, `db/rls.sql`, `db/rpc.sql`: สคีมา, นโยบาย RLS, ฟังก์ชัน RPC
+  - `mockup/`: Mockup V.1.08.04 ที่อนุมัติแล้ว (อ้างอิงหน้าจอ)
+  - `docs/setup.md`: ค่าตั้งค่าโปรเจกต์และขั้นตอนที่ยังไม่ได้ทดสอบ
 
-## สถานะ
-- ฐานข้อมูล: สร้างตาราง, RLS และ role แล้ว ทดสอบการแยกข้อมูลตาม org ผ่าน
-- Auth: เปิด Neon Auth แล้ว Data API ใช้ JWKS ของ Stack ยังไม่ได้ต่อกับหน้า login ของแอป
-- Storage: สร้าง bucket `jodnote-photos` แล้ว ยังไม่ได้ต่อการอัปโหลด
-- ยังไม่มีโค้ดแอปจริง (รอการยืนยันจากคุณก่อนเริ่ม)
+ค่าลับ (connection string, secret key) ห้ามใส่ใน repo

@@ -43,14 +43,12 @@ CREATE POLICY org_select ON organizations FOR SELECT USING (member_role(id) IS N
 CREATE POLICY org_update_admin ON organizations FOR UPDATE USING (member_role(id) = 'admin') WITH CHECK (member_role(id) = 'admin');
 CREATE POLICY org_delete_admin ON organizations FOR DELETE USING (member_role(id) = 'admin');
 
-CREATE POLICY profile_select ON profiles FOR SELECT USING (user_id = current_user_id() OR EXISTS (
-  SELECT 1 FROM org_members a JOIN org_members b ON a.org_id = b.org_id
-  WHERE a.user_id = current_user_id() AND b.user_id = profiles.user_id));
+CREATE POLICY profile_select ON profiles FOR SELECT USING (user_id = current_user_id() OR EXISTS (SELECT 1 FROM org_members a JOIN org_members b ON a.org_id = b.org_id WHERE a.user_id = current_user_id() AND b.user_id = profiles.user_id) OR EXISTS (SELECT 1 FROM join_requests jr WHERE jr.user_id = profiles.user_id AND member_role(jr.org_id) = 'admin'));
 CREATE POLICY profile_insert_self ON profiles FOR INSERT WITH CHECK (user_id = current_user_id());
 CREATE POLICY profile_update_self ON profiles FOR UPDATE USING (user_id = current_user_id()) WITH CHECK (user_id = current_user_id());
 
 CREATE POLICY members_select ON org_members FOR SELECT USING (member_role(org_id) IS NOT NULL);
-CREATE POLICY members_admin_write ON org_members FOR ALL USING (has_perm(org_id, 'can_members')) WITH CHECK (has_perm(org_id, 'can_members'));
+CREATE POLICY members_admin_write ON org_members FOR ALL USING (member_role(org_id) = 'admin') WITH CHECK (member_role(org_id) = 'admin');
 
 CREATE POLICY perms_select ON org_permissions FOR SELECT USING (member_role(org_id) IS NOT NULL);
 CREATE POLICY perms_admin_write ON org_permissions FOR ALL USING (member_role(org_id) = 'admin') WITH CHECK (member_role(org_id) = 'admin');
