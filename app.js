@@ -15,6 +15,8 @@ const CONFIG = {
   dataApiUrl: 'https://ep-floral-water-bdtquyrw.apirest.c-8.us-east-2.aws.neon.tech/neondb/rest/v1',
   photoFnUrl: 'https://br-wild-darkness-bd6by78o-photos.compute.c-8.us-east-2.aws.neon.tech/',
   photoMaxPx: 1600,
+  photoMaxPerReq: 5,
+  photoMaxBytes: 500 * 1024,
   defaultCategories: ['Process', 'Tooling/Jig', 'Quality', 'Material', 'Design', 'Machine/Equipment', 'Safety', 'Other']
 };
 const client = createClient({ auth: { url: CONFIG.authUrl }, dataApi: { url: CONFIG.dataApiUrl } });
@@ -1182,7 +1184,12 @@ async function shrinkImage(file){
   c.width = w; c.height = h;
   c.getContext('2d').drawImage(img, 0, 0, w, h);
   img.close?.();
-  return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('แปลงรูปไม่สำเร็จ')), 'image/jpeg', 0.85));
+  const toBlob = q => new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('แปลงรูปไม่สำเร็จ')), 'image/jpeg', q));
+  for (const q of [0.85, 0.7, 0.55]) {
+    const b = await toBlob(q);
+    if (b.size <= CONFIG.photoMaxBytes) return b;
+  }
+  throw new Error('รูปใหญ่เกินไปหลังย่อ (เกิน 500 KB)');
 }
 async function uploadPhoto(reqId, file){
   const blob = await shrinkImage(file);
@@ -1219,11 +1226,11 @@ function photoFormBlock(d){
   const pend = d.pending || [];
   return `
     <div class="field">
-      <span class="lbl2">รูปภาพ <small class="muted">(ย่อให้อัตโนมัติ)</small></span>
+      <span class="lbl2">รูปภาพ <small class="muted">(ไม่เกิน ${CONFIG.photoMaxPerReq} รูป · ย่อให้อัตโนมัติ)</small></span>
       <div class="ph-grid">
         ${saved.map(p => `<figure class="ph"><img data-photo="${esc(p.storage_path)}" data-rid="${d.id}" alt="รูปประกอบ"><button type="button" class="ph-x" data-act="photo-del" data-id="${p.id}" aria-label="ลบรูป">×</button></figure>`).join('')}
         ${pend.map((f, i) => `<figure class="ph ph-new"><img src="${f._url ||= URL.createObjectURL(f)}" alt="รูปที่จะอัปโหลด"><button type="button" class="ph-x" data-act="photo-unpick" data-v="${i}" aria-label="เอารูปออก">×</button></figure>`).join('')}
-        <label class="ph ph-add" for="ph-input">${I('plus',22)}<span>เพิ่มรูป</span></label>
+        ${saved.length + pend.length < CONFIG.photoMaxPerReq ? `<label class="ph ph-add" for="ph-input">${I('plus',22)}<span>เพิ่มรูป</span></label>` : ''}
       </div>
       <input id="ph-input" type="file" accept="image/*" multiple hidden>
     </div>`;
@@ -1238,7 +1245,9 @@ document.addEventListener('change', e => {
   syncDraft();
   const picked = [...e.target.files].filter(f => f.type.startsWith('image/'));
   e.target.value = '';
-  S.draft.pending = (S.draft.pending || []).concat(picked);
+  const room = CONFIG.photoMaxPerReq - photosOf(S.draft.id).length - (S.draft.pending || []).length;
+  if (picked.length > room) toast(`เพิ่มได้อีกไม่เกิน ${Math.max(room, 0)} รูปต่อรายการ`);
+  S.draft.pending = (S.draft.pending || []).concat(picked.slice(0, Math.max(room, 0)));
   render();
 });
 
