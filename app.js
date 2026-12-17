@@ -13,6 +13,8 @@ const CHANGELOG = [
 const CONFIG = {
   authUrl: 'https://ep-floral-water-bdtquyrw.neonauth.c-8.us-east-2.aws.neon.tech/neondb/auth',
   dataApiUrl: 'https://ep-floral-water-bdtquyrw.apirest.c-8.us-east-2.aws.neon.tech/neondb/rest/v1',
+  photoFnUrl: 'https://br-wild-darkness-bd6by78o-photos.compute.c-8.us-east-2.aws.neon.tech/',
+  photoMaxPx: 1600,
   defaultCategories: ['Process', 'Tooling/Jig', 'Quality', 'Material', 'Design', 'Machine/Equipment', 'Safety', 'Other']
 };
 const client = createClient({ auth: { url: CONFIG.authUrl }, dataApi: { url: CONFIG.dataApiUrl } });
@@ -195,14 +197,16 @@ async function loadMemberships(){
 }
 async function loadOrgData(){
   const oid = S.org.id;
-  const [cats, reqs, logs, mem, perms] = await Promise.all([
+  const [cats, reqs, logs, mem, perms, imgs] = await Promise.all([
     q(client.from('categories').select('*').eq('org_id', oid).order('sort_order')),
     q(client.from('requests').select('*').eq('org_id', oid).order('due_date')),
     q(client.from('request_logs').select('id, request_id, by_user, comment, status_changed_to, created_at, requests!inner(org_id)').eq('requests.org_id', oid).order('created_at', { ascending: true })),
     q(client.from('org_members').select('user_id, role, profiles(name, email, phone, position)').eq('org_id', oid)),
-    q(client.from('org_permissions').select('*').eq('org_id', oid))
+    q(client.from('org_permissions').select('*').eq('org_id', oid)),
+    q(client.from('request_images').select('id, request_id, storage_path, sort_order, requests!inner(org_id)').eq('requests.org_id', oid).order('sort_order'))
   ]);
   S.categories = cats;
+  S.photos = imgs;
   S.requests = reqs;
   S.logs = logs;
   S.members = mem.map(m => ({
@@ -305,6 +309,7 @@ function render(){
   renderHeader();
   renderPage();
   renderNav();
+  hydratePhotos();
 }
 function renderHeader(){
   const u = S.me;
@@ -441,12 +446,12 @@ function reqCard(r){
 /* ---- Create / edit form ---- */
 function blankDraft(){
   return { id: null, meeting_date: addDays(0), customer: '', model_name: '', model_no: '', jr_no: '',
-    category_id: S.categories[0]?.id || null, title: '', description: '', due_date: addDays(7) };
+    category_id: S.categories[0]?.id || null, title: '', description: '', due_date: addDays(7), pending: [] };
 }
 function draftFrom(r){
   return { id: r.id, meeting_date: r.meeting_date, customer: r.customer, model_name: r.model_name,
     model_no: r.model_no || '', jr_no: r.jr_no || '', category_id: r.category_id, title: r.title,
-    description: r.description || '', due_date: r.due_date };
+    description: r.description || '', due_date: r.due_date, pending: [] };
 }
 PAGES.form = () => {
   if (!S.draft) S.draft = blankDraft();
@@ -486,6 +491,7 @@ PAGES.form = () => {
           <textarea id="f-description" data-f="description" rows="3" placeholder="อธิบายปัญหาหรือสิ่งที่ต้องทำ">${esc(d.description)}</textarea>
         </div>
         ${fld('วันที่ต้องการ (กำหนดเสร็จ)','due_date','date',true)}
+        ${photoFormBlock(d)}
         <button type="button" class="btn acc block" data-act="save-req">บันทึกรายการ</button>
       </form>`
   };
@@ -493,6 +499,7 @@ PAGES.form = () => {
 
 async function saveReq(){
   const d = S.draft, E = {};
+  const pending = d.pending || [];
   if (!d.customer.trim()) E.customer = 'กรุณาระบุชื่อลูกค้า';
   if (!d.model_name.trim()) E.model_name = 'กรุณาระบุชื่อโมเดล';
   if (!d.title.trim()) E.title = 'กรุณาระบุหัวข้อเรื่อง';
@@ -511,6 +518,7 @@ async function saveReq(){
     payload.updated_at = new Date().toISOString();
     await q(client.from('requests').update(payload).eq('id', d.id));
     await q(client.from('request_logs').insert({ request_id: d.id, by_user: S.me.id, comment: 'แก้ไขข้อมูลรายการ', status_changed_to: null }));
+    await uploadPending(d.id, pending);
     S.draft = null; S.errs = {};
     await loadOrgData();
     toast('บันทึกการแก้ไขแล้ว');
@@ -522,6 +530,7 @@ async function saveReq(){
   payload.status = 'pending';
   payload.jr_no = jr || nextJrNo(d.meeting_date);
   const rows = await q(client.from('requests').insert(payload).select('id'));
+  await uploadPending(rows[0].id, pending);
   S.draft = null; S.errs = {};
   await loadOrgData();
   toast('บันทึกรายการแล้ว');
@@ -540,6 +549,7 @@ PAGES.detail = () => {
     ...logs.map(l => ({ ts: l.created_at, by: l.by_user, comment: l.comment, status: l.status_changed_to }))
   ];
   const canE = can('edit');
+  const photoBlock = detailPhotoBlock(r, canE);
   return {
     title: esc(r.jr_no),
     back: true,
@@ -561,6 +571,7 @@ PAGES.detail = () => {
           <dt>สร้างโดย</dt><dd>${esc(userName(r.created_by))} · ${fmtDT(r.created_at)}</dd>
         </dl>
         <p class="desc">${esc(r.description || 'ไม่มีรายละเอียดเพิ่มเติม')}</p>
+        ${photoBlock}
         ${can('delete') ? `<button class="btn danger block" data-act="del-ask" data-id="${r.id}">${I('trash',18)} ลบรายการ</button>` : ''}
       </section>
 
@@ -1144,6 +1155,93 @@ function syncDraft(){
   document.querySelectorAll('[data-f]').forEach(el => { S.draft[el.dataset.f] = el.value; });
 }
 
+/* ============ PHOTOS (Neon Object Storage ผ่าน Neon Function) ============ */
+const photosOf = rid => (S.photos || []).filter(p => p.request_id === rid);
+async function authToken(){
+  const { data } = await client.auth.getSession();
+  const sess = data?.session;
+  const t = sess?.access_token || sess?.token; // SDK field names vary by version
+  if (!t) throw new Error('ยังไม่ได้เข้าสู่ระบบ');
+  return t;
+}
+async function photoApi(body){
+  const res = await fetch(CONFIG.photoFnUrl, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + await authToken() },
+    body: JSON.stringify({ org_id: S.org.id, ...body })
+  });
+  const j = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(j.error || 'HTTP ' + res.status);
+  return j;
+}
+async function shrinkImage(file){
+  const img = await createImageBitmap(file);
+  const k = Math.min(1, CONFIG.photoMaxPx / Math.max(img.width, img.height));
+  const w = Math.round(img.width * k), h = Math.round(img.height * k);
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  c.getContext('2d').drawImage(img, 0, 0, w, h);
+  img.close?.();
+  return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('แปลงรูปไม่สำเร็จ')), 'image/jpeg', 0.85));
+}
+async function uploadPhoto(reqId, file){
+  const blob = await shrinkImage(file);
+  const { key, url } = await photoApi({ action: 'upload', request_id: reqId, contentType: 'image/jpeg' });
+  const put = await fetch(url, { method: 'PUT', headers: { 'content-type': 'image/jpeg' }, body: blob });
+  if (!put.ok) throw new Error('อัปโหลดไฟล์ไม่สำเร็จ (' + put.status + ')');
+  const sort = photosOf(reqId).length;
+  await q(client.from('request_images').insert({ request_id: reqId, storage_path: key, sort_order: sort }));
+}
+async function uploadPending(reqId, files){
+  if (!files.length) return;
+  let fail = 0;
+  for (const f of files) { try { await uploadPhoto(reqId, f); } catch (e) { fail++; console.warn('photo upload', e); } }
+  await loadOrgData();
+  if (fail) toast(`อัปโหลดรูปไม่สำเร็จ ${fail} จาก ${files.length} รูป`);
+}
+const photoUrls = {};
+async function photoSrc(rid, key){
+  const hit = photoUrls[key];
+  if (hit && hit.exp > Date.now()) return hit.url;
+  const { url } = await photoApi({ action: 'view', request_id: rid, key });
+  photoUrls[key] = { url, exp: Date.now() + 240000 };
+  return url;
+}
+async function hydratePhotos(){
+  const imgs = [...document.querySelectorAll('img[data-photo]')];
+  await Promise.all(imgs.map(async el => {
+    try { el.src = await photoSrc(el.dataset.rid, el.dataset.photo); }
+    catch (e) { el.alt = 'โหลดรูปไม่ได้'; el.classList.add('ph-err'); }
+  }));
+}
+function photoFormBlock(d){
+  const saved = d.id ? photosOf(d.id) : [];
+  const pend = d.pending || [];
+  return `
+    <div class="field">
+      <span class="lbl2">รูปภาพ <small class="muted">(ย่อให้อัตโนมัติ)</small></span>
+      <div class="ph-grid">
+        ${saved.map(p => `<figure class="ph"><img data-photo="${esc(p.storage_path)}" data-rid="${d.id}" alt="รูปประกอบ"><button type="button" class="ph-x" data-act="photo-del" data-id="${p.id}" aria-label="ลบรูป">×</button></figure>`).join('')}
+        ${pend.map((f, i) => `<figure class="ph ph-new"><img src="${f._url ||= URL.createObjectURL(f)}" alt="รูปที่จะอัปโหลด"><button type="button" class="ph-x" data-act="photo-unpick" data-v="${i}" aria-label="เอารูปออก">×</button></figure>`).join('')}
+        <label class="ph ph-add" for="ph-input">${I('plus',22)}<span>เพิ่มรูป</span></label>
+      </div>
+      <input id="ph-input" type="file" accept="image/*" multiple hidden>
+    </div>`;
+}
+function detailPhotoBlock(r, canE){
+  const ps = photosOf(r.id);
+  if (!ps.length) return '';
+  return `<div class="ph-grid ph-detail">${ps.map(p => `<figure class="ph"><img data-photo="${esc(p.storage_path)}" data-rid="${r.id}" alt="รูปประกอบ">${canE ? `<button type="button" class="ph-x" data-act="photo-del" data-id="${p.id}" aria-label="ลบรูป">×</button>` : ''}</figure>`).join('')}</div>`;
+}
+document.addEventListener('change', e => {
+  if (e.target.id !== 'ph-input' || !S.draft) return;
+  syncDraft();
+  const picked = [...e.target.files].filter(f => f.type.startsWith('image/'));
+  e.target.value = '';
+  S.draft.pending = (S.draft.pending || []).concat(picked);
+  render();
+});
+
 /* ============ PWA INSTALL ============ */
 const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
@@ -1204,6 +1302,11 @@ const ACT = {
   open: el => go('detail', { id: el.dataset.id }),
   filter: el => { S.filter = el.dataset.v; render(); },
   cat: el => { syncDraft(); S.draft.category_id = el.dataset.v; render(); },
+  'photo-unpick': el => { syncDraft(); S.draft.pending.splice(+el.dataset.v, 1); render(); },
+  'photo-del': el => ask('ลบรูปนี้?', 'รูปจะถูกลบออกจากรายการนี้', 'ลบรูป', async () => {
+    await q(client.from('request_images').delete().eq('id', el.dataset.id));
+    await loadOrgData(); toast('ลบรูปแล้ว');
+  }),
   'save-req': () => { syncDraft(); return saveReq(); },
   'pick-status': el => { S.upStatus = el.dataset.v; render(); },
   'post-update': el => { S.upText = $('upt')?.value ?? S.upText; return postUpdate(el.dataset.id); },
