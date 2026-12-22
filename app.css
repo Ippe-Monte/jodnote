@@ -80,3 +80,16 @@ button:disabled{opacity:.55;cursor:default}
 .ph img.ph-err{object-fit:contain;padding:8px;font-size:12px}
 .ph-x{position:absolute;top:4px;right:4px;width:28px;height:28px;border:0;border-radius:50%;background:rgba(15,23,42,.7);color:#fff;font-size:18px;line-height:28px;padding:0;cursor:pointer}
 .ph-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed var(--line);border-radius:12px;background:transparent;color:var(--muted);font-size:12px;cursor:pointer;aspect-ratio:1/1}
+
+
+/* ===== แก้ตัวหนังสือซ้อนในหน้า Project Timeline (มือถือ) =====
+   styles.css มี .gt-row สองชุด (รายการแนวนอนสูง 30px ของตาราง และรายการแนวตั้งของ timeline) ชุดแรกทับชุดหลัง
+   บล็อกนี้ยืนยันให้ timeline ใช้ชุดแนวตั้ง และดันป้ายวันที่ซ้ายสุดไม่ให้หลุดขอบ */
+.gt-row{display:block;height:auto;position:static;background:transparent;padding:10px 0}
+.gt-axis span:first-child{transform:none}
+.gt-title{margin:4px 0 8px}
+.gt-dates{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 8px}
+.gt-dates span:last-child{text-align:right}
+
+/* ปุ่มเลือกรูป: input ซ่อนแบบมองไม่เห็น ไม่ใช้ display:none เพื่อให้มือถือเปิดตัวเลือกไฟล์ได้ */
+.ph-input-sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}

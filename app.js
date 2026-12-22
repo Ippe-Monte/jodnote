@@ -1167,11 +1167,14 @@ async function authToken(){
   return t;
 }
 async function photoApi(body){
-  const res = await fetch(CONFIG.photoFnUrl, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + await authToken() },
-    body: JSON.stringify({ org_id: S.org.id, ...body })
-  });
+  let res;
+  try {
+    res = await fetch(CONFIG.photoFnUrl, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + await authToken() },
+      body: JSON.stringify({ org_id: S.org.id, ...body })
+    });
+  } catch (e) { throw new Error('เชื่อมต่อบริการรูปไม่ได้ (' + e.message + ')'); }
   const j = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(j.error || 'HTTP ' + res.status);
   return j;
@@ -1194,17 +1197,19 @@ async function shrinkImage(file){
 async function uploadPhoto(reqId, file){
   const blob = await shrinkImage(file);
   const { key, url } = await photoApi({ action: 'upload', request_id: reqId, contentType: 'image/jpeg' });
-  const put = await fetch(url, { method: 'PUT', headers: { 'content-type': 'image/jpeg' }, body: blob });
-  if (!put.ok) throw new Error('อัปโหลดไฟล์ไม่สำเร็จ (' + put.status + ')');
+  let put;
+  try { put = await fetch(url, { method: 'PUT', headers: { 'content-type': 'image/jpeg' }, body: blob }); }
+  catch (e) { throw new Error('ส่งไฟล์ไปยังที่เก็บไม่ได้ (' + e.message + ')'); }
+  if (!put.ok) throw new Error('ส่งไฟล์ไปยังที่เก็บไม่สำเร็จ (' + put.status + ')');
   const sort = photosOf(reqId).length;
   await q(client.from('request_images').insert({ request_id: reqId, storage_path: key, sort_order: sort }));
 }
 async function uploadPending(reqId, files){
   if (!files.length) return;
-  let fail = 0;
-  for (const f of files) { try { await uploadPhoto(reqId, f); } catch (e) { fail++; console.warn('photo upload', e); } }
+  let fail = 0, lastErr = '';
+  for (const f of files) { try { await uploadPhoto(reqId, f); } catch (e) { fail++; lastErr = e.message; console.warn('photo upload', e); } }
   await loadOrgData();
-  if (fail) toast(`อัปโหลดรูปไม่สำเร็จ ${fail} จาก ${files.length} รูป`);
+  if (fail) toast(`อัปโหลดรูปไม่สำเร็จ ${fail} จาก ${files.length} รูป: ${lastErr}`);
 }
 const photoUrls = {};
 async function photoSrc(rid, key){
@@ -1230,9 +1235,9 @@ function photoFormBlock(d){
       <div class="ph-grid">
         ${saved.map(p => `<figure class="ph"><img data-photo="${esc(p.storage_path)}" data-rid="${d.id}" alt="รูปประกอบ"><button type="button" class="ph-x" data-act="photo-del" data-id="${p.id}" aria-label="ลบรูป">×</button></figure>`).join('')}
         ${pend.map((f, i) => `<figure class="ph ph-new"><img src="${f._url ||= URL.createObjectURL(f)}" alt="รูปที่จะอัปโหลด"><button type="button" class="ph-x" data-act="photo-unpick" data-v="${i}" aria-label="เอารูปออก">×</button></figure>`).join('')}
-        ${saved.length + pend.length < CONFIG.photoMaxPerReq ? `<label class="ph ph-add" for="ph-input">${I('plus',22)}<span>เพิ่มรูป</span></label>` : ''}
+        ${saved.length + pend.length < CONFIG.photoMaxPerReq ? `<button type="button" class="ph ph-add" data-act="photo-pick">${I('plus',22)}<span>เพิ่มรูป</span></button>` : ''}
       </div>
-      <input id="ph-input" type="file" accept="image/*" multiple hidden>
+      <input id="ph-input" class="ph-input-sr" type="file" accept="image/*" multiple>
     </div>`;
 }
 function detailPhotoBlock(r, canE){
@@ -1311,6 +1316,7 @@ const ACT = {
   open: el => go('detail', { id: el.dataset.id }),
   filter: el => { S.filter = el.dataset.v; render(); },
   cat: el => { syncDraft(); S.draft.category_id = el.dataset.v; render(); },
+  'photo-pick': () => document.getElementById('ph-input')?.click(),
   'photo-unpick': el => { syncDraft(); S.draft.pending.splice(+el.dataset.v, 1); render(); },
   'photo-del': el => ask('ลบรูปนี้?', 'รูปจะถูกลบออกจากรายการนี้', 'ลบรูป', async () => {
     await q(client.from('request_images').delete().eq('id', el.dataset.id));
