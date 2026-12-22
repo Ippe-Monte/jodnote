@@ -279,6 +279,14 @@ function visibleReqs(){
   if (S.filter !== 'all') a = a.filter(r => r.status === S.filter);
   const q = S.q.trim().toLowerCase();
   if (q) a = a.filter(r => [r.jr_no, r.customer, r.model_name, r.model_no, r.title].some(x => String(x||'').toLowerCase().includes(q)));
+  const L = S.lf || {}, lc = v => String(v || '').toLowerCase();
+  if (L.jr) a = a.filter(r => lc(r.jr_no).includes(lc(L.jr)));
+  if (L.cust) a = a.filter(r => lc(r.customer).includes(lc(L.cust)));
+  if (L.model) a = a.filter(r => r.model_name === L.model);
+  if (L.cat) a = a.filter(r => r.category_id === L.cat);
+  if (L.title) a = a.filter(r => lc(r.title).includes(lc(L.title)));
+  if (L.dFrom) a = a.filter(r => r.due_date >= L.dFrom);
+  if (L.dTo) a = a.filter(r => r.due_date <= L.dTo);
   return sortReqs(a);
 }
 function scopeReqs(){
@@ -417,10 +425,42 @@ PAGES.dash = () => {
       </label>
       <div class="pills">${[['all','ทั้งหมด'],['pending','รอแก้ไข'],['in_progress','กำลังทำ'],['done','เสร็จสิ้น']].map(([v,l]) =>
         `<button class="pill ${S.filter===v?'on':''}" data-act="filter" data-v="${v}">${l}</button>`).join('')}</div>
-      <div id="list">${listHtml()}</div>`
+      <div class="lf-bar">
+        <button class="btn sm ${lfActive() ? 'pri' : ''}" data-act="lf-filter">ตัวกรองคอลัมน์${lfActive() ? ` (${lfActive()})` : ''}</button>
+        ${lfActive() ? `<button class="btn sm" data-act="lf-clear">ล้างตัวกรอง</button>` : ''}
+      </div>
+      <div id="list">${listHtml()}</div>
+      <div id="tbl">${tblHtml()}</div>`
   };
 };
-function renderList(){ const el = $('list'); if (el) el.innerHTML = listHtml(); }
+function lfActive(){ const L = S.lf || {}; return ['jr','cust','model','cat','title','dFrom','dTo'].filter(k => L[k]).length; }
+function renderList(){
+  const el = $('list'); if (el) el.innerHTML = listHtml();
+  const t = $('tbl'); if (t) t.innerHTML = tblHtml();
+}
+/* ตารางรายการสำหรับจอคอม (951px ขึ้นไป) */
+function tblHtml(){
+  const arr = visibleReqs();
+  if (!arr.length) return listHtml();
+  const th = ['JR No.','สถานะ','ลูกค้า','Model','หมวดหมู่','หัวข้อ','วันที่ประชุม','วันที่ต้องการ','กำหนด','ประวัติ'];
+  return `<div class="req-tbl-wrap"><table class="req-tbl">
+    <thead><tr>${th.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+    <tbody>${arr.map(r => {
+      const st = dueState(r), nLogs = S.logs.filter(l => l.request_id === r.id).length;
+      return `<tr class="due-${st}" data-act="open" data-id="${r.id}" tabindex="0">
+        <td class="mono"><b>${esc(r.jr_no)}</b></td>
+        <td><span class="chip ${STATUS[r.status][1]}">${STATUS[r.status][0]}</span></td>
+        <td>${esc(r.customer)}</td>
+        <td>${esc(r.model_name)}${r.model_no ? ` (${esc(r.model_no)})` : ''}</td>
+        <td>${esc(catName(r.category_id))}</td>
+        <td class="ttl-c">${esc(r.title)}</td>
+        <td>${fmtDate(r.meeting_date)}</td>
+        <td>${fmtDate(r.due_date)}</td>
+        <td><span class="due-txt ${st}">${dueText(r)}</span></td>
+        <td>${nLogs}</td>
+      </tr>`;
+    }).join('')}</tbody></table></div>`;
+}
 function listHtml(){
   const arr = visibleReqs();
   if (!arr.length) return `<div class="card empty">${I('search',30)}<p>${S.requests.length ? 'ไม่พบรายการที่ตรงกับเงื่อนไข' : 'ยังไม่มีรายการ'}</p>${can('create') ? `<button class="btn pri sm" data-act="new">${I('plus',16)} เพิ่มรายการ</button>` : ''}</div>`;
@@ -1601,6 +1641,33 @@ ACT['pt-apply'] = () => {
   closeSheet(); render();
 };
 ACT['pt-clear'] = () => { S.ptl.cf = {}; closeSheet(); render(); };
+
+/* ตัวกรองคอลัมน์ของหน้าหลัก */
+ACT['lf-filter'] = () => {
+  const L = S.lf || {};
+  const custs = [...new Set(S.requests.map(r => r.customer))].sort();
+  const models = [...new Set(S.requests.map(r => r.model_name))].sort();
+  openSheet(`<h3>ตัวกรองคอลัมน์</h3>
+    <div class="cf-grid">
+      <div><label for="lf-jr">JR No. มีคำว่า</label><input id="lf-jr" value="${esc(L.jr || '')}" placeholder="เช่น 001"></div>
+      <div><label for="lf-cust">ลูกค้า</label><select id="lf-cust"><option value="">ทั้งหมด</option>${custs.map(c => `<option value="${esc(c)}" ${L.cust===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+      <div><label for="lf-model">Model</label><select id="lf-model"><option value="">ทั้งหมด</option>${models.map(m => `<option value="${esc(m)}" ${L.model===m?'selected':''}>${esc(m)}</option>`).join('')}</select></div>
+      <div><label for="lf-cat">หมวดหมู่</label><select id="lf-cat"><option value="">ทั้งหมด</option>${S.categories.map(c => `<option value="${c.id}" ${L.cat===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></div>
+      <div><label for="lf-title">หัวข้อ มีคำว่า</label><input id="lf-title" value="${esc(L.title || '')}" placeholder="เช่น Cover"></div>
+      <div><label for="lf-df">วันที่ต้องการ ตั้งแต่</label><input id="lf-df" type="date" value="${L.dFrom || ''}"></div>
+      <div><label for="lf-dt">วันที่ต้องการ ถึง</label><input id="lf-dt" type="date" value="${L.dTo || ''}"></div>
+    </div>
+    <div class="row" style="gap:8px;margin-top:12px">
+      <button class="btn sm" data-act="lf-clear">ล้างทั้งหมด</button>
+      <button class="btn pri sm block" data-act="lf-apply">ใช้ตัวกรอง</button>
+    </div>`);
+};
+ACT['lf-apply'] = () => {
+  const v = id => (document.getElementById(id)?.value || '').trim();
+  S.lf = { jr: v('lf-jr'), cust: v('lf-cust'), model: v('lf-model'), cat: v('lf-cat'), title: v('lf-title'), dFrom: v('lf-df'), dTo: v('lf-dt') };
+  closeSheet(); render();
+};
+ACT['lf-clear'] = () => { S.lf = {}; closeSheet(); render(); };
 
 document.addEventListener('click', async (e) => {
   const el = e.target.closest('[data-act]');

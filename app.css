@@ -100,3 +100,19 @@ button:disabled{opacity:.55;cursor:default}
 
 /* ปุ่มลบรายการอยู่เฉพาะหน้าแก้ไข แยกออกจากปุ่มบันทึกให้ห่างกัน */
 .danger-zone{margin-top:28px;padding-top:16px;border-top:1px dashed var(--line)}
+
+/* หน้าหลัก: จอคอม (951px+) แสดงเป็นตาราง ส่วนมือถือ/แท็บเล็ตแสดงเป็นการ์ด */
+#tbl{display:none}
+.lf-bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+@media (min-width:951px){
+  #list{display:none}
+  #tbl{display:block}
+}
+.req-tbl-wrap{background:var(--card,#fff);border-radius:16px;box-shadow:var(--shadow);overflow-x:auto}
+.req-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.req-tbl th{position:sticky;top:0;background:#F1F5F9;color:var(--muted);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.req-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.req-tbl tbody tr{cursor:pointer}
+.req-tbl tbody tr:hover,.req-tbl tbody tr:focus{background:#F8FAFC;outline:none}
+.req-tbl .mono{white-space:nowrap}
+.req-tbl .ttl-c{min-width:220px}
