@@ -519,7 +519,11 @@ async function saveReq(){
     if (jr) payload.jr_no = jr;
     payload.updated_at = new Date().toISOString();
     await q(client.from('requests').update(payload).eq('id', d.id));
-    await q(client.from('request_logs').insert({ request_id: d.id, by_user: S.me.id, comment: 'แก้ไขข้อมูลรายการ', status_changed_to: null }));
+    // บันทึกประวัติเฉพาะตอนข้อมูลตัวหนังสือเปลี่ยนจริง (แก้รูปอย่างเดียวไม่นับ)
+    const orig = getReq(d.id) || {};
+    const fields = ['customer','model_name','model_no','category_id','title','description','meeting_date','due_date','jr_no'];
+    const changed = fields.some(k => String(payload[k] ?? '') !== String(orig[k] ?? ''));
+    if (changed) await q(client.from('request_logs').insert({ request_id: d.id, by_user: S.me.id, comment: 'แก้ไขข้อมูลรายการ', status_changed_to: null }));
     await uploadPending(d.id, pending);
     S.draft = null; S.errs = {};
     await loadOrgData();
@@ -941,7 +945,7 @@ PAGES.report = () => {
     back: true,
     actions: `<button class="btn pri sm" data-act="print">พิมพ์ / PDF</button>`,
     html: `
-      <div class="a4">
+      <div class="a4 a4-flow">
         <h1 style="font-size:22px;margin:0 0 4px">Production Request Report</h1>
         <div style="font-size:13px;color:#475569;margin-bottom:14px">จดโน๊ท (JodNote) · generated ${fmtDT(Date.now())}</div>
         <table style="width:100%;border-collapse:collapse;font-size:13px">
@@ -955,6 +959,8 @@ PAGES.report = () => {
         <p style="margin:0 0 10px">${esc(r.title)}</p>
         <h3 style="font-size:15px;margin:16px 0 6px">Description</h3>
         <p style="margin:0 0 10px;white-space:pre-wrap">${esc(r.description || '-')}</p>
+        ${photosOf(r.id).length ? `<h3 style="font-size:15px;margin:16px 0 6px">Photos</h3>
+        <div class="ph-grid ph-report">${photosOf(r.id).map(p => `<figure class="ph"><img data-photo="${esc(p.storage_path)}" data-rid="${r.id}" alt="รูปประกอบ"></figure>`).join('')}</div>` : ''}
         <h3 style="font-size:15px;margin:16px 0 6px">Progress log</h3>
         <table style="width:100%;border-collapse:collapse;font-size:12px">
           <tr><th style="border:1px solid #CBD5E1;padding:5px;background:#F1F5F9;text-align:left">Date</th><th style="border:1px solid #CBD5E1;padding:5px;background:#F1F5F9;text-align:left">By</th><th style="border:1px solid #CBD5E1;padding:5px;background:#F1F5F9;text-align:left">Update</th><th style="border:1px solid #CBD5E1;padding:5px;background:#F1F5F9;text-align:left">Status</th></tr>

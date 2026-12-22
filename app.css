@@ -85,3 +85,11 @@ button:disabled{opacity:.55;cursor:default}
 
 /* ปุ่มเลือกรูป: input ซ่อนแบบมองไม่เห็น ไม่ใช้ display:none เพื่อให้มือถือเปิดตัวเลือกไฟล์ได้ */
 .ph-input-sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+
+/* รายงาน A4 ที่ยาวได้ (มีรูปและประวัติหลายหน้า): ไม่ตัดเนื้อหา และพิมพ์เป็นหลายหน้า */
+.a4.a4-flow{aspect-ratio:auto;overflow:visible;display:block;height:auto}
+.ph-report{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media print{
+  .a4.a4-flow{position:absolute;left:0;top:0;width:210mm;height:auto;aspect-ratio:auto;overflow:visible;padding:12mm;margin:0}
+  .a4.a4-flow img{max-height:none}
+}
