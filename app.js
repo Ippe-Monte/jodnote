@@ -1347,7 +1347,7 @@ function photoFormBlock(d){
         ${pend.map((f, i) => `<figure class="ph ph-new"><img src="${f._url ||= URL.createObjectURL(f)}" alt="รูปที่จะอัปโหลด"><button type="button" class="ph-x" data-act="photo-unpick" data-v="${i}" aria-label="เอารูปออก">×</button></figure>`).join('')}
         ${saved.length + pend.length < CONFIG.photoMaxPerReq ? `<button type="button" class="ph ph-add" data-act="photo-pick">${I('plus',22)}<span>เพิ่มรูป</span></button>` : ''}
       </div>
-      <input id="ph-input" class="ph-input-sr" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+      <input id="ph-input" class="ph-input-sr" type="file" accept="image/*" multiple>
     </div>`;
 }
 function detailPhotoBlock(r, canE){
@@ -1355,17 +1355,47 @@ function detailPhotoBlock(r, canE){
   if (!ps.length) return '';
   return `<div class="ph-grid ph-detail">${ps.map(p => `<figure class="ph"><img data-photo="${esc(p.storage_path)}" data-rid="${r.id}" alt="รูปประกอบ">${canE ? `<button type="button" class="ph-x" data-act="photo-del" data-id="${p.id}" aria-label="ลบรูป">×</button>` : ''}</figure>`).join('')}</div>`;
 }
-document.addEventListener('change', e => {
+// รูป HEIC/HEIF จากกล้อง iPhone/Samsung: Chrome บน Android เปิดไม่ได้ จึงแปลงเป็น JPEG ตอนเลือกรูป
+const HEIC_LIB = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+let heicLibP = null;
+const isHeic = f => /heic|heif/i.test(f.type) || /\.hei[cf]$/i.test(f.name);
+function loadHeicLib(){
+  if (window.heic2any) return Promise.resolve(window.heic2any);
+  if (!heicLibP) heicLibP = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = HEIC_LIB; s.async = true;
+    s.onload = () => window.heic2any ? res(window.heic2any) : (heicLibP = null, rej(new Error('heic lib')));
+    s.onerror = () => { heicLibP = null; rej(new Error('heic lib')); };
+    document.head.appendChild(s);
+  });
+  return heicLibP;
+}
+async function toJpegFile(file){
+  if (!isHeic(file)) return file;
+  const conv = await loadHeicLib();
+  const out = await conv({ blob: file, toType: 'image/jpeg', quality: 0.9 });
+  const blob = Array.isArray(out) ? out[0] : out;
+  const base = file.name.replace(/\.[^.]+$/, '') || 'photo';
+  return new File([blob], base + '.jpg', { type: 'image/jpeg' });
+}
+document.addEventListener('change', async e => {
   if (e.target.id !== 'ph-input' || !S.draft) return;
   syncDraft();
   const all = [...e.target.files];
   e.target.value = '';
-  const heic = all.filter(f => /heic|heif/i.test(f.type) || /\.hei[cf]$/i.test(f.name));
-  if (heic.length) toast('รูป HEIC ของ iPhone/Samsung ยังไม่รองรับ โปรดเลือกไฟล์ JPG หรือ PNG');
-  const picked = all.filter(f => f.type.startsWith('image/') && !heic.includes(f));
-  const room = CONFIG.photoMaxPerReq - photosOf(S.draft.id).length - (S.draft.pending || []).length;
-  if (picked.length > room) toast(`เพิ่มได้อีกไม่เกิน ${Math.max(room, 0)} รูปต่อรายการ`);
-  S.draft.pending = (S.draft.pending || []).concat(picked.slice(0, Math.max(room, 0)));
+  const draftId = S.draft.id;
+  const images = all.filter(f => f.type.startsWith('image/') || isHeic(f));
+  const room = Math.max(0, CONFIG.photoMaxPerReq - photosOf(draftId).length - (S.draft.pending || []).length);
+  if (images.length > room) toast(`เพิ่มได้อีกไม่เกิน ${room} รูปต่อรายการ`);
+  const take = images.slice(0, room);
+  if (take.some(isHeic)) toast('กำลังแปลงรูปเป็น JPG…');
+  const done = [];
+  for (const f of take) {
+    try { done.push(await toJpegFile(f)); }
+    catch (err) { toast(`แปลงรูป ${f.name} ไม่สำเร็จ ลองถ่ายหรือเลือกใหม่เป็น JPG`); }
+  }
+  if (!S.draft || S.draft.id !== draftId) return;
+  S.draft.pending = (S.draft.pending || []).concat(done);
   render();
 });
 
