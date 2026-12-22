@@ -1353,7 +1353,7 @@ function photoFormBlock(d){
 function detailPhotoBlock(r, canE){
   const ps = photosOf(r.id);
   if (!ps.length) return '';
-  return `<div class="ph-grid ph-detail">${ps.map(p => `<figure class="ph"><img data-photo="${esc(p.storage_path)}" data-rid="${r.id}" alt="รูปประกอบ">${canE ? `<button type="button" class="ph-x" data-act="photo-del" data-id="${p.id}" aria-label="ลบรูป">×</button>` : ''}</figure>`).join('')}</div>`;
+  return `<div class="ph-grid ph-detail">${ps.map(p => `<figure class="ph"><img data-photo="${esc(p.storage_path)}" data-rid="${r.id}" alt="รูปประกอบ"></figure>`).join('')}</div>`;
 }
 // รูป HEIC/HEIF จากกล้อง iPhone/Samsung: Chrome บน Android เปิดไม่ได้ จึงแปลงเป็น JPEG ตอนเลือกรูป
 const HEIC_LIB = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
