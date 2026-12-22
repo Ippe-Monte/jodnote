@@ -829,7 +829,7 @@ PAGES.ptl = () => {
     const last = months[months.length - 1];
     if (last && last.m === d.m && last.y === d.y) last.n++; else months.push({ m: d.m, y: d.y, n: 1 });
   });
-  const monthRow = months.map(m => `<div class="gt-mh" style="width:${m.n*DW}px">${MONTHS[m.m]} ${String(m.y).slice(-2)}</div>`).join('');
+  const monthRow = months.map((m, i) => `<div class="gt-mh ${i % 2 ? 'gt-mh-b' : 'gt-mh-a'}" style="width:${m.n*DW}px">${MONTHS[m.m]} ${String(m.y).slice(-2)}</div>`).join('');
   const dayRow = days.map(d => `<div class="gt-dh ${d.td ? 'td' : d.we ? 'we' : ''}" style="width:${DW}px;height:20px">${d.day}</div>`).join('');
   const wdRow = days.map(d => `<div class="gt-dh ${d.td ? 'td' : d.we ? 'we' : ''}" style="width:${DW}px;height:16px;font-size:9.5px">${d.wd}</div>`).join('');
   const shade = `linear-gradient(to right, ${days.map((d, i) => `${d.td ? 'rgba(253,224,71,.4)' : d.we ? 'rgba(148,163,184,.16)' : 'transparent'} ${i*DW}px ${(i+1)*DW}px`).join(',')})`;

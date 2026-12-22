@@ -116,3 +116,7 @@ button:disabled{opacity:.55;cursor:default}
 .req-tbl tbody tr:hover,.req-tbl tbody tr:focus{background:#F8FAFC;outline:none}
 .req-tbl .mono{white-space:nowrap}
 .req-tbl .ttl-c{min-width:220px}
+
+/* แถวชื่อเดือนของ Timeline: สลับสีพาสเทลอ่อนทีละเดือน และมีเส้นแบ่งชัดระหว่างเดือน */
+.gt-mh.gt-mh-a{background:#E0F2FE;border-left:2px solid #FFFFFF}
+.gt-mh.gt-mh-b{background:#FCE7F3;border-left:2px solid #FFFFFF}
