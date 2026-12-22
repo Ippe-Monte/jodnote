@@ -164,7 +164,7 @@ const S = {
   filter: 'all', q: '', draft: null, errs: {},
   upText: '', upStatus: '',
   authTab: 'login', confirmFn: null,
-  exportScope: 'active', exportText: '', boardTab: 'all', ptlSt: 'open',
+  exportScope: 'active', exportText: '', boardTab: 'all',
   theme: 'light',
   installEvt: null   // beforeinstallprompt event (Chrome/Android/desktop)
 };
@@ -732,39 +732,136 @@ PAGES.board = () => {
 
 /* ---- Project timeline (list-style Gantt) ---- */
 PAGES.ptl = () => {
-  const st = S.ptlSt;
-  const list = sortReqs(S.requests.filter(r =>
-    st === 'all' ? true : st === 'done' ? r.status === 'done' : (r.status === 'pending' || r.status === 'in_progress')));
-  const pills = `<div class="pills">${[['open','เปิดอยู่'],['all','ทั้งหมด'],['done','เสร็จสิ้น']].map(([v,l]) =>
-    `<button class="pill ${st===v?'on':''}" data-act="ptl-st" data-v="${v}">${l}</button>`).join('')}</div>`;
-  if (!list.length) return { title: 'Project Timeline', html: `${pills}<div class="card empty">${I('timeline',30)}<p>ไม่มีรายการในเงื่อนไขนี้</p></div>` };
-  const today = new Date(); today.setHours(0,0,0,0);
-  let minT = Math.min(today.getTime(), ...list.map(r => parseYmd(r.meeting_date).getTime()));
-  let maxT = Math.max(today.getTime(), ...list.map(r => parseYmd(r.due_date).getTime()));
-  const span = Math.max(1, Math.round((maxT - minT) / DAY));
-  const pct = t => ((t - minT) / DAY) / span * 100;
-  const colorOf = { over: '#DC2626', soon: '#F59E0B', ok: '#2563EB', closed: '#059669' };
-  const rows = list.map(r => {
-    const s = parseYmd(r.meeting_date).getTime(), e = parseYmd(r.due_date).getTime();
-    const left = pct(s), width = Math.max(1.5, ((e - s) / DAY) / span * 100);
+  if (!S.ptl) S.ptl = { model: '', cust: '', q: '', range: 120, st: 'open', cf: {} };
+  const F = S.ptl, CF = F.cf || {};
+  const DW = 22, LW = 258, MONTHS = TH_M;
+  const now = new Date(); now.setHours(0,0,0,0);
+  const today = now.getTime();
+  const from = today - 30 * DAY;
+  const N = Number(F.range);
+  const idx = s => Math.round((parseYmd(s).getTime() - from) / DAY);
+  const short = s => { const d = parseYmd(s); return `${p2(d.getDate())}/${p2(d.getMonth()+1)}`; };
+  const isClosed = r => r.status === 'done' || r.status === 'cancelled';
+  const prog = r => r.status === 'done' ? 100 : r.status === 'in_progress' ? 50 : 0;
+  const stateOf = r => r.status === 'done' ? 's-done' : dueState(r) === 'over' ? 's-over' : r.status === 'in_progress' ? 's-prog' : 's-pend';
+  const stLabel = { open: 'ยังไม่เสร็จ', all: 'ทั้งหมด', done: 'เสร็จแล้ว' };
+  const active = ['jr','ds','model','prog','sFrom','sTo','eFrom','eTo'].filter(k => CF[k]).length;
+
+  let rows = S.requests.filter(r => r.status !== 'cancelled');
+  if (F.st === 'open') rows = rows.filter(r => r.status !== 'done');
+  if (F.st === 'done') rows = rows.filter(r => r.status === 'done');
+  if (F.model) rows = rows.filter(r => r.model_name === F.model);
+  if (F.cust) rows = rows.filter(r => r.customer === F.cust);
+  const q = F.q.trim().toLowerCase();
+  if (q) rows = rows.filter(r => [r.jr_no, r.title].some(x => String(x || '').toLowerCase().includes(q)));
+  const lc = v => String(v || '').toLowerCase();
+  if (CF.jr) rows = rows.filter(r => lc(r.jr_no).includes(lc(CF.jr)));
+  if (CF.ds) rows = rows.filter(r => lc(r.title).includes(lc(CF.ds)));
+  if (CF.model) rows = rows.filter(r => r.model_name === CF.model);
+  if (CF.prog !== undefined && CF.prog !== '') rows = rows.filter(r => String(prog(r)) === String(CF.prog));
+  if (CF.sFrom) rows = rows.filter(r => r.meeting_date >= CF.sFrom);
+  if (CF.sTo) rows = rows.filter(r => r.meeting_date <= CF.sTo);
+  if (CF.eFrom) rows = rows.filter(r => r.due_date >= CF.eFrom);
+  if (CF.eTo) rows = rows.filter(r => r.due_date <= CF.eTo);
+  rows.sort((a, b) => (a.due_date < b.due_date ? -1 : a.due_date > b.due_date ? 1 : 0));
+
+  const models = [...new Set(S.requests.map(r => r.model_name))].sort();
+  const custs = [...new Set(S.requests.map(r => r.customer))].sort();
+  const openAll = S.requests.filter(r => !isClosed(r));
+  const late = openAll.filter(r => dueState(r) === 'over').length;
+
+  const WD = ['อา','จ','อ','พ','พฤ','ศ','ส'];
+  const days = [];
+  for (let i = 0; i < N; i++) {
+    const d = new Date(from + i * DAY);
+    days.push({ day: d.getDate(), wd: WD[d.getDay()], we: d.getDay() === 0 || d.getDay() === 6, td: from + i * DAY === today, m: d.getMonth(), y: d.getFullYear() });
+  }
+  const months = [];
+  days.forEach(d => {
+    const last = months[months.length - 1];
+    if (last && last.m === d.m && last.y === d.y) last.n++; else months.push({ m: d.m, y: d.y, n: 1 });
+  });
+  const monthRow = months.map(m => `<div class="gt-mh" style="width:${m.n*DW}px">${MONTHS[m.m]} ${String(m.y).slice(-2)}</div>`).join('');
+  const dayRow = days.map(d => `<div class="gt-dh ${d.td ? 'td' : d.we ? 'we' : ''}" style="width:${DW}px;height:20px">${d.day}</div>`).join('');
+  const wdRow = days.map(d => `<div class="gt-dh ${d.td ? 'td' : d.we ? 'we' : ''}" style="width:${DW}px;height:16px;font-size:9.5px">${d.wd}</div>`).join('');
+  const shade = `linear-gradient(to right, ${days.map((d, i) => `${d.td ? 'rgba(253,224,71,.4)' : d.we ? 'rgba(148,163,184,.16)' : 'transparent'} ${i*DW}px ${(i+1)*DW}px`).join(',')})`;
+  const todayIdx = Math.round((today - from) / DAY);
+
+  const wl = days.map((d, i) => {
+    const n = rows.filter(r => !isClosed(r) && idx(r.meeting_date) <= i && i <= idx(r.due_date)).length;
+    return `<div class="gt-wv" style="width:${DW}px;background:rgba(59,130,246,${Math.min(0.75, n*0.14).toFixed(2)})">${n || ''}</div>`;
+  }).join('');
+
+  const fbtn = (k, label) => `<button class="fbtn ${CF[k] ? 'on' : ''}" data-act="pt-filter" aria-label="ตัวกรอง ${label}" title="ตัวกรอง ${label}">▾</button>`;
+
+  const body = rows.map((r, i) => {
+    const a = idx(r.meeting_date), b = idx(r.due_date), p = prog(r);
+    let bar = '';
+    if (b >= 0 && a <= N - 1) {
+      const ca = Math.max(0, a), cb = Math.min(N - 1, b);
+      bar = `<div class="gt-b ${stateOf(r)}" data-act="open" data-id="${r.id}" style="left:${ca*DW}px;width:${(cb-ca+1)*DW}px"><div class="fl" style="width:${p}%"></div><span class="pc">${p}%</span></div>`;
+    }
     return `
-      <div class="gt-row" data-act="open" data-id="${r.id}">
-        <div class="gt-title"><span class="mono">${esc(r.jr_no)}</span> · ${esc(r.customer)} / ${esc(r.model_name)}: ${esc(r.title)}</div>
-        <div class="gt-track"><div class="gt-bar" style="left:${left.toFixed(2)}%;width:${width.toFixed(2)}%;background:${colorOf[dueState(r)]}"></div></div>
-        <div class="gt-dates"><span>${fmtDate(r.meeting_date)}</span><span>ครบกำหนด ${fmtDate(r.due_date)} · ${STATUS[r.status][0]}</span></div>
+      <div class="gt-row ${dueState(r) === 'over' ? 'over' : ''}">
+        <div class="gt-stk" style="width:${LW}px">
+          <div class="gt-c w-it">${i+1}</div>
+          <div class="gt-c w-jr" title="${esc(r.jr_no || '-')}">${esc(r.jr_no || '-')}</div>
+          <div class="gt-c w-ds">
+            <div class="ds-t" title="${esc(r.title)}">${esc(r.title)}</div>
+            <div class="ds-m">${esc(r.model_name)} · ${p}% · ${short(r.meeting_date)}→${short(r.due_date)}</div>
+          </div>
+        </div>
+        <div class="gt-tl" style="width:${N*DW}px;background:${shade}">
+          ${bar}
+          ${todayIdx >= 0 && todayIdx < N ? `<div class="gt-tod" style="left:${todayIdx*DW + DW/2}px"></div>` : ''}
+        </div>
       </div>`;
   }).join('');
-  const todayPct = pct(today.getTime());
+
   return {
     title: 'Project Timeline',
     html: `
-      ${pills}
-      <section class="card">
-        <div class="gt-axis"><span style="left:0">${fmtDate(ymd(new Date(minT)))}</span><span style="left:100%;transform:translateX(-100%)">${fmtDate(ymd(new Date(maxT)))}</span></div>
-        <div class="gt-today-wrap" style="position:relative;height:0"><div class="gt-today" style="left:${todayPct.toFixed(2)}%"></div></div>
-        ${rows}
-      </section>
-      <p class="muted sm">แถบสีแสดงช่วงวันที่ประชุมถึงวันที่ต้องการ สีแดง: เกินกำหนด · สีเหลือง: ใกล้ครบกำหนด · สีเขียว: เสร็จแล้ว</p>`
+      <section class="card" style="padding:10px">
+        <div class="ptl-bar">
+          <div><label for="pt-c">ลูกค้า</label><select id="pt-c" data-ptl="cust"><option value="">ทุกลูกค้า</option>${custs.map(c => `<option value="${esc(c)}" ${F.cust===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
+          <div><label for="pt-m">Model</label><select id="pt-m" data-ptl="model"><option value="">ทุก Model</option>${models.map(m => `<option value="${esc(m)}" ${F.model===m?'selected':''}>${esc(m)}</option>`).join('')}</select></div>
+          <div><label for="pt-r">ช่วงที่แสดง</label><select id="pt-r" data-ptl="range">${[60,120,180].map(n => `<option value="${n}" ${F.range==n?'selected':''}>${n} วัน</option>`).join('')}</select></div>
+          <div class="full"><label for="pt-q">ค้นหา</label><input id="pt-q" type="search" value="${esc(F.q)}" placeholder="JR / รายการ" data-ptl="q"></div>
+          <div><label for="pt-s">สถานะงาน</label><select id="pt-s" data-ptl="st">${Object.keys(stLabel).map(k => `<option value="${k}" ${F.st===k?'selected':''}>${stLabel[k]}</option>`).join('')}</select></div>
+        </div>
+        <div class="ptl-sum">${openAll.length} JR ยังไม่ Completed · เลยกำหนด ${late} · แสดง ${rows.length} รายการ · วันนี้ ${fmtDate(ymd(now))}</div>
+        <div class="ptl-cf">
+          <button class="btn sm ${active ? 'pri' : ''}" data-act="pt-filter">ตัวกรองคอลัมน์${active ? ` (${active})` : ''}</button>
+          ${active ? `<button class="btn sm" data-act="pt-clear">ล้างตัวกรอง</button>` : ''}
+        </div>
+        <div class="gt-scroll"><div class="gt-grid" style="width:${LW+N*DW}px">
+          <div class="gt-hdr" style="height:56px">
+            <div class="gt-stk" style="width:${LW}px">
+              <div class="gt-c w-it hc">ITEM</div>
+              <div class="gt-c w-jr hc">JR NO. ${fbtn('jr','JR NO.')}</div>
+              <div class="gt-c w-ds hc">DESCRIPTION ${fbtn('ds','DESCRIPTION')}</div>
+            </div>
+            <div class="gt-tl" style="width:${N*DW}px;height:56px;display:flex;flex-direction:column">
+              <div style="display:flex;height:20px">${monthRow}</div>
+              <div style="display:flex;height:20px">${dayRow}</div>
+              <div style="display:flex;height:16px">${wdRow}</div>
+            </div>
+          </div>
+          <div class="gt-wl" style="height:24px">
+            <div class="gt-stk" style="width:${LW}px;background:var(--bg)"><div class="gt-c" style="width:${LW}px;font-weight:700">จำนวนงานในแต่ละวัน (Work Load)</div></div>
+            <div class="gt-tl" style="width:${N*DW}px;display:flex">${wl}</div>
+          </div>
+          ${body || '<div class="empty" style="padding:14px">ไม่มีรายการตามเงื่อนไข</div>'}
+        </div></div>
+        <div class="gt-leg">
+          <span><i style="background:repeating-linear-gradient(135deg,#FCA5A5 0 4px,#F87171 4px 8px)"></i>เลยกำหนด</span>
+          <span><i style="background:#6366F1"></i>กำลังทำ</span>
+          <span><i style="background:#EFF6FF;border:1.5px dashed #2563EB"></i>ยังไม่เริ่ม</span>
+          <span><i style="background:#10B981"></i>เสร็จสิ้น</span>
+          <span><i style="background:#FDE047"></i>วันนี้</span>
+        </div>
+        <p class="muted sm" style="margin:6px 0 0">ความคืบหน้า: เสร็จสิ้น 100% · กำลังทำ 50% · รอแก้ไข 0% · แตะแถบเพื่อเปิดรายการ</p>
+      </section>`
   };
 };
 
@@ -1338,7 +1435,6 @@ const ACT = {
   'exp-line': () => { S.exportText = buildLine(scopeReqs()); render(); },
   'exp-copy': () => copyPlain($('exp-text')?.value || S.exportText, 'คัดลอกข้อความแล้ว'),
   'board-tab': el => { S.boardTab = el.dataset.v; render(); },
-  'ptl-st': el => { S.ptlSt = el.dataset.v; render(); },
   'profile-save': () => saveProfile(),
   'mem-open': el => memberSheet(el.dataset.id),
   'mem-role': el => setMemberRole(el.dataset.id, el.dataset.v),
@@ -1400,6 +1496,41 @@ const ACT = {
     render();
   }
 };
+
+document.addEventListener('change', e => {
+  const k = e.target.dataset?.ptl;
+  if (!k || !S.ptl) return;
+  S.ptl[k] = k === 'range' ? Number(e.target.value) : e.target.value;
+  render();
+});
+
+ACT['pt-filter'] = () => {
+  const CF = S.ptl.cf || {};
+  const progs = ['', '0', '50', '100'];
+  const progOpts = progs.map(v => `<option value="${v}" ${String(CF.prog ?? '') === v ? 'selected' : ''}>${v === '' ? 'ทั้งหมด' : v + '%'}</option>`).join('');
+  const models = [...new Set(S.requests.map(r => r.model_name))].sort();
+  openSheet(`<h3>ตัวกรองคอลัมน์</h3>
+    <div class="cf-grid">
+      <div><label for="cf-jr">JR NO. มีคำว่า</label><input id="cf-jr" value="${esc(CF.jr || '')}" placeholder="เช่น 001"></div>
+      <div><label for="cf-ds">DESCRIPTION มีคำว่า</label><input id="cf-ds" value="${esc(CF.ds || '')}" placeholder="เช่น ชิ้นงาน"></div>
+      <div><label for="cf-model">MODEL</label><select id="cf-model"><option value="">ทั้งหมด</option>${models.map(m => `<option value="${esc(m)}" ${CF.model===m?'selected':''}>${esc(m)}</option>`).join('')}</select></div>
+      <div><label for="cf-prog">PROGRESS</label><select id="cf-prog">${progOpts}</select></div>
+      <div><label for="cf-sf">START ตั้งแต่</label><input id="cf-sf" type="date" value="${CF.sFrom || ''}"></div>
+      <div><label for="cf-st">START ถึง</label><input id="cf-st" type="date" value="${CF.sTo || ''}"></div>
+      <div><label for="cf-ef">END ตั้งแต่</label><input id="cf-ef" type="date" value="${CF.eFrom || ''}"></div>
+      <div><label for="cf-et">END ถึง</label><input id="cf-et" type="date" value="${CF.eTo || ''}"></div>
+    </div>
+    <div class="row" style="gap:8px;margin-top:12px">
+      <button class="btn sm" data-act="pt-clear">ล้างทั้งหมด</button>
+      <button class="btn pri sm block" data-act="pt-apply">ใช้ตัวกรอง</button>
+    </div>`);
+};
+ACT['pt-apply'] = () => {
+  const v = id => document.getElementById(id).value.trim();
+  S.ptl.cf = { jr: v('cf-jr'), ds: v('cf-ds'), model: v('cf-model'), prog: v('cf-prog'), sFrom: v('cf-sf'), sTo: v('cf-st'), eFrom: v('cf-ef'), eTo: v('cf-et') };
+  closeSheet(); render();
+};
+ACT['pt-clear'] = () => { S.ptl.cf = {}; closeSheet(); render(); };
 
 document.addEventListener('click', async (e) => {
   const el = e.target.closest('[data-act]');
