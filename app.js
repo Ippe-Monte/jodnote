@@ -737,13 +737,16 @@ PAGES.board = () => {
 
 /* ---- Project timeline (list-style Gantt) ---- */
 PAGES.ptl = () => {
-  if (!S.ptl) S.ptl = { model: '', cust: '', q: '', range: 120, st: 'open', cf: {} };
+  if (!S.ptl) S.ptl = { model: '', cust: '', q: '', range: 120, st: 'open', cf: {}, dFrom: '', dTo: '' };
   const F = S.ptl, CF = F.cf || {};
   const DW = 22, LW = 258, MONTHS = TH_M;
   const now = new Date(); now.setHours(0,0,0,0);
   const today = now.getTime();
-  const from = today - 30 * DAY;
-  const N = Number(F.range);
+  // ถ้าเลือกวันที่เอง ใช้ช่วงนั้นแทนปุ่มช่วงที่แสดง (ค่าว่าง = ใช้ค่าเดิม)
+  const cFrom = F.dFrom ? parseYmd(F.dFrom).getTime() : null;
+  const cTo = F.dTo ? parseYmd(F.dTo).getTime() : null;
+  const from = cFrom ?? (today - 30 * DAY);
+  const N = cTo !== null && cTo >= from ? Math.min(Math.round((cTo - from) / DAY) + 1, 400) : Number(F.range);
   const idx = s => Math.round((parseYmd(s).getTime() - from) / DAY);
   const short = s => { const d = parseYmd(s); return `${p2(d.getDate())}/${p2(d.getMonth()+1)}`; };
   const isClosed = r => r.status === 'done' || r.status === 'cancelled';
@@ -830,9 +833,11 @@ PAGES.ptl = () => {
         <div class="ptl-bar">
           <div><label for="pt-c">ลูกค้า</label><select id="pt-c" data-ptl="cust"><option value="">ทุกลูกค้า</option>${custs.map(c => `<option value="${esc(c)}" ${F.cust===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
           <div><label for="pt-m">Model</label><select id="pt-m" data-ptl="model"><option value="">ทุก Model</option>${models.map(m => `<option value="${esc(m)}" ${F.model===m?'selected':''}>${esc(m)}</option>`).join('')}</select></div>
-          <div><label for="pt-r">ช่วงที่แสดง</label><select id="pt-r" data-ptl="range">${[60,120,180].map(n => `<option value="${n}" ${F.range==n?'selected':''}>${n} วัน</option>`).join('')}</select></div>
-          <div class="full"><label for="pt-q">ค้นหา</label><input id="pt-q" type="search" value="${esc(F.q)}" placeholder="JR / รายการ" data-ptl="q"></div>
+          <div><label for="pt-r">ช่วงที่แสดง</label><select id="pt-r" data-ptl="range" ${F.dFrom || F.dTo ? 'disabled' : ''}>${[60,120,180].map(n => `<option value="${n}" ${F.range==n?'selected':''}>${n} วัน</option>`).join('')}</select></div>
+          <div><label for="pt-df">จากวันที่</label><input id="pt-df" type="date" value="${esc(F.dFrom || '')}" data-ptl="dFrom"></div>
+          <div><label for="pt-dt">ถึงวันที่</label><input id="pt-dt" type="date" value="${esc(F.dTo || '')}" data-ptl="dTo"></div>
           <div><label for="pt-s">สถานะงาน</label><select id="pt-s" data-ptl="st">${Object.keys(stLabel).map(k => `<option value="${k}" ${F.st===k?'selected':''}>${stLabel[k]}</option>`).join('')}</select></div>
+          <div class="full"><label for="pt-q">ค้นหา</label><input id="pt-q" type="search" value="${esc(F.q)}" placeholder="JR / รายการ" data-ptl="q"></div>
         </div>
         <div class="ptl-sum">${openAll.length} JR ยังไม่ Completed · เลยกำหนด ${late} · แสดง ${rows.length} รายการ · วันนี้ ${fmtDate(ymd(now))}</div>
         <div class="ptl-cf">
@@ -1565,6 +1570,7 @@ document.addEventListener('change', e => {
   const k = e.target.dataset?.ptl;
   if (!k || !S.ptl) return;
   S.ptl[k] = k === 'range' ? Number(e.target.value) : e.target.value;
+  if ((k === 'dFrom' || k === 'dTo') && S.ptl.dFrom && S.ptl.dTo && S.ptl.dTo < S.ptl.dFrom) { toast('วันที่ถึงต้องไม่ก่อนวันที่จาก'); S.ptl[k] = ''; }
   render();
 });
 
