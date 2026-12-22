@@ -120,3 +120,21 @@ button:disabled{opacity:.55;cursor:default}
 /* แถวชื่อเดือนของ Timeline: สลับสีพาสเทลอ่อนทีละเดือน และมีเส้นแบ่งชัดระหว่างเดือน */
 .gt-mh.gt-mh-a{background:#E0F2FE;border-left:2px solid #FFFFFF}
 .gt-mh.gt-mh-b{background:#FCE7F3;border-left:2px solid #FFFFFF}
+
+/* หน้า Dashboard และ More บนจอคอม: จัดเป็นสองคอลัมน์ให้พอดีหนึ่งหน้าจอ ไม่ต้องเลื่อนยาว */
+.dash-cols,.more-cols{display:block}
+@media (min-width:951px){
+  .dash-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px;align-items:stretch}
+  .dash-cols > .card{margin:0;padding:12px 14px}
+  .dash-cols > .card:nth-child(3){grid-column:1 / -1}
+  .dash-cols .lbl{margin-bottom:4px}
+  .dash-cols .stats{gap:8px;margin-top:6px}
+  .dash-cols .stat{padding:8px 12px}
+  .dash-cols .stat b{font-size:22px}
+  .dash-cols .chart{max-height:230px;width:auto;max-width:100%;margin:0 auto;display:block}
+  .dash-cols .donut-wrap{display:flex;align-items:center;gap:16px}
+  .more-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+  .more-cols > .card{margin:0}
+  .more-cols > .mprof{grid-column:1 / -1}
+  .more-cols > .more-foot{grid-column:1 / -1}
+}

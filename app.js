@@ -722,7 +722,7 @@ PAGES.board = () => {
   return {
     title: 'Dashboard',
     actions: can('export') ? `<button class="btn sm" data-act="go" data-v="export">${I('export',16)} ส่งออก</button>` : '',
-    html: `
+    html: `<div class="dash-cols">
       <section class="card">
         <div class="lbl">ภาพรวมงานทั้งหมด</div>
         <div class="stats stats-2">
@@ -771,7 +771,7 @@ PAGES.board = () => {
             </div>
             <div class="cat-tot"><b>${x.n}</b><span>${shares[i]}%</span></div>
           </div>`; }).join('')}`}
-      </section>`
+      </section></div>`
   };
 };
 
@@ -1027,7 +1027,7 @@ PAGES.more = () => {
     </button>`;
   return {
     title: 'More',
-    html: `
+    html: `<div class="more-cols">
       <section class="card mprof">
         ${avatarHtml(me.name, 56)}
         <div class="mpi"><b>${esc(me.name)}</b><span class="muted sm">${esc(me.position || 'ยังไม่ได้ระบุตำแหน่ง')}</span>
@@ -1052,7 +1052,7 @@ PAGES.more = () => {
       <section class="card">
         ${row('logout','','logout','ออกจากระบบ','', 'danger')}
       </section>
-      <div class="center muted sm">JodNote (จดโน๊ท) by Monte · ${VERSION}</div>`
+      <div class="center muted sm more-foot">JodNote (จดโน๊ท) by Monte · ${VERSION}</div></div>`
   };
 };
 
