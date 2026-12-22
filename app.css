@@ -82,3 +82,6 @@ button:disabled{opacity:.55;cursor:default}
 .ph-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed var(--line);border-radius:12px;background:transparent;color:var(--muted);font-size:12px;cursor:pointer;aspect-ratio:1/1}
 
 
+
+/* ปุ่มเลือกรูป: input ซ่อนแบบมองไม่เห็น ไม่ใช้ display:none เพื่อให้มือถือเปิดตัวเลือกไฟล์ได้ */
+.ph-input-sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}

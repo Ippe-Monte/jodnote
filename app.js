@@ -1276,10 +1276,23 @@ async function photoApi(body){
   if (!res.ok) throw new Error(j.error || 'HTTP ' + res.status);
   return j;
 }
+async function decodeImage(file){
+  try { return await createImageBitmap(file); } catch (e1) { /* ลองวิธีที่สอง */ }
+  const url = URL.createObjectURL(file);
+  try {
+    const el = new Image();
+    el.src = url;
+    await el.decode();
+    return el;
+  } catch (e2) {
+    throw new Error('เปิดไฟล์รูปนี้ไม่ได้ ลองเลือกเป็น JPG หรือ PNG');
+  } finally { URL.revokeObjectURL(url); }
+}
 async function shrinkImage(file){
-  const img = await createImageBitmap(file);
-  const k = Math.min(1, CONFIG.photoMaxPx / Math.max(img.width, img.height));
-  const w = Math.round(img.width * k), h = Math.round(img.height * k);
+  const img = await decodeImage(file);
+  const iw = img.width, ih = img.height;
+  const k = Math.min(1, CONFIG.photoMaxPx / Math.max(iw, ih));
+  const w = Math.round(iw * k), h = Math.round(ih * k);
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   c.getContext('2d').drawImage(img, 0, 0, w, h);
@@ -1334,7 +1347,7 @@ function photoFormBlock(d){
         ${pend.map((f, i) => `<figure class="ph ph-new"><img src="${f._url ||= URL.createObjectURL(f)}" alt="รูปที่จะอัปโหลด"><button type="button" class="ph-x" data-act="photo-unpick" data-v="${i}" aria-label="เอารูปออก">×</button></figure>`).join('')}
         ${saved.length + pend.length < CONFIG.photoMaxPerReq ? `<button type="button" class="ph ph-add" data-act="photo-pick">${I('plus',22)}<span>เพิ่มรูป</span></button>` : ''}
       </div>
-      <input id="ph-input" class="ph-input-sr" type="file" accept="image/*" multiple>
+      <input id="ph-input" class="ph-input-sr" type="file" accept="image/jpeg,image/png,image/webp" multiple>
     </div>`;
 }
 function detailPhotoBlock(r, canE){
@@ -1345,8 +1358,11 @@ function detailPhotoBlock(r, canE){
 document.addEventListener('change', e => {
   if (e.target.id !== 'ph-input' || !S.draft) return;
   syncDraft();
-  const picked = [...e.target.files].filter(f => f.type.startsWith('image/'));
+  const all = [...e.target.files];
   e.target.value = '';
+  const heic = all.filter(f => /heic|heif/i.test(f.type) || /\.hei[cf]$/i.test(f.name));
+  if (heic.length) toast('รูป HEIC ของ iPhone/Samsung ยังไม่รองรับ โปรดเลือกไฟล์ JPG หรือ PNG');
+  const picked = all.filter(f => f.type.startsWith('image/') && !heic.includes(f));
   const room = CONFIG.photoMaxPerReq - photosOf(S.draft.id).length - (S.draft.pending || []).length;
   if (picked.length > room) toast(`เพิ่มได้อีกไม่เกิน ${Math.max(room, 0)} รูปต่อรายการ`);
   S.draft.pending = (S.draft.pending || []).concat(picked.slice(0, Math.max(room, 0)));
