@@ -495,6 +495,7 @@ PAGES.form = () => {
         ${fld('วันที่ต้องการ (กำหนดเสร็จ)','due_date','date',true)}
         ${photoFormBlock(d)}
         <button type="button" class="btn acc block" data-act="save-req">บันทึกรายการ</button>
+        ${d.id && can('delete') ? `<div class="danger-zone"><p class="muted sm">การลบจะลบประวัติและรูปทั้งหมดของรายการนี้ ไม่สามารถกู้คืนได้</p><button type="button" class="btn danger block" data-act="del-ask" data-id="${d.id}">${I('trash',18)} ลบรายการ</button></div>` : ''}
       </form>`
   };
 };
@@ -578,7 +579,6 @@ PAGES.detail = () => {
         </dl>
         <p class="desc">${esc(r.description || 'ไม่มีรายละเอียดเพิ่มเติม')}</p>
         ${photoBlock}
-        ${can('delete') ? `<button class="btn danger block" data-act="del-ask" data-id="${r.id}">${I('trash',18)} ลบรายการ</button>` : ''}
       </section>
 
       ${canE ? `
@@ -620,6 +620,7 @@ async function postUpdate(id){
   render();
 }
 async function deleteReq(id){
+  S.draft = null;
   await q(client.from('requests').delete().eq('id', id));
   await loadOrgData();
   toast('ลบรายการแล้ว');

@@ -97,3 +97,6 @@ button:disabled{opacity:.55;cursor:default}
 /* รูปในหน้ารายละเอียดและรายงาน: แสดงเต็มภาพตามอัตราส่วนจริง ไม่ตัดขอบ (รูปแนวนอนไม่ขาด) */
 .ph-detail .ph,.ph-report .ph{aspect-ratio:auto;background:transparent}
 .ph-detail .ph img,.ph-report .ph img{height:auto;object-fit:contain}
+
+/* ปุ่มลบรายการอยู่เฉพาะหน้าแก้ไข แยกออกจากปุ่มบันทึกให้ห่างกัน */
+.danger-zone{margin-top:28px;padding-top:16px;border-top:1px dashed var(--line)}
