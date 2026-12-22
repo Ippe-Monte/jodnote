@@ -108,9 +108,9 @@ button:disabled{opacity:.55;cursor:default}
   #list{display:none}
   #tbl{display:block}
 }
-.req-tbl-wrap{background:var(--card,#fff);border-radius:16px;box-shadow:var(--shadow);overflow-x:auto}
-.req-tbl{width:100%;border-collapse:collapse;font-size:14px}
-.req-tbl th{position:sticky;top:0;background:#F1F5F9;color:var(--muted);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.req-tbl-wrap{background:var(--card,#fff);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.req-tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;table-layout:auto}
+.req-tbl th{background:#F1F5F9;color:var(--muted);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
 .req-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
 .req-tbl tbody tr{cursor:pointer}
 .req-tbl tbody tr:hover,.req-tbl tbody tr:focus{background:#F8FAFC;outline:none}

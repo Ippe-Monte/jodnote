@@ -442,14 +442,13 @@ function renderList(){
 function tblHtml(){
   const arr = visibleReqs();
   if (!arr.length) return listHtml();
-  const th = ['JR No.','สถานะ','ลูกค้า','Model','หมวดหมู่','หัวข้อ','วันที่ประชุม','วันที่ต้องการ','กำหนด','ประวัติ'];
+  const th = ['JR No.','ลูกค้า','Model','หมวดหมู่','หัวข้อ','วันที่ประชุม','วันที่ต้องการ','กำหนด','ประวัติ','สถานะ'];
   return `<div class="req-tbl-wrap"><table class="req-tbl">
     <thead><tr>${th.map(h => `<th>${h}</th>`).join('')}</tr></thead>
     <tbody>${arr.map(r => {
       const st = dueState(r), nLogs = S.logs.filter(l => l.request_id === r.id).length;
       return `<tr class="due-${st}" data-act="open" data-id="${r.id}" tabindex="0">
         <td class="mono"><b>${esc(r.jr_no)}</b></td>
-        <td><span class="chip ${STATUS[r.status][1]}">${STATUS[r.status][0]}</span></td>
         <td>${esc(r.customer)}</td>
         <td>${esc(r.model_name)}${r.model_no ? ` (${esc(r.model_no)})` : ''}</td>
         <td>${esc(catName(r.category_id))}</td>
@@ -458,6 +457,7 @@ function tblHtml(){
         <td>${fmtDate(r.due_date)}</td>
         <td><span class="due-txt ${st}">${dueText(r)}</span></td>
         <td>${nLogs}</td>
+        <td><span class="chip ${STATUS[r.status][1]}">${STATUS[r.status][0]}</span></td>
       </tr>`;
     }).join('')}</tbody></table></div>`;
 }
