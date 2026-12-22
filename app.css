@@ -93,3 +93,7 @@ button:disabled{opacity:.55;cursor:default}
   .a4.a4-flow{position:absolute;left:0;top:0;width:210mm;height:auto;aspect-ratio:auto;overflow:visible;padding:12mm;margin:0}
   .a4.a4-flow img{max-height:none}
 }
+
+/* รูปในหน้ารายละเอียดและรายงาน: แสดงเต็มภาพตามอัตราส่วนจริง ไม่ตัดขอบ (รูปแนวนอนไม่ขาด) */
+.ph-detail .ph,.ph-report .ph{aspect-ratio:auto;background:transparent}
+.ph-detail .ph img,.ph-report .ph img{height:auto;object-fit:contain}

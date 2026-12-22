@@ -1310,20 +1310,22 @@ async function shrinkImage(file){
   }
   throw new Error('รูปใหญ่เกินไปหลังย่อ (เกิน 500 KB)');
 }
-async function uploadPhoto(reqId, file){
+async function uploadPhoto(reqId, file, sort){
   const blob = await shrinkImage(file);
   const { key, url } = await photoApi({ action: 'upload', request_id: reqId, contentType: 'image/jpeg' });
   let put;
   try { put = await fetch(url, { method: 'PUT', headers: { 'content-type': 'image/jpeg' }, body: blob }); }
   catch (e) { throw new Error('ส่งไฟล์ไปยังที่เก็บไม่ได้ (' + e.message + ')'); }
   if (!put.ok) throw new Error('ส่งไฟล์ไปยังที่เก็บไม่สำเร็จ (' + put.status + ')');
-  const sort = photosOf(reqId).length;
   await q(client.from('request_images').insert({ request_id: reqId, storage_path: key, sort_order: sort }));
 }
 async function uploadPending(reqId, files){
   if (!files.length) return;
   let fail = 0, lastErr = '';
-  for (const f of files) { try { await uploadPhoto(reqId, f); } catch (e) { fail++; lastErr = e.message; console.warn('photo upload', e); } }
+  const base = photosOf(reqId).length;
+  // อัปโหลดพร้อมกันทุกรูป (เดิมทีละรูป) เพื่อลดเวลารอตอนบันทึก
+  const results = await Promise.allSettled(files.map((f, i) => uploadPhoto(reqId, f, base + i)));
+  results.forEach(r => { if (r.status === 'rejected') { fail++; lastErr = r.reason?.message || 'ไม่ทราบสาเหตุ'; console.warn('photo upload', r.reason); } });
   await loadOrgData();
   if (fail) toast(`อัปโหลดรูปไม่สำเร็จ ${fail} จาก ${files.length} รูป: ${lastErr}`);
 }
