@@ -1033,23 +1033,23 @@ PAGES.more = () => {
         <div class="mpi"><b>${esc(me.name)}</b><span class="muted sm">${esc(me.position || 'ยังไม่ได้ระบุตำแหน่ง')}</span>
           <span class="chip rolechip" style="margin-top:4px;align-self:flex-start">${ROLES[role()][0]} · ${esc(S.org.name)}</span></div>
       </section>
-      <section class="card">
+      <section class="card more-a">
         <div class="lbl">ทีมงาน</div>
         ${row('go','team','key','ทีมและสิทธิ์',`${S.members.length} คนในทีม · รหัสเชิญ คำขอเข้าร่วม สิทธิ์`)}
         ${row('go','history','history','ประวัติการทำงาน','อัปเดตและการเปลี่ยนสถานะล่าสุด')}
       </section>
-      <section class="card">
+      <section class="card more-b">
         <div class="lbl">บัญชีและระบบ</div>
         ${row('go','profile','profile','โปรไฟล์','ชื่อ ตำแหน่ง เบอร์โทร')}
         ${row('go','settings','gear','ตั้งค่า','หมวดหมู่ปัญหา')}
         ${can('export') ? row('go','export','export','ส่งออกรายงาน','CSV และข้อความ LINE') : ''}
         ${row('go','about','info','เกี่ยวกับแอพ',`เวอร์ชัน ${VERSION}`)}
       </section>
-      ${installRow() ? `<section class="card">${installRow()}</section>` : ''}
-      <section class="card">
+      ${installRow() ? `<section class="card more-d">${installRow()}</section>` : ''}
+      <section class="card more-c">
         ${row('theme','','moon','โหมดมืด-สว่าง',`ตอนนี้: โหมด${S.theme==='light'?'สว่าง':'มืด'} · กดเพื่อสลับ`)}
       </section>
-      <section class="card">
+      <section class="card more-e">
         ${row('logout','','logout','ออกจากระบบ','', 'danger')}
       </section>
       <div class="center muted sm more-foot">JodNote (จดโน๊ท) by Monte · ${VERSION}</div></div>`

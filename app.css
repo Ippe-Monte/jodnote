@@ -138,3 +138,19 @@ button:disabled{opacity:.55;cursor:default}
   .more-cols > .mprof{grid-column:1 / -1}
   .more-cols > .more-foot{grid-column:1 / -1}
 }
+
+/* จอคอมให้หน้า Dashboard และ More พอดีหนึ่งหน้า (ทดสอบที่ความสูงประมาณ 865px) */
+@media (min-width:951px){
+  .dash-cols .donut-wrap{gap:20px}
+  .dash-cols .donut-wrap svg{width:150px;height:150px;flex:0 0 150px}
+  .dash-cols .legend{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+  .dash-cols .lg-row{padding:4px 0}
+  .more-cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .more-cols > .mprof{padding:12px 16px}
+  .more-cols .mrow{padding:9px 6px}
+  .more-cols .more-a{grid-column:1;grid-row:2}
+  .more-cols .more-b{grid-column:2;grid-row:2}
+  .more-cols .more-c{grid-column:3;grid-row:2}
+  .more-cols .more-d{grid-column:1;grid-row:3}
+  .more-cols .more-e{grid-column:3;grid-row:3}
+}
