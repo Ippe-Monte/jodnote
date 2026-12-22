@@ -1484,7 +1484,16 @@ const ACT = {
   },
   'sheet-close': () => closeSheet(),
   'report-open': el => go('report', { id: el.dataset.id }),
-  print: () => window.print(),
+  print: () => {
+    // ชื่อไฟล์ PDF ที่เบราว์เซอร์เสนอ มาจาก document.title จึงตั้งเป็นเลข JR ชั่วคราวตอนพิมพ์
+    const r = S.page === 'report' ? getReq(S.params.id) : null;
+    const prev = document.title;
+    if (r && r.jr_no) document.title = r.jr_no;
+    const restore = () => { document.title = prev; window.removeEventListener('afterprint', restore); };
+    window.addEventListener('afterprint', restore);
+    setTimeout(restore, 60000);
+    window.print();
+  },
   'exp-scope': el => { S.exportScope = el.dataset.v; render(); },
   'exp-csv': () => exportCsv(),
   'exp-line': () => { S.exportText = buildLine(scopeReqs()); render(); },
